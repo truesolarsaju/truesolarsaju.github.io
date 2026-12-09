@@ -259,6 +259,31 @@
   }
   .tiny{font-size:10.5px;color:var(--muted-2);margin:14px 0 0;letter-spacing:.03em}
 
+  /* ---------- conversion: value list, parts, trust ---------- */
+  p.cta-eyebrow{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);
+    font-weight:600;margin:0 0 9px}
+  .values{list-style:none;margin:0 0 18px;padding:0;text-align:left;
+    display:flex;flex-direction:column;gap:11px}
+  .values li{display:flex;gap:10px;align-items:flex-start;
+    border-top:1px solid rgba(255,255,255,.075);padding-top:11px;min-width:0}
+  .values li:first-child{border-top:0;padding-top:0}
+  .values .vi{flex:none;width:21px;height:21px;margin-top:1px;border-radius:50%;
+    border:1px solid var(--line);color:var(--gold);font-family:var(--display);font-size:11px;
+    display:inline-flex;align-items:center;justify-content:center;font-variant-numeric:lining-nums}
+  .values .vt{min-width:0;font-size:13px;line-height:1.5;color:var(--muted)}
+  .values .vt b{display:block;color:var(--ink);font-weight:600;font-size:13.5px;margin-bottom:2px}
+  .parts{margin:18px 0 0;padding:15px 0 0;border-top:1px solid rgba(212,175,55,.2);text-align:left}
+  p.parts-h{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted-2);margin:0 0 10px}
+  .parts-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .parts-list li{min-width:0;border:1px solid rgba(255,255,255,.09);border-radius:9px;
+    padding:8px 9px;background:rgba(10,16,28,.42)}
+  .parts-list .pnum{display:block;font-size:8px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--gold);margin-bottom:3px}
+  .parts-list .pname{display:block;font-size:10.5px;line-height:1.36;color:#D5DDEC}
+  p.trust{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;
+    margin:14px 0 0;font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted-2)}
+  .trust .dot{width:3px;height:3px;border-radius:50%;background:rgba(212,175,55,.6);display:inline-block}
+
   details{border-top:1px solid rgba(255,255,255,.08);padding:12px 0 0;margin-top:4px}
   details summary{
     cursor:pointer;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
@@ -458,12 +483,33 @@
   </section>
 
   <!-- CTA -->
-  <section class="card cta-card">
-    <h3>This is four of your eight characters.</h3>
-    <p>The full 15+ page report reads your month and hour in depth, your 10-year luck cycle, and a month-by-month 2027 timing map.</p>
-    <a class="btn" href="https://truesolarsaju.gumroad.com/l/true-solar-saju" target="_blank" rel="noopener">Get Your Full 15+ Page 2027 Saju Strategy Report ($19)</a>
-    <a class="btn2" href="https://truesolarsaju.gumroad.com/l/true-solar-saju-preview" target="_blank" rel="noopener">Read the 21-page free sample</a>
-    <p class="tiny">True Solar Time calibrated · Delivered as a PDF · English</p>
+  <section class="card cta-card" aria-label="Full report">
+    <p class="cta-eyebrow">Your next step</p>
+    <h3>Ready for Your Full 21-Page 12-Month Strategy Blueprint?</h3>
+    <p>You have read four of your eight characters on this page. The full report reads the rest of the chart — and turns it into a dated plan.</p>
+    <ul class="values">
+      <li><span class="vi">1</span><span class="vt"><b>A month-by-month 12-month roadmap</b>
+        True Solar Time and DST corrected, then mapped month by month — the best action and the caution for each of your next twelve months.</span></li>
+      <li><span class="vi">2</span><span class="vt"><b>Career, wealth and relationship timing</b>
+        Where money actually flows to your chart, where your energy leaks, and which partner types multiply you instead of draining you.</span></li>
+      <li><span class="vi">3</span><span class="vt"><b>One question, answered in depth</b>
+        Ask the thing you actually want to know. You get a clear verdict, 3 strategic moves to push now, and 2 traps to avoid.</span></li>
+    </ul>
+    <a class="btn" href="https://truesolarsaju.gumroad.com/l/true-solar-saju?utm_source=calculator&amp;utm_medium=cta&amp;utm_campaign=full_report" target="_blank" rel="noopener">Get My Full 21-Page Report ($19)</a>
+    <a class="btn2" href="https://truesolarsaju.gumroad.com/l/true-solar-saju-preview?utm_source=calculator&amp;utm_medium=cta&amp;utm_campaign=sample" target="_blank" rel="noopener">Download Free 21-Page Sample</a>
+    <p class="tiny">Instant PDF delivery by email · $19 (Reg. $49)</p>
+    <div class="parts">
+      <p class="parts-h">Inside your 21 pages</p>
+      <ol class="parts-list">
+        <li><span class="pnum">Part 01</span><span class="pname">Core Temperament &amp; Four Pillars</span></li>
+        <li><span class="pnum">Part 02</span><span class="pname">10-Year Luck Cycle &amp; Macro Timing</span></li>
+        <li><span class="pnum">Part 03</span><span class="pname">Your Question, Answered</span></li>
+        <li><span class="pnum">Part 04</span><span class="pname">12-Month Timing Roadmap</span></li>
+        <li><span class="pnum">Part 05</span><span class="pname">Wealth, Career &amp; Relationships</span></li>
+        <li><span class="pnum">Part 06</span><span class="pname">Elemental Routines &amp; 30-Day Plan</span></li>
+      </ol>
+    </div>
+    <p class="trust"><span>Calibrated to the sun at your birth city</span><span class="dot"></span><span>English PDF</span><span class="dot"></span><span>No sign-up</span></p>
   </section>
 
   </div>
