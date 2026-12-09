@@ -282,7 +282,27 @@
   .parts-list .pname{display:block;font-size:10.5px;line-height:1.36;color:#D5DDEC}
   p.trust{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;
     margin:14px 0 0;font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted-2)}
-  .trust .dot{width:3px;height:3px;border-radius:50%;background:rgba(212,175,55,.6);display:inline-block}
+  p.trust .dot{width:3px;height:3px;border-radius:50%;background:rgba(212,175,55,.6);display:inline-block}
+
+  /* ---------- calculate gate ---------- */
+  .sheet.pre{display:block}
+  .sheet.pre .col{display:block;max-width:560px;margin:0 auto}
+  .sheet.pre .col:last-child{display:none}
+  .calc-actions{margin:18px 0 0;padding:16px 0 0;border-top:1px solid rgba(255,255,255,.08)}
+  .calc-note{margin:0 0 11px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--gold-2);text-align:center;line-height:1.5}
+  .calc-btn{width:100%;border:0;cursor:pointer;font-family:var(--sans);
+    padding:16px 18px;font-size:15px}
+  .btn-ghost{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+    margin:10px 0 0;padding:12px 14px;cursor:pointer;font-family:var(--sans);
+    background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.16);border-radius:11px;
+    color:var(--muted);font-size:12.5px;letter-spacing:.04em}
+  .btn-ghost:hover{color:var(--gold-2);border-color:rgba(212,175,55,.5);background:rgba(212,175,55,.06)}
+  .calc-err{margin:12px 0 0;font-size:12px;color:#E39A8E;text-align:center}
+  .res{opacity:0;transform:translateY(12px);
+    transition:opacity .55s ease, transform .55s cubic-bezier(.2,.8,.2,1)}
+  .res.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){ .res{opacity:1;transform:none;transition:none} }
 
   details{border-top:1px solid rgba(255,255,255,.08);padding:12px 0 0;margin-top:4px}
   details summary{
@@ -358,7 +378,7 @@
     <p class="lede">Korean four-pillars astrology calibrated to the actual sun at your birthplace — not the clock on the wall. No sign-up. Nothing stored.</p>
   </header>
 
-  <div class="sheet">
+  <div class="sheet pre">
   <div class="col">
 
   <!-- INPUT -->
@@ -402,13 +422,16 @@
         </label>
       </div>
     </div>
-    <div class="chips">
-      <button class="chip on" id="chipSample" type="button">Sample chart · Elena Vance (1995 London)</button>
+    <div class="calc-actions">
+      <p class="calc-note">Instant True Solar Time + Day Master Result (Free)</p>
+      <button class="btn calc-btn" id="calcBtn" type="button">Calculate My True Solar Chart</button>
+      <button class="btn-ghost" id="sampleBtn" type="button">Try Sample (Elena Vance)</button>
+      <p class="calc-err" id="calcErr" hidden>Please enter your birth date and time first.</p>
     </div>
   </section>
 
   <!-- TRUE SOLAR TIME -->
-  <section class="card" aria-label="True solar time">
+  <section class="card res" aria-label="True solar time" hidden>
     <div class="sec-head">
       <span class="sec-num">I</span>
       <h2>True Solar Time</h2>
@@ -436,7 +459,7 @@
   </section>
 
   <!-- PILLARS -->
-  <section class="card" aria-label="Four pillars">
+  <section class="card res" aria-label="Four pillars" hidden>
     <div class="sec-head">
       <span class="sec-num">II</span>
       <h2>Four Pillars</h2>
@@ -450,7 +473,7 @@
   <div class="col">
 
   <!-- DAY MASTER -->
-  <section class="card" aria-label="Day master">
+  <section class="card res" aria-label="Day master" hidden>
     <div class="sec-head">
       <span class="sec-num">III</span>
       <h2>Your Day Master</h2>
@@ -472,7 +495,7 @@
   </section>
 
   <!-- ELEMENTS -->
-  <section class="card" aria-label="Element balance">
+  <section class="card res" aria-label="Element balance" hidden>
     <div class="sec-head">
       <span class="sec-num">IV</span>
       <h2>Five Elements</h2>
@@ -483,7 +506,7 @@
   </section>
 
   <!-- CTA -->
-  <section class="card cta-card" aria-label="Full report">
+  <section class="card cta-card res" aria-label="Full report" hidden>
     <p class="cta-eyebrow">Your next step</p>
     <h3>Ready for Your Full 21-Page 12-Month Strategy Blueprint?</h3>
     <p>You have read four of your eight characters on this page. The full report reads the rest of the chart — and turns it into a dated plan.</p>
@@ -1198,17 +1221,51 @@ if (typeof module !== 'undefined') module.exports = { compute:compute, STEMS:STE
   });
   $('dst').addEventListener('change', function(){ render(); });
 
-  $('chipSample').addEventListener('click', function(){
-    $('city').value = 'london';
-    $('birthDate').value = '1995-05-14';
-    $('birthTime').value = '09:30';
-    render();                       /* EU rule auto-ticks DST for this date */
-    $('dst').checked = true;
+  $('calcBtn').addEventListener('click', function(){
+    if (!$('birthDate').value || !$('birthTime').value){ $('calcErr').hidden = false; return; }
+    $('calcErr').hidden = true;
     render();
-    this.classList.add('on');
+    showResults();
   });
 
-  /* initial paint */
+  $('sampleBtn').addEventListener('click', function(){
+    citySel.value = 'london';
+    $('birthDate').value = '1995-05-14';
+    $('birthTime').value = '09:30';
+    render();
+    $('dst').checked = true;
+    render();
+    $('calcErr').hidden = true;
+    showResults();
+  });
+
+  /* ---- reveal the chart only when asked ---- */
+  var resultsShown = false;
+  function showResults(){
+    if (!resultsShown){
+      resultsShown = true;
+      var sheet = document.querySelector('.sheet');
+      if (sheet) sheet.classList.remove('pre');
+      var cards = document.querySelectorAll('.res');
+      for (var i = 0; i < cards.length; i++) cards[i].hidden = false;
+      setTimeout(function(){
+        var list = document.querySelectorAll('.res');
+        for (var j = 0; j < list.length; j++){
+          (function(el, k){
+            setTimeout(function(){ el.classList.add('in'); }, k * 80);
+          })(list[j], j);
+        }
+      }, 40);
+    }
+    setTimeout(function(){
+      var first = document.querySelector('.res');
+      if (!first) return;
+      var y = first.getBoundingClientRect().top + window.pageYOffset - 14;
+      try { window.scrollTo({ top: y, behavior: 'smooth' }); } catch(e){ window.scrollTo(0, y); }
+    }, 150);
+  }
+
+  /* initial paint — values are prepared, the chart stays closed until Calculate */
   citySel.value = 'london';
   render();
 })();
