@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0D1526">
+<title>True Solar Saju Calculator</title>
+<meta name="description" content="Free Korean saju calculator: your exact true solar time, four pillars, Day Master and 2027 Red Goat preview — calibrated to the sun at your birthplace.">
+<meta property="og:title" content="Your True Solar Time &amp; Day Master — True Solar Saju">
+<meta property="og:description" content="Korean four-pillars astrology calibrated to the actual sun at your birthplace, not the clock on the wall.">
+<style>
+  :root{
+    --navy:#0D1526; --navy-2:#131F38; --navy-3:#0A101C;
+    --gold:#D4AF37; --gold-2:#E9D29A; --gold-3:#B08D25;
+    --line:rgba(212,175,55,.22); --line-soft:rgba(212,175,55,.12);
+    --ink:#EDF1F8; --muted:#95A2B9; --muted-2:#6E7C95;
+    --wood:#3F9C5E; --fire:#C8402F; --earth:#BE8C15; --metal:#66788F; --water:#2E6FD0;
+    --display:'Bodoni Moda', 'Hahmlet', Georgia, serif;
+    --cjk:'Hahmlet', 'Bodoni Moda', serif;
+    --sans:'Pretendard', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    color-scheme: dark;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(1100px 640px at 50% -12%, rgba(212,175,55,.10), transparent 62%),
+      radial-gradient(900px 620px at 106% 108%, rgba(46,111,208,.10), transparent 62%),
+      var(--navy);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .stars{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55}
+  .wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;
+    padding:26px 18px calc(46px + env(safe-area-inset-bottom))}
+  a{color:var(--gold-2)}
+
+  /* ---------- header ---------- */
+  .hero{position:relative;padding:8px 0 26px}
+  .orbit{display:block;width:100%;max-width:520px;height:auto;margin:0 auto 6px;opacity:.85}
+  .eyebrow{
+    font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;
+    color:var(--gold);font-weight:600;margin:0 0 12px;text-align:center
+  }
+  h1{
+    font-family:var(--display);font-weight:400;
+    font-size:clamp(31px,8.6vw,56px);line-height:1.08;letter-spacing:-.01em;
+    margin:0 0 14px;text-align:center;
+  }
+  h1 em{font-style:italic;color:var(--gold-2)}
+  .lede{margin:0 auto;max-width:38ch;text-align:center;color:var(--muted);font-size:14.5px}
+
+  /* ---------- cards & sections ---------- */
+  .card{
+    position:relative;
+    background:linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.012));
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:20px 18px;
+    margin:0 0 18px;
+  }
+  .card::before{
+    content:"";position:absolute;left:16px;right:16px;top:0;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(212,175,55,.55),transparent);
+  }
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin:0 0 16px}
+  .sec-num{
+    font-family:var(--display);font-size:13px;letter-spacing:.08em;color:var(--gold);
+    border:1px solid var(--line);border-radius:50%;width:26px;height:26px;
+    display:inline-flex;align-items:center;justify-content:center;flex:none;
+    font-variant-numeric:lining-nums;
+  }
+  .sec-head h2{
+    font-family:var(--display);font-weight:400;font-size:clamp(20px,5.6vw,26px);
+    margin:0;letter-spacing:.005em;
+  }
+  .sec-head .rule{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+
+  /* ---------- form ---------- */
+  .fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .field{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .field.full{grid-column:1 / -1}
+  label.lbl{
+    font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--muted-2);font-weight:600
+  }
+  input[type=date],input[type=time],input[type=number],select{
+    width:100%;min-height:46px;padding:10px 12px;
+    background:rgba(10,16,28,.72);color:var(--ink);
+    border:1px solid rgba(255,255,255,.12);border-radius:11px;
+    font-family:var(--sans);font-size:15px;
+    appearance:none;-webkit-appearance:none;
+  }
+  select{
+    background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),
+                     linear-gradient(135deg,var(--gold) 50%,transparent 50%);
+    background-position:calc(100% - 18px) 21px, calc(100% - 13px) 21px;
+    background-size:5px 5px,5px 5px;background-repeat:no-repeat;
+    padding-right:36px;
+  }
+  input:focus,select:focus{outline:none;border-color:rgba(212,175,55,.65);
+    box-shadow:0 0 0 3px rgba(212,175,55,.13)}
+  input[type=date],input[type=time]{font-variant-numeric:tabular-nums}
+  .check{
+    display:flex;gap:10px;align-items:flex-start;margin-top:2px;
+    padding:11px 12px;border:1px solid rgba(255,255,255,.1);border-radius:11px;
+    background:rgba(10,16,28,.45);
+  }
+  .check input{width:19px;height:19px;margin:2px 0 0;accent-color:var(--gold);flex:none}
+  .check .ct{font-size:13.5px;line-height:1.45}
+  .check .ct small{display:block;color:var(--muted-2);font-size:11.5px;margin-top:2px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+  .chip{
+    font-size:11.5px;letter-spacing:.04em;color:var(--muted);
+    border:1px solid rgba(255,255,255,.14);border-radius:999px;
+    padding:7px 12px;background:transparent;cursor:pointer;
+    font-family:var(--sans);
+  }
+  .chip:hover,.chip.on{color:var(--gold-2);border-color:rgba(212,175,55,.5)}
+
+  /* ---------- true solar time ---------- */
+  .tst-top{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+  .tst-time{font-family:var(--display);font-size:clamp(46px,13vw,64px);line-height:.95;
+    letter-spacing:-.02em;font-variant-numeric:lining-nums}
+  .tst-time span{color:var(--gold-2)}
+  .shift-badge{
+    border:1px solid rgba(212,175,55,.55);border-radius:999px;
+    padding:5px 12px;font-size:12.5px;letter-spacing:.1em;color:var(--gold-2);
+    font-variant-numeric:tabular-nums;background:rgba(212,175,55,.08);white-space:nowrap
+  }
+  .tst-sub{color:var(--muted);font-size:13px;margin:6px 0 0}
+  .breakdown{
+    display:flex;align-items:stretch;gap:0;margin:18px 0 4px;
+    border:1px solid rgba(255,255,255,.09);border-radius:12px;overflow:hidden;
+    background:rgba(10,16,28,.4)
+  }
+  .bd{flex:1;min-width:0;padding:9px 10px;text-align:center}
+  .bd + .bd{border-left:1px solid rgba(255,255,255,.07)}
+  .bd .k{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2)}
+  .bd .v{font-family:var(--display);font-size:15px;margin-top:3px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bd.neg .v{color:#E39A8E}
+  .bd.pos .v{color:#8FC9A3}
+  .bd.final{background:rgba(212,175,55,.08)}
+  .bd.final .v{color:var(--gold-2)}
+  .dial-box{display:flex;justify-content:center;margin:16px 0 4px}
+  .dial{position:relative;width:100%;max-width:310px;aspect-ratio:1/1}
+  .dial svg{width:100%;height:100%;display:block;overflow:visible}
+  .dial-center{
+    position:absolute;inset:0;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;pointer-events:none;gap:2px
+  }
+  .dial-center .t{font-family:var(--display);font-size:25px;color:var(--gold-2);
+    font-variant-numeric:tabular-nums;line-height:1}
+  .dial-center .c{font-size:8.5px;letter-spacing:.2em;color:var(--muted-2);text-transform:uppercase}
+  .legend{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:6px;
+    font-size:10.5px;letter-spacing:.1em;color:var(--muted-2);text-transform:uppercase}
+  .legend i{display:inline-block;width:16px;height:2px;vertical-align:middle;margin-right:6px;border-radius:2px}
+  .legend .solar{background:var(--gold)}
+  .legend .clock{background:linear-gradient(90deg,var(--muted-2) 50%,transparent 50%);
+    background-size:5px 2px;height:2px}
+
+  .verdict{
+    border-left:2px solid var(--gold);padding:10px 0 10px 14px;margin:16px 0 0;
+    background:linear-gradient(90deg,rgba(212,175,55,.10),transparent 70%);
+    border-radius:0 8px 8px 0;font-size:14px
+  }
+  .verdict b{color:var(--gold-2);font-weight:600}
+  .verdict.hold{border-left-color:rgba(150,163,186,.7);
+    background:linear-gradient(90deg,rgba(255,255,255,.05),transparent 70%)}
+  .verdict.hold b{color:var(--ink)}
+
+  /* ---------- pillars ---------- */
+  .pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .pil{min-width:0}
+  .pil .pl{
+    font-size:8.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted-2);
+    text-align:center;margin:0 0 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+  }
+  .pil.self .pl{color:var(--gold)}
+  .cell{
+    border-radius:9px;padding:8px 2px 7px;text-align:center;color:#fff;
+    margin-bottom:5px;position:relative;overflow:hidden
+  }
+  .cell .h{font-family:var(--cjk);font-size:clamp(21px,6.4vw,30px);line-height:1.1;font-weight:500}
+  .cell .e{font-size:7.5px;letter-spacing:.06em;text-transform:uppercase;opacity:.88;margin-top:2px;white-space:nowrap}
+  .cell.stem{box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+  .cell.branch{box-shadow:inset 0 0 0 1px rgba(0,0,0,.18);filter:saturate(.94) brightness(.86)}
+  .pil.self .cell.stem{box-shadow:0 0 0 1.5px var(--gold-2), inset 0 0 0 1px rgba(255,255,255,.16)}
+  .pil .pn{font-size:9px;letter-spacing:.09em;text-align:center;color:var(--muted);
+    text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .elWood{background:var(--wood)} .elFire{background:var(--fire)} .elEarth{background:var(--earth)}
+  .elMetal{background:var(--metal)} .elWater{background:var(--water)}
+
+  /* ---------- day master ---------- */
+  .dm{display:flex;gap:16px;align-items:center;margin:0 0 4px}
+  .dm-seal{
+    flex:none;width:84px;height:84px;border-radius:50%;
+    border:1px solid rgba(212,175,55,.55);
+    display:flex;align-items:center;justify-content:center;position:relative;
+    background:radial-gradient(circle at 50% 40%, rgba(212,175,55,.16), transparent 70%)
+  }
+  .dm-seal::after{
+    content:"";position:absolute;inset:5px;border-radius:50%;border:1px solid rgba(212,175,55,.22)
+  }
+  .dm-seal .h{font-family:var(--cjk);font-size:40px;line-height:1;color:var(--gold-2)}
+  .dm-name{min-width:0}
+  .dm-name .n{font-family:var(--display);font-size:clamp(22px,6vw,29px);line-height:1.12}
+  .dm-name .n b{font-weight:400;color:var(--gold-2)}
+  .dm-name .ep{font-size:12.5px;letter-spacing:.06em;color:var(--muted);margin-top:4px}
+  .dm-facts{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 14px}
+  .fact{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+    border:1px solid rgba(255,255,255,.13);border-radius:6px;padding:5px 9px;color:var(--muted)}
+  .fact b{color:var(--ink);font-weight:600}
+  .insight{margin:0;font-size:15px;line-height:1.72;color:#DFE6F2}
+  .insight::first-letter{
+    font-family:var(--display);font-size:2.1em;float:left;line-height:.86;
+    padding:4px 8px 0 0;color:var(--gold-2)
+  }
+  .y2027{
+    margin:16px 0 0;padding:13px 14px;border:1px solid var(--line);border-radius:12px;
+    background:linear-gradient(135deg,rgba(212,175,55,.10),rgba(212,175,55,.02))
+  }
+  .y2027 .k{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:5px}
+  .y2027 .v{font-size:14.5px;line-height:1.62}
+  .y2027 .v b{color:var(--gold-2);font-weight:600}
+
+  /* ---------- elements ---------- */
+  .bar-row{display:grid;grid-template-columns:64px 1fr 52px;gap:10px;align-items:center;
+    padding:7px 0;min-width:0}
+  .bar-row .nm{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .bar-track{height:7px;border-radius:5px;background:rgba(255,255,255,.08);overflow:hidden;min-width:0}
+  .bar-fill{height:100%;border-radius:5px;transition:width .5s ease}
+  .bar-row .pc{font-size:10.5px;text-align:right;color:var(--muted-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .el-note{font-size:12px;color:var(--muted-2);margin:12px 0 0;line-height:1.6}
+
+  /* ---------- cta ---------- */
+  .cta-card{background:
+      radial-gradient(120% 140% at 50% 0%, rgba(212,175,55,.16), transparent 62%),
+      linear-gradient(180deg, var(--navy-2), var(--navy-3));
+    border-color:rgba(212,175,55,.38);text-align:center;padding:26px 18px 24px}
+  .cta-card h3{font-family:var(--display);font-weight:400;font-size:clamp(21px,5.6vw,27px);
+    margin:0 0 8px;line-height:1.22}
+  .cta-card p{color:var(--muted);font-size:13.5px;margin:0 auto 18px;max-width:34ch}
+  .btn{
+    display:block;text-decoration:none;border-radius:12px;padding:15px 18px;
+    font-weight:600;font-size:14.5px;letter-spacing:.02em;line-height:1.35;
+    background:linear-gradient(180deg,#E6C973,#C9A02F);color:#0B1220;
+    box-shadow:0 8px 26px rgba(212,175,55,.20), inset 0 1px 0 rgba(255,255,255,.5);
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn2{
+    display:inline-block;margin-top:14px;text-decoration:none;font-size:13px;
+    color:var(--gold-2);border-bottom:1px solid rgba(212,175,55,.45);padding-bottom:2px
+  }
+  .tiny{font-size:10.5px;color:var(--muted-2);margin:14px 0 0;letter-spacing:.03em}
+
+  details{border-top:1px solid rgba(255,255,255,.08);padding:12px 0 0;margin-top:4px}
+  details summary{
+    cursor:pointer;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--muted-2);list-style:none
+  }
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:" +";color:var(--gold)}
+  details[open] summary::after{content:" –"}
+  details .body{font-size:12.5px;color:var(--muted);line-height:1.7;margin-top:10px}
+  details .body b{color:var(--ink);font-weight:600}
+  footer{text-align:center;color:var(--muted-2);font-size:11px;letter-spacing:.06em;margin-top:6px}
+  footer .mark{font-family:var(--display);letter-spacing:.2em;color:var(--gold);font-size:11px}
+
+  .sheet{display:block}
+  .col{min-width:0}
+  @media (min-width:760px){
+    .wrap{padding-top:40px}
+    .dial{max-width:330px}
+    .insight{font-size:15.5px}
+  }
+  @media (min-width:940px){
+    .wrap{max-width:1010px;padding-left:26px;padding-right:26px}
+    .sheet{display:flex;gap:20px;align-items:flex-start}
+    .col{flex:1 1 0}
+    .hero{padding:14px 0 30px}
+    .orbit{max-width:560px}
+  }
+</style>
+</head>
+<body>
+
+<svg class="stars" aria-hidden="true" width="100%" height="100%" preserveAspectRatio="none">
+  <g fill="#E9D29A">
+    <circle cx="8%" cy="12%" r="0.8" opacity=".5"/><circle cx="23%" cy="6%" r="1.1" opacity=".35"/>
+    <circle cx="37%" cy="18%" r="0.6" opacity=".55"/><circle cx="51%" cy="4%" r="0.9" opacity=".3"/>
+    <circle cx="68%" cy="14%" r="0.7" opacity=".5"/><circle cx="81%" cy="7%" r="1.2" opacity=".32"/>
+    <circle cx="93%" cy="19%" r="0.8" opacity=".45"/><circle cx="15%" cy="31%" r="0.6" opacity=".35"/>
+    <circle cx="44%" cy="35%" r="0.9" opacity=".22"/><circle cx="72%" cy="29%" r="0.6" opacity=".4"/>
+    <circle cx="88%" cy="41%" r="0.7" opacity=".28"/><circle cx="6%" cy="52%" r="0.9" opacity=".3"/>
+    <circle cx="31%" cy="58%" r="0.6" opacity=".22"/><circle cx="59%" cy="49%" r="0.8" opacity=".26"/>
+    <circle cx="79%" cy="63%" r="0.6" opacity=".34"/><circle cx="96%" cy="72%" r="0.9" opacity=".24"/>
+    <circle cx="18%" cy="78%" r="0.7" opacity=".3"/><circle cx="42%" cy="86%" r="0.6" opacity=".2"/>
+    <circle cx="66%" cy="92%" r="0.8" opacity=".24"/><circle cx="4%" cy="94%" r="0.6" opacity=".26"/>
+  </g>
+</svg>
+
+<div class="wrap">
+
+  <header class="hero">
+    <svg class="orbit" viewBox="0 0 520 120" aria-hidden="true">
+      <defs>
+        <radialGradient id="sunG" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#F3E0AE"/><stop offset="100%" stop-color="#C9A02F"/>
+        </radialGradient>
+      </defs>
+      <path d="M40 78 A 230 230 0 0 1 480 78" fill="none" stroke="rgba(212,175,55,.45)" stroke-width=".9"/>
+      <path d="M18 96 A 262 262 0 0 1 502 96" fill="none" stroke="rgba(212,175,55,.18)" stroke-width=".7"/>
+      <path d="M118 104 A 190 190 0 0 1 402 104" fill="none" stroke="rgba(212,175,55,.12)" stroke-width=".7"/>
+      <circle cx="260" cy="52" r="13" fill="url(#sunG)" opacity=".95"/>
+      <g stroke="rgba(233,210,154,.75)" stroke-width=".8">
+        <line x1="260" y1="30" x2="260" y2="22"/><line x1="260" y1="74" x2="260" y2="82"/>
+        <line x1="238" y1="52" x2="230" y2="52"/><line x1="282" y1="52" x2="290" y2="52"/>
+        <line x1="244" y1="36" x2="238" y2="30"/><line x1="276" y1="68" x2="282" y2="74"/>
+        <line x1="276" y1="36" x2="282" y2="30"/><line x1="244" y1="68" x2="238" y2="74"/>
+      </g>
+      <path d="M462 66 a14 14 0 1 0 0 22 a11 11 0 1 1 0 -22z" fill="#E9D29A" opacity=".7"/>
+      <circle cx="76" cy="86" r="1.6" fill="#E9D29A" opacity=".8"/>
+      <circle cx="440" cy="34" r="1.4" fill="#E9D29A" opacity=".6"/>
+    </svg>
+    <p class="eyebrow">True Solar Saju · Korean Astrology</p>
+    <h1>Your True Solar Time<br><em>&amp; Day Master</em></h1>
+    <p class="lede">Korean four-pillars astrology calibrated to the actual sun at your birthplace — not the clock on the wall. No sign-up. Nothing stored.</p>
+  </header>
+
+  <div class="sheet">
+  <div class="col">
+
+  <!-- INPUT -->
+  <section class="card" aria-label="Birth details">
+    <div class="sec-head">
+      <span class="sec-num">✦</span>
+      <h2>Your birth data</h2>
+      <span class="rule"></span>
+    </div>
+    <div class="fields">
+      <div class="field">
+        <label class="lbl" for="birthDate">Birth date</label>
+        <input type="date" id="birthDate" min="1900-01-01" max="2100-12-31" value="1995-05-14">
+      </div>
+      <div class="field">
+        <label class="lbl" for="birthTime">Clock time</label>
+        <input type="time" id="birthTime" value="09:30">
+      </div>
+      <div class="field full">
+        <label class="lbl" for="city">Birth city</label>
+        <select id="city"></select>
+      </div>
+      <div class="field full" id="customWrap" hidden>
+        <div class="fields">
+          <div class="field">
+            <label class="lbl" for="lon">Longitude (°E)</label>
+            <input type="number" id="lon" value="127" step="0.01" min="-180" max="180">
+          </div>
+          <div class="field">
+            <label class="lbl" for="utcOff">Std. UTC offset</label>
+            <select id="utcOff"></select>
+          </div>
+        </div>
+      </div>
+      <div class="field full">
+        <label class="check" for="dst">
+          <input type="checkbox" id="dst">
+          <span class="ct" id="dstLabel">Daylight saving time was in effect
+            <small id="dstHint">Detected from the city's rule for your birth date.</small>
+          </span>
+        </label>
+      </div>
+    </div>
+    <div class="chips">
+      <button class="chip on" id="chipSample" type="button">Sample chart · Elena Vance (1995 London)</button>
+    </div>
+  </section>
+
+  <!-- TRUE SOLAR TIME -->
+  <section class="card" aria-label="True solar time">
+    <div class="sec-head">
+      <span class="sec-num">I</span>
+      <h2>True Solar Time</h2>
+      <span class="rule"></span>
+    </div>
+    <div class="tst-top">
+      <div class="tst-time" id="tstTime">—</div>
+      <div class="shift-badge" id="shiftBadge">— min</div>
+    </div>
+    <p class="tst-sub" id="tstSub">—</p>
+    <div class="breakdown" id="breakdown"></div>
+    <div class="dial-box">
+      <div class="dial" id="dial">
+        <div class="dial-center">
+          <div class="t" id="dialTime">—</div>
+          <div class="c">true solar</div>
+        </div>
+      </div>
+    </div>
+    <div class="legend">
+      <span><i class="solar"></i>True solar</span>
+      <span><i class="clock"></i>Clock time</span>
+    </div>
+    <div class="verdict" id="verdict">—</div>
+  </section>
+
+  <!-- PILLARS -->
+  <section class="card" aria-label="Four pillars">
+    <div class="sec-head">
+      <span class="sec-num">II</span>
+      <h2>Four Pillars</h2>
+      <span class="rule"></span>
+    </div>
+    <div class="pillars" id="pillars"></div>
+    <p class="el-note" id="pillarNote">—</p>
+  </section>
+
+  </div>
+  <div class="col">
+
+  <!-- DAY MASTER -->
+  <section class="card" aria-label="Day master">
+    <div class="sec-head">
+      <span class="sec-num">III</span>
+      <h2>Your Day Master</h2>
+      <span class="rule"></span>
+    </div>
+    <div class="dm">
+      <div class="dm-seal"><span class="h" id="dmHanja">乙</span></div>
+      <div class="dm-name">
+        <div class="n" id="dmName">—</div>
+        <div class="ep" id="dmEpithet">—</div>
+      </div>
+    </div>
+    <div class="dm-facts" id="dmFacts"></div>
+    <p class="insight" id="dmInsight">—</p>
+    <div class="y2027">
+      <div class="k">2027 · Red Goat Year 丁未</div>
+      <div class="v" id="y2027">—</div>
+    </div>
+  </section>
+
+  <!-- ELEMENTS -->
+  <section class="card" aria-label="Element balance">
+    <div class="sec-head">
+      <span class="sec-num">IV</span>
+      <h2>Five Elements</h2>
+      <span class="rule"></span>
+    </div>
+    <div id="elements"></div>
+    <p class="el-note" id="elNote">—</p>
+  </section>
+
+  <!-- CTA -->
+  <section class="card cta-card">
+    <h3>This is four of your eight characters.</h3>
+    <p>The full 15+ page report reads your month and hour in depth, your 10-year luck cycle, and a month-by-month 2027 timing map.</p>
+    <a class="btn" href="https://truesolarsaju.gumroad.com/l/true-solar-saju" target="_blank" rel="noopener">Get Your Full 15+ Page 2027 Saju Strategy Report ($19)</a>
+    <a class="btn2" href="https://truesolarsaju.gumroad.com/l/true-solar-saju-preview" target="_blank" rel="noopener">Read the 21-page free sample</a>
+    <p class="tiny">True Solar Time calibrated · Delivered as a PDF · English</p>
+  </section>
+
+  </div>
+  </div>
+
+  <section class="card" aria-label="Method">
+    <details>
+      <summary>How this is calculated</summary>
+      <div class="body">
+        <p><b>True solar time.</b> Your clock time is corrected twice: daylight saving (−60 min when active) and the difference between your birthplace's longitude and the standard meridian of its time zone (4 minutes per degree). This is the calibration used in your True Solar Saju report.</p>
+        <p><b>Pillars.</b> The day pillar comes from the Julian day number; the year pillar turns at 立春 (solar longitude 315°), not on 1 January; month pillars turn at the twelve 節 solar terms, computed here from the Sun's apparent geocentric longitude (VSOP87, accurate to about a minute); the hour pillar uses the Five Tigers rule on the true-solar hour.</p>
+        <p><b>Day change.</b> Under the classical 子-hour rule the day advances at 23:00 true solar time; this page applies that rule and tells you when it moves a pillar.</p>
+        <p><b>Element count.</b> Surface count of the eight visible characters. Hidden stems inside the branches — and what they do to your chart — are read in the full report.</p>
+        <p><b>Privacy.</b> Everything is computed in your browser. Nothing you type is sent anywhere or saved.</p>
+      </div>
+    </details>
+  </section>
+
+  <footer>
+    <div class="mark">TRUE SOLAR SAJU</div>
+    <div style="margin-top:6px">Korean astrology, calibrated to the sun.</div>
+  </footer>
+</div>
+
+<script>
+/* ============================================================
+   CORE — data and pure calculation. No DOM access in this block.
+   ============================================================ */
+
+var STEMS = [
+  { han:'甲', en:'Jia', elem:'Wood', yang:true,  epithet:'The Oak',        role:'Structural Pioneer',
+    best:'Framework', watch:'Rigidity',
+    insight:"You are the oak of the chart: upward by nature, and easiest to read when you are building something meant to outlast you. Your instinct is to take the structural role — the one who sets the frame other people stand on — and you often carry a responsibility nobody explicitly handed you. The risk is rigidity wearing the costume of principle: when a position stops serving the people who rely on it, you will defend it longer than you should.",
+    y2027:"Red Goat 2027 (丁未) feeds your <b>Hurting Officer</b> — talent made visible. Publish, teach, launch, and let the output outrun the credentials." },
+  { han:'乙', en:'Yi', elem:'Wood', yang:false, epithet:'The Vine',        role:'Adaptive Strategist',
+    best:'Adaptation', watch:'Over-accommodation',
+    insight:"You are the vine rather than the oak: you win through adaptability, taste and persistence instead of force. You find the gap in the wall, grow through it, and are often standing in the light before anyone notices you moved — and many people mistake that softness for passivity when in your chart it is strategy. Your work goes wrong only when you bend to accommodate for so long that you forget which direction you were growing.",
+    y2027:"Red Goat 2027 (丁未) is your <b>Eating God</b> year — a harvest for craft. Ship the finished thing rather than polishing the plan." },
+  { han:'丙', en:'Bing', elem:'Fire', yang:true, epithet:'The Sun',        role:'Radiant Amplifier',
+    best:'Visibility', watch:'Burnout',
+    insight:"You are the sun of the chart: visible, warm, and unable to do anything quietly. Whatever you touch gets amplified — a room lifts when you enter it, and a problem grows louder when you are anxious — so your first job is choosing what deserves your light. You tire not from work but from being seen without being replenished, and the discipline that saves you is a private life nobody is allowed to audit.",
+    y2027:"Red Goat 2027 (丁未) brings a <b>Rob Wealth</b> current — ambition meets competition. Name your price and your allies before the field fills." },
+  { han:'丁', en:'Ding', elem:'Fire', yang:false, epithet:'The Candle',    role:'Focused Illuminator',
+    best:'Focus', watch:'Silence',
+    insight:"You are the candle rather than the bonfire: precise, intimate, and able to hold one thing in focus until it is understood. People come to you when they need to see clearly rather than be cheered, and your influence travels through a few relationships at close range rather than through a crowd. Your cost is reserve — you burn steadily while saying nothing, and the people around you rarely know how low the wax has run.",
+    y2027:"Red Goat 2027 (丁未) is a <b>Companion</b> year — peers and partners accelerate you, if you decide whose voice leads." },
+  { han:'戊', en:'Wu', elem:'Earth', yang:true, epithet:'The Mountain',    role:'Unmoving Foundation',
+    best:'Reliability', watch:'Inertia',
+    insight:"You are the mountain: slow to move, impossible to rush, and the reference point other people navigate by. Your reliability is your instrument — you take on weight quietly and become the reason a plan survives its first bad month. The failure mode is not weakness but inertia: you can sit inside a situation that stopped deserving you because leaving looks like instability.",
+    y2027:"Red Goat 2027 (丁未) is a <b>Direct Resource</b> year — study, mentors and rest rebuild the foundation your plans stand on." },
+  { han:'己', en:'Ji', elem:'Earth', yang:false, epithet:'The Field',      role:'Cultivating Harmonizer',
+    best:'Nurture', watch:'Over-availability',
+    insight:"You are the field rather than the mountain: receptive, practical, and skilled at turning raw material into something that can actually be eaten. You read the needs of a group before anyone states them and make complicated people easier to be around. Watch the habit of being endlessly available — a field that never lies fallow stops producing, and the resentment arrives long after the work did.",
+    y2027:"Red Goat 2027 (丁未) brings an <b>Indirect Resource</b> current — unconventional study and quiet reinvention. Trust the odd idea; give it a deadline." },
+  { han:'庚', en:'Geng', elem:'Metal', yang:true, epithet:'The Blade',     role:'Decisive Reformer',
+    best:'Decisiveness', watch:'Bluntness',
+    insight:"You are the blade: direct, decisive, and built for the moment a decision has been avoided too long. You would rather cut cleanly than negotiate a slow compromise, and people trust you in a crisis precisely because you do not flinch. Your edge becomes a problem only when it turns on your own unfinished work — you can scrap a good thing because it is not yet exact.",
+    y2027:"Red Goat 2027 (丁未) is a <b>Direct Officer</b> year — titles, contracts and standards arrive. Accept authority in writing." },
+  { han:'辛', en:'Xin', elem:'Metal', yang:false, epithet:'The Jewel',     role:'Refining Connoisseur',
+    best:'Refinement', watch:'Perfectionism',
+    insight:"You are the jewel rather than the blade: refined, exacting, and sensitive to quality in a way most people cannot articulate. You notice the flaw nobody else sees, and that same eye is what makes your work worth more than the market's first offer. The trap is endless refinement before showing — you can polish something until it is perfect and invisible at the same time.",
+    y2027:"Red Goat 2027 (丁未) is a <b>Seven Killings</b> year — pressure that sharpens. Refine the offer instead of discounting it." },
+  { han:'壬', en:'Ren', elem:'Water', yang:true, epithet:'The Ocean',      role:'Expansive Strategist',
+    best:'Range', watch:'Diffusion',
+    insight:"You are the ocean: wide, moving, and hard to surprise because you have already imagined the far shore. You think in routes and options, and you are at your best when a situation needs range rather than force. The risk is diffusion — so many currents that nothing concentrates, and years pass while you are still gathering depth.",
+    y2027:"Red Goat 2027 (丁未) is a <b>Direct Wealth</b> year — money turns concrete through salary, pricing and steady, unglamorous income." },
+  { han:'癸', en:'Gui', elem:'Water', yang:false, epithet:'The Rain',      role:'Quiet Infiltrator',
+    best:'Intuition', watch:'Secrecy',
+    insight:"You are rain rather than ocean: quiet, penetrating, and able to reach places force never would. You learn by absorption, sense what people mean before they say it, and often know more about a room than anyone in it realises. Your danger is secrecy — you hold your real position so long that even allies cannot find it, and help arrives later than it needed to.",
+    y2027:"Red Goat 2027 (丁未) brings an <b>Indirect Wealth</b> current — opportunity money moves fast, so take the calculated swing early." }
+];
+
+var BRANCHES = [
+  { han:'子', en:'Zi',   animal:'Rat',     elem:'Water' },
+  { han:'丑', en:'Chou', animal:'Ox',      elem:'Earth' },
+  { han:'寅', en:'Yin',  animal:'Tiger',   elem:'Wood'  },
+  { han:'卯', en:'Mao',  animal:'Rabbit',  elem:'Wood'  },
+  { han:'辰', en:'Chen', animal:'Dragon',  elem:'Earth' },
+  { han:'巳', en:'Si',   animal:'Snake',   elem:'Fire'  },
+  { han:'午', en:'Wu',   animal:'Horse',   elem:'Fire'  },
+  { han:'未', en:'Wei',  animal:'Goat',    elem:'Earth' },
+  { han:'申', en:'Shen', animal:'Monkey',  elem:'Metal' },
+  { han:'酉', en:'You',  animal:'Rooster', elem:'Metal' },
+  { han:'戌', en:'Xu',   animal:'Dog',     elem:'Earth' },
+  { han:'亥', en:'Hai',  animal:'Pig',     elem:'Water' }
+];
+
+var TERMS = [
+  { deg:315, han:'立春', en:'Start of Spring',      order:0  },
+  { deg:345, han:'驚蟄', en:'Awakening of Insects', order:1  },
+  { deg:15,  han:'清明', en:'Clear and Bright',     order:2  },
+  { deg:45,  han:'立夏', en:'Start of Summer',      order:3  },
+  { deg:75,  han:'芒種', en:'Grain in Ear',         order:4  },
+  { deg:105, han:'小暑', en:'Minor Heat',           order:5  },
+  { deg:135, han:'立秋', en:'Start of Autumn',      order:6  },
+  { deg:165, han:'白露', en:'White Dew',            order:7  },
+  { deg:195, han:'寒露', en:'Cold Dew',             order:8  },
+  { deg:225, han:'立冬', en:'Start of Winter',      order:9  },
+  { deg:255, han:'大雪', en:'Major Snow',           order:10 },
+  { deg:285, han:'小寒', en:'Minor Cold',           order:11 }
+];
+
+/* city data: lon (deg E), meridian (deg of standard meridian), dst rule */
+var CITIES = [
+  { g:'Asia · Pacific', key:'seoul',    name:'Seoul, South Korea',        lon:126.9780, mer:135, dst:'kr'  },
+  { g:'Asia · Pacific', key:'namyangju',name:'Namyangju, South Korea',    lon:127.2165, mer:135, dst:'kr'  },
+  { g:'Asia · Pacific', key:'busan',    name:'Busan, South Korea',        lon:129.0756, mer:135, dst:'kr'  },
+  { g:'Asia · Pacific', key:'tokyo',    name:'Tokyo, Japan',              lon:139.6917, mer:135, dst:'none'},
+  { g:'Asia · Pacific', key:'osaka',    name:'Osaka, Japan',              lon:135.5023, mer:135, dst:'none'},
+  { g:'Asia · Pacific', key:'beijing',  name:'Beijing, China',            lon:116.4074, mer:120, dst:'none'},
+  { g:'Asia · Pacific', key:'shanghai', name:'Shanghai, China',           lon:121.4737, mer:120, dst:'none'},
+  { g:'Asia · Pacific', key:'hongkong', name:'Hong Kong',                 lon:114.1694, mer:120, dst:'none'},
+  { g:'Asia · Pacific', key:'taipei',   name:'Taipei, Taiwan',            lon:121.5654, mer:120, dst:'none'},
+  { g:'Asia · Pacific', key:'singapore',name:'Singapore',                 lon:103.8519, mer:120, dst:'none'},
+  { g:'Asia · Pacific', key:'bangkok',  name:'Bangkok, Thailand',         lon:100.5018, mer:105, dst:'none'},
+  { g:'Asia · Pacific', key:'manila',   name:'Manila, Philippines',       lon:120.9842, mer:120, dst:'none'},
+  { g:'Asia · Pacific', key:'jakarta',  name:'Jakarta, Indonesia',        lon:106.8456, mer:105, dst:'none'},
+  { g:'Asia · Pacific', key:'mumbai',   name:'Mumbai, India',             lon: 72.8777, mer: 82.5, dst:'none'},
+  { g:'Asia · Pacific', key:'delhi',    name:'New Delhi, India',          lon: 77.2090, mer: 82.5, dst:'none'},
+  { g:'Asia · Pacific', key:'sydney',   name:'Sydney, Australia',         lon:151.2093, mer:150, dst:'au'  },
+  { g:'Asia · Pacific', key:'melbourne',name:'Melbourne, Australia',      lon:144.9631, mer:150, dst:'au'  },
+  { g:'Asia · Pacific', key:'brisbane', name:'Brisbane, Australia',       lon:153.0251, mer:150, dst:'none'},
+  { g:'Asia · Pacific', key:'perth',    name:'Perth, Australia',          lon:115.8605, mer:120, dst:'none'},
+  { g:'Asia · Pacific', key:'auckland', name:'Auckland, New Zealand',     lon:174.7633, mer:180, dst:'nz'  },
+  { g:'Europe',         key:'london',   name:'London, United Kingdom',    lon: -0.1276, mer:  0, dst:'eu'  },
+  { g:'Europe',         key:'paris',    name:'Paris, France',             lon:  2.3522, mer: 15, dst:'eu'  },
+  { g:'Europe',         key:'berlin',   name:'Berlin, Germany',           lon: 13.4050, mer: 15, dst:'eu'  },
+  { g:'Europe',         key:'amsterdam',name:'Amsterdam, Netherlands',    lon:  4.9041, mer: 15, dst:'eu'  },
+  { g:'Europe',         key:'zurich',   name:'Zurich, Switzerland',       lon:  8.5417, mer: 15, dst:'eu'  },
+  { g:'Europe',         key:'madrid',   name:'Madrid, Spain',             lon: -3.7038, mer: 15, dst:'eu'  },
+  { g:'Europe',         key:'rome',     name:'Rome, Italy',               lon: 12.4964, mer: 15, dst:'eu'  },
+  { g:'Europe',         key:'stockholm',name:'Stockholm, Sweden',         lon: 18.0686, mer: 15, dst:'eu'  },
+  { g:'Europe',         key:'moscow',   name:'Moscow, Russia',            lon: 37.6173, mer: 45, dst:'none'},
+  { g:'Europe',         key:'istanbul', name:'Istanbul, Türkiye',         lon: 28.9784, mer: 45, dst:'none'},
+  { g:'Middle East · Africa', key:'dubai', name:'Dubai, UAE',             lon: 55.2708, mer: 60, dst:'none'},
+  { g:'Middle East · Africa', key:'cairo', name:'Cairo, Egypt',           lon: 31.2357, mer: 30, dst:'none'},
+  { g:'Middle East · Africa', key:'lagos', name:'Lagos, Nigeria',         lon:  3.3792, mer: 15, dst:'none'},
+  { g:'Middle East · Africa', key:'nairobi', name:'Nairobi, Kenya',       lon: 36.8219, mer: 45, dst:'none'},
+  { g:'Middle East · Africa', key:'johannesburg', name:'Johannesburg, South Africa', lon: 28.0473, mer: 30, dst:'none'},
+  { g:'Americas',       key:'newyork',  name:'New York, United States',   lon:-74.0060, mer: -75, dst:'us'  },
+  { g:'Americas',       key:'losangeles', name:'Los Angeles, United States', lon:-118.2437, mer:-120, dst:'us' },
+  { g:'Americas',       key:'chicago',  name:'Chicago, United States',    lon:-87.6298, mer: -90, dst:'us'  },
+  { g:'Americas',       key:'denver',   name:'Denver, United States',     lon:-104.9903, mer:-105, dst:'us' },
+  { g:'Americas',       key:'toronto',  name:'Toronto, Canada',           lon:-79.3832, mer: -75, dst:'us'  },
+  { g:'Americas',       key:'vancouver',name:'Vancouver, Canada',         lon:-123.1207, mer:-120, dst:'us' },
+  { g:'Americas',       key:'mexico',   name:'Mexico City, Mexico',       lon:-99.1332, mer: -90, dst:'none'},
+  { g:'Americas',       key:'saopaulo', name:'São Paulo, Brazil',         lon:-46.6333, mer: -45, dst:'none'},
+  { g:'Americas',       key:'buenosaires', name:'Buenos Aires, Argentina', lon:-58.3816, mer: -45, dst:'none'}
+];
+
+/* ---------- small date helpers ---------- */
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+
+function nthSundayUTC(y, month, n){           // month 1-12, n 1-based
+  var first = new Date(Date.UTC(y, month - 1, 1));
+  var dow = first.getUTCDay();                // 0 Sun
+  var day = 1 + ((7 - dow) % 7) + (n - 1) * 7;
+  return day;
+}
+function lastSundayUTC(y, month){
+  var last = new Date(Date.UTC(y, month, 0));  // last day of month
+  var dow = last.getUTCDay();
+  return last.getUTCDate() - dow;
+}
+function afterDate(y, m, d, ry, rm, rd){
+  if (m !== rm) return m > rm;
+  return d >= rd;
+}
+
+/* DST active on a local calendar date, by rule family. Date-level precision. */
+function dstActive(rule, y, m, d){
+  if (rule === 'none' || !rule) return false;
+  if (rule === 'eu'){
+    return afterDate(y, m, d, y, 3, lastSundayUTC(y, 3)) && !afterDate(y, m, d, y, 10, lastSundayUTC(y, 10));
+  }
+  if (rule === 'us'){
+    var on, off;
+    if (y >= 2007){ on = nthSundayUTC(y, 3, 2); off = nthSundayUTC(y, 11, 1); }
+    else if (y >= 1987){ on = nthSundayUTC(y, 4, 1); off = lastSundayUTC(y, 10); }
+    else { on = lastSundayUTC(y, 4); off = lastSundayUTC(y, 10); }
+    return afterDate(y, m, d, y, (y >= 2007 ? 3 : 4), on) && !afterDate(y, m, d, y, (y >= 2007 ? 11 : 10), off);
+  }
+  if (rule === 'au'){
+    var onA = nthSundayUTC(y, 10, 1), offA = nthSundayUTC(y, 4, 1);
+    if (m >= 10) return afterDate(y, m, d, y, 10, onA);
+    if (m <= 3) return true;
+    return !afterDate(y, m, d, y, 4, offA);
+  }
+  if (rule === 'nz'){
+    var onN = lastSundayUTC(y, 9), offN = nthSundayUTC(y, 4, 1);
+    if (m >= 10 || m <= 3) return true;
+    if (m === 9) return afterDate(y, m, d, y, 9, onN);
+    if (m === 4) return !afterDate(y, m, d, y, 4, offN);
+    return false;
+  }
+  if (rule === 'kr'){                            // Korea observed DST in 1987-88 only
+    if (y === 1987) return afterDate(y, m, d, y, 5, 10) && !afterDate(y, m, d, y, 10, 11);
+    if (y === 1988) return afterDate(y, m, d, y, 5, 8)  && !afterDate(y, m, d, y, 10, 9);
+    return false;
+  }
+  return false;
+}
+
+/* ---------- astronomy ---------- */
+var VSOP_L0 = [
+  [175347046,0,0],[3341656,4.6692568,6283.07585],[34894,4.6261,12566.1517],
+  [3497,2.7441,5753.3849],[3418,2.8289,3.5231],[3136,3.6277,77713.7715],
+  [2676,4.4181,7860.4194],[2343,6.1352,3930.2097],[1324,0.7425,11506.7698],
+  [1273,2.0371,529.691],[1199,1.1096,1577.3435],[990,5.233,5884.927],
+  [902,2.045,26.298],[857,3.508,398.149],[780,1.179,5223.694],
+  [753,2.533,5507.553],[505,4.583,18849.228],[492,4.205,775.523],
+  [357,2.92,0.067],[317,5.849,11790.629],[284,1.899,796.298],
+  [271,0.315,10977.079],[243,0.345,5486.778],[206,4.806,2544.314],
+  [205,1.869,5573.143],[202,2.458,6069.777],[156,0.833,213.299],
+  [132,3.411,2942.463],[126,1.083,20.775],[115,0.645,0.98],
+  [103,0.636,4694.003],[102,0.976,15720.839],[102,4.267,7.114],
+  [99,6.21,2146.17],[98,0.68,155.42],[86,5.98,161000.69],
+  [85,1.3,6275.96],[85,3.67,71430.7],[80,1.81,17260.15],
+  [79,3.04,12036.46],[75,1.76,5088.63],[74,3.5,3154.69],
+  [74,4.68,801.82],[70,0.83,9437.76],[62,3.98,8827.39],
+  [61,1.82,7084.9],[57,2.78,6286.6],[56,4.39,14143.5],
+  [56,3.47,6279.55],[52,0.19,12139.55],[52,1.33,1748.02],
+  [51,0.28,5856.48],[49,0.49,1194.45],[41,5.37,8429.24],
+  [41,2.4,19651.05],[39,6.17,10447.39],[37,6.04,10213.29],
+  [37,2.57,1059.38],[36,1.71,2352.87],[36,1.78,6812.77],
+  [33,0.59,17789.85],[30,0.44,83996.85],[30,2.74,1349.87],
+  [25,3.16,4690.48]
+];
+var VSOP_L1 = [
+  [628331966747,0,0],[206059,2.678235,6283.07585],[4303,2.6351,12566.1517],
+  [425,1.59,3.523],[119,5.796,26.298],[109,2.966,1577.344],
+  [93,2.59,18849.23],[72,1.14,529.69],[68,1.87,398.15],
+  [67,4.41,5507.55],[59,2.89,5223.69],[56,2.17,155.42],
+  [45,0.4,796.3],[36,0.47,775.52],[29,2.65,7.11],
+  [21,5.34,0.98],[19,1.85,5486.78],[19,4.97,213.3],
+  [17,2.99,6275.96],[16,0.03,2544.31]
+];
+var VSOP_L2 = [
+  [52919,0,0],[8720,1.0721,6283.0758],[309,0.867,12566.152],
+  [27,0.05,3.52],[16,5.19,26.3],[16,3.68,155.42],
+  [10,0.76,18849.23],[9,2.06,77713.77],[7,0.83,775.52],[5,4.66,1577.34]
+];
+var VSOP_L3 = [[289,5.844,6283.076],[35,0,0],[17,5.49,12566.15],[3,5.2,155.42],[1,4.72,3.52],[1,5.3,18849.23]];
+var VSOP_L4 = [[114,3.142,0],[8,4.13,6283.08],[1,3.84,12566.15]];
+var VSOP_L5 = [[1,3.14,0]];
+var VSOP = [VSOP_L0, VSOP_L1, VSOP_L2, VSOP_L3, VSOP_L4, VSOP_L5];
+
+function vsopSum(terms, tau){
+  var s = 0;
+  for (var i = 0; i < terms.length; i++){
+    s += terms[i][0] * Math.cos(terms[i][1] + terms[i][2] * tau);
+  }
+  return s;
+}
+
+/* apparent geocentric longitude of the Sun, degrees [0,360) */
+function sunLongitude(jd){
+  var tau = (jd - 2451545.0) / 365250.0;
+  var l = 0, p = 1;
+  for (var k = 0; k < VSOP.length; k++){
+    l += vsopSum(VSOP[k], tau) * p;
+    p *= tau;
+  }
+  var deg = l / 1e8 * 180 / Math.PI + 180.0;
+  var t = tau * 10.0;
+  var omega = (125.04 - 1934.136 * t) * Math.PI / 180;
+  deg += -0.00478 * Math.sin(omega) - 0.00569;
+  deg = deg % 360;
+  return deg < 0 ? deg + 360 : deg;
+}
+
+function angleDiff(a, target){
+  var d = (a - target) % 360;
+  if (d > 180) d -= 360;
+  if (d < -180) d += 360;
+  return d;
+}
+
+/* Julian day (UT) when the Sun reaches a given apparent longitude, near a year */
+function solarTermJD(year, deg){
+  var jd = Date.UTC(year, 2, 20) / 86400000 + 2440587.5 + angleDiff(deg, 0) / 0.9856473;
+  for (var i = 0; i < 9; i++){
+    var d = angleDiff(sunLongitude(jd), deg);
+    jd -= d / 0.9856473;
+  }
+  return jd;
+}
+
+function jdnFromDate(y, m, d){
+  var a = Math.floor((14 - m) / 12);
+  var yy = y + 4800 - a;
+  var mm = m + 12 * a - 3;
+  return d + Math.floor((153 * mm + 2) / 5) + 365 * yy + Math.floor(yy / 4)
+       - Math.floor(yy / 100) + Math.floor(yy / 400) - 32045;
+}
+
+function mod(n, m){ return ((n % m) + m) % m; }
+
+function termLocalLabel(jd, offsetMinutes){
+  var ms = (jd - 2440587.5) * 86400000 + offsetMinutes * 60000;
+  var dt = new Date(ms);
+  var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return dt.getUTCDate() + ' ' + months[dt.getUTCMonth()] + ' ' + dt.getUTCFullYear();
+}
+
+/* ---------- the calculation ---------- */
+function compute(o){
+  var stdOffsetMin = Math.round(o.mer / 15 * 60);
+  var lmt = (o.lon - o.mer) * 4;                 // minutes, east positive
+  var dstMin = o.dst ? -60 : 0;
+  var shift = lmt + dstMin;
+
+  var total = o.hh * 60 + o.mm + shift;
+  var dayShift = Math.floor(total / 1440);
+  var tod = total - dayShift * 1440;
+  var tstH = Math.floor(tod / 60), tstM = Math.round(tod % 60);
+  if (tstM === 60){ tstM = 0; tstH += 1; }
+
+  /* absolute instant of birth */
+  var utcMs = Date.UTC(o.y, o.m - 1, o.d, o.hh, o.mm) - (stdOffsetMin + (o.dst ? 60 : 0)) * 60000;
+  var jdBirth = utcMs / 86400000 + 2440587.5;
+
+  /* year pillar — 立春 of that calendar year */
+  var lichunJD = solarTermJD(o.y, 315);
+  var effYear = jdBirth >= lichunJD ? o.y : o.y - 1;
+  var yIdx = mod(effYear - 4, 60);
+
+  /* month pillar — last 節 boundary at or before birth */
+  var bestOrder = 0, bestJD = -Infinity;
+  for (var i = 0; i < TERMS.length; i++){
+    for (var dy = -1; dy <= 1; dy++){
+      var jt = solarTermJD(o.y + dy, TERMS[i].deg);
+      if (jt <= jdBirth && jt > bestJD){ bestJD = jt; bestOrder = TERMS[i].order; }
+    }
+  }
+  var monthTerm = null;
+  for (var j = 0; j < TERMS.length; j++) if (TERMS[j].order === bestOrder) monthTerm = TERMS[j];
+  var startStem = mod(effYear - 4, 10) % 5 * 2 + 2;    // 甲己→丙, 乙庚→戊, 丙辛→庚, 丁壬→壬, 戊癸→甲
+  var mStem = mod(startStem + bestOrder, 10);
+  var mBranch = mod(2 + bestOrder, 12);
+
+  /* day pillar — Julian day number on the true-solar date; 23:00 day rule */
+  var base = new Date(Date.UTC(o.y, o.m - 1, o.d));
+  base.setUTCDate(base.getUTCDate() + dayShift + (tod >= 1380 ? 1 : 0));
+  var by = base.getUTCFullYear(), bm = base.getUTCMonth() + 1, bd = base.getUTCDate();
+  var dIdx = mod(jdnFromDate(by, bm, bd) + 49, 60);
+  var dStem = dIdx % 10, dBranch = dIdx % 12;
+
+  /* hour pillar from true solar time */
+  var hBranch = Math.floor(mod(tod + 60, 1440) / 120);
+  var hStem = mod((dStem % 5) * 2 + hBranch, 10);
+
+  /* what an ordinary clock-based app would say */
+  var clockBranch = Math.floor(mod(o.hh * 60 + o.mm + 60, 1440) / 120);
+
+  /* element surface count */
+  var counts = { Wood:0, Fire:0, Earth:0, Metal:0, Water:0 };
+  var stemIdx = [yIdx % 10, mStem, dStem, hStem];
+  var branchIdx = [yIdx % 12, mBranch, dBranch, hBranch];
+  for (var s = 0; s < 4; s++){
+    counts[STEMS[stemIdx[s]].elem] += 1;
+    counts[BRANCHES[branchIdx[s]].elem] += 1;
+  }
+
+  var localOff = stdOffsetMin + (o.dst ? 60 : 0);
+
+  return {
+    lmt: lmt, dstMin: dstMin, shift: shift,
+    tod: tod, dayShift: dayShift, tstH: tstH, tstM: tstM,
+    tstLabel: pad2(tstH) + ':' + pad2(tstM),
+    year:   { idx:yIdx, stem:yIdx % 10, branch:yIdx % 12, effYear:effYear,
+              termJD:lichunJD, termLabel:termLocalLabel(lichunJD, localOff) },
+    month:  { stem:mStem, branch:mBranch, term:monthTerm,
+              termLabel:termLocalLabel(bestJD, localOff) },
+    day:    { idx:dIdx, stem:dStem, branch:dBranch, date:{y:by,m:bm,d:bd} },
+    hour:   { stem:hStem, branch:hBranch, clockBranch:clockBranch },
+    counts: counts,
+    changedHour: hBranch !== clockBranch
+  };
+}
+
+if (typeof module !== 'undefined') module.exports = { compute:compute, STEMS:STEMS, BRANCHES:BRANCHES, CITIES:CITIES,
+  solarTermJD:solarTermJD, sunLongitude:sunLongitude, dstActive:dstActive, jdnFromDate:jdnFromDate };
+</script>
+
+<script>
+/* ============================================================
+   UI
+   ============================================================ */
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+
+  var ELEM_COLOR = { Wood:'var(--wood)', Fire:'var(--fire)', Earth:'var(--earth)', Metal:'var(--metal)', Water:'var(--water)' };
+  var ELEM_HAN = { Wood:'木', Fire:'火', Earth:'土', Metal:'金', Water:'水' };
+  var ELEM_ORDER = ['Wood','Fire','Earth','Metal','Water'];
+  var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function niceDate(d){ return d.d + ' ' + MONTHS[d.m - 1] + ' ' + d.y; }
+  function listJoin(a){
+    if (a.length === 1) return a[0];
+    if (a.length === 2) return a[0] + ' and ' + a[1];
+    return a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+  }
+
+  /* --- build city select --- */
+  var citySel = $('city');
+  var groups = {};
+  CITIES.forEach(function(c){
+    if (!groups[c.g]){
+      var og = document.createElement('optgroup');
+      og.label = c.g;
+      citySel.appendChild(og);
+      groups[c.g] = og;
+    }
+    var op = document.createElement('option');
+    op.value = c.key; op.textContent = c.name;
+    groups[c.g].appendChild(op);
+  });
+  var custom = document.createElement('option');
+  custom.value = 'custom'; custom.textContent = 'Other — custom longitude / UTC offset';
+  citySel.appendChild(custom);
+
+  /* --- build UTC offset select for custom --- */
+  var offSel = $('utcOff');
+  for (var h = -12; h <= 14; h += 0.5){
+    var v = (h >= 0 ? '+' : '−') + Math.abs(h);
+    var op = document.createElement('option');
+    op.value = String(h);
+    op.textContent = 'UTC' + (h >= 0 ? '+' : '−') + (Math.abs(h) % 1 === 0 ? Math.abs(h) : Math.abs(h).toFixed(1));
+    offSel.appendChild(op);
+  }
+  offSel.value = '9';
+
+
+  function cityObj(){
+    if (citySel.value === 'custom') return null;
+    for (var i = 0; i < CITIES.length; i++) if (CITIES[i].key === citySel.value) return CITIES[i];
+    return null;
+  }
+
+  /* set the checkbox from the city's DST rule, unless this date/city was already synced */
+  var lastSyncKey = null;
+
+  function readState(){
+    var dstr = $('birthDate').value || '1995-05-14';
+    var tstr = $('birthTime').value || '09:30';
+    var dp = dstr.split('-').map(Number);
+    var tp = tstr.split(':').map(Number);
+    var c = cityObj();
+    var lon, mer, rule;
+    if (c){ lon = c.lon; mer = c.mer; rule = c.dst; }
+    else {
+      lon = parseFloat($('lon').value);
+      if (isNaN(lon) || lon < -180 || lon > 180) lon = 127;
+      mer = parseFloat(offSel.value) * 15;
+      rule = 'none';
+    }
+    return {
+      y:dp[0], m:dp[1], d:dp[2], hh:tp[0], mm:tp[1],
+      lon:lon, mer:mer, rule:rule, city:c,
+      dst: $('dst').checked
+    };
+  }
+
+  function syncAux(st){
+    /* custom fields visibility */
+    $('customWrap').hidden = !!st.city;
+    var key = st.y + '-' + st.m + '-' + st.d + '|' + citySel.value;
+    if (key === lastSyncKey) return false;
+    lastSyncKey = key;
+    if (st.city){
+      $('dst').checked = dstActive(st.city.dst, st.y, st.m, st.d);
+      var hint = $('dstHint');
+      if (st.city.dst === 'none') hint.textContent = 'No DST assumed for ' + st.city.name.split(',')[0] + ' — tick the box if daylight saving was in effect on your birth date.';
+      else hint.textContent = 'Auto-detected from ' + st.city.name.split(',')[0] + "'s DST rule — untick if your birth record says otherwise.";
+    } else {
+      $('dstHint').textContent = 'Set this if the place kept daylight saving time on your birth date.';
+    }
+    return true;
+  }
+
+  function elClass(e){ return 'el' + e; }
+
+  function renderPillar(role, sub, stemIdx, branchIdx, isSelf){
+    var st = STEMS[stemIdx], br = BRANCHES[branchIdx];
+    return '<div class="pil' + (isSelf ? ' self' : '') + '">' +
+      '<div class="pl">' + role + '</div>' +
+      '<div class="cell stem ' + elClass(st.elem) + '">' +
+        '<div class="h">' + st.han + '</div>' +
+        '<div class="e">' + st.en + ' · ' + st.elem + '</div>' +
+      '</div>' +
+      '<div class="cell branch ' + elClass(br.elem) + '">' +
+        '<div class="h">' + br.han + '</div>' +
+        '<div class="e">' + br.en + ' · ' + br.elem + '</div>' +
+      '</div>' +
+      '<div class="pn">' + sub + '</div>' +
+    '</div>';
+  }
+
+  function buildDial(res){
+    var host = $('dial');
+    var svgNS = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(svgNS, 'svg');
+    svg.setAttribute('viewBox', '-110 -110 220 220');
+    var R = 100, rIn = 56;
+
+    function pt(r, deg){
+      var rad = deg * Math.PI / 180;
+      return [ (r * Math.sin(rad)).toFixed(2), (-r * Math.cos(rad)).toFixed(2) ];
+    }
+    function wedge(a1, a2, r0, r1){
+      var p1 = pt(r1, a1), p2 = pt(r1, a2), p3 = pt(r0, a2), p4 = pt(r0, a1);
+      return 'M' + p1[0] + ' ' + p1[1] + 'A' + r1 + ' ' + r1 + ' 0 0 1 ' + p2[0] + ' ' + p2[1] +
+             'L' + p3[0] + ' ' + p3[1] + 'A' + r0 + ' ' + r0 + ' 0 0 0 ' + p4[0] + ' ' + p4[1] + 'Z';
+    }
+    var sunBranch = res.hour.branch, clockBranch = res.hour.clockBranch;
+
+    function add(tag, attrs, text){
+      var el = document.createElementNS(svgNS, tag);
+      for (var k in attrs) if (attrs.hasOwnProperty(k)) el.setAttribute(k, attrs[k]);
+      if (text != null) el.textContent = text;
+      svg.appendChild(el);
+      return el;
+    }
+
+    add('circle', { cx:0, cy:0, r:R+2,  fill:'none', stroke:'rgba(212,175,55,.16)', 'stroke-width':'0.7' });
+    add('circle', { cx:0, cy:0, r:rIn-3, fill:'none', stroke:'rgba(212,175,55,.13)', 'stroke-width':'0.7' });
+
+    for (var b = 0; b < 12; b++){
+      var t0 = (23 + 2 * b) % 24;
+      var a1 = (t0 - 12) * 15, a2 = a1 + 30;
+      var isSun = b === sunBranch, isClock = b === clockBranch;
+      var attrs = { d:wedge(a1, a2, rIn, R), fill: isSun ? 'rgba(212,175,55,.17)' : (isClock ? 'rgba(255,255,255,.05)' : 'rgba(255,255,255,.022)'),
+                    stroke: isSun ? 'rgba(212,175,55,.55)' : 'rgba(212,175,55,.12)', 'stroke-width': isSun ? '1' : '0.6' };
+      if (isClock && !isSun) attrs['stroke-dasharray'] = '2 3';
+      add('path', attrs);
+      var mid = a1 + 15;
+      var lp = pt((rIn + R) / 2, mid);
+      add('text', { x:lp[0], y:lp[1], 'text-anchor':'middle', 'dominant-baseline':'central',
+                    'font-family':'Hahmlet, serif', 'font-size': isSun ? '13' : '11',
+                    fill: isSun ? '#E9D29A' : 'rgba(200,210,228,.55)' }, BRANCHES[b].han);
+    }
+    /* hour ticks */
+    for (var hh = 0; hh < 24; hh++){
+      var a = (hh - 12) * 15;
+      var p1 = pt(R - 3, a), p2 = pt(R + 1, a);
+      add('line', { x1:p1[0], y1:p1[1], x2:p2[0], y2:p2[1], stroke:'rgba(212,175,55,.35)', 'stroke-width': hh % 2 === 0 ? '1' : '0.5' });
+    }
+
+    /* clock needle (ghost) */
+    var cAng = (res.clockTod !== undefined ? res.clockTod : 0) / 60;
+    var cDeg = (cAng - 12) * 15;
+    var g1 = document.createElementNS(svgNS, 'g');
+    g1.setAttribute('transform', 'rotate(' + cDeg.toFixed(2) + ')');
+    var cl = document.createElementNS(svgNS, 'line');
+    cl.setAttribute('x1', 0); cl.setAttribute('y1', 10); cl.setAttribute('x2', 0); cl.setAttribute('y2', -(rIn + 6));
+    cl.setAttribute('stroke', 'rgba(180,193,214,.65)'); cl.setAttribute('stroke-width', '1.2');
+    cl.setAttribute('stroke-dasharray', '3 3'); cl.setAttribute('stroke-linecap', 'round');
+    g1.appendChild(cl); svg.appendChild(g1);
+
+    /* solar needle */
+    var sAng = res.tod / 60;
+    var sDeg = (sAng - 12) * 15;
+    var g2 = document.createElementNS(svgNS, 'g');
+    g2.setAttribute('transform', 'rotate(' + sDeg.toFixed(2) + ')');
+    g2.style.transition = 'transform .9s cubic-bezier(.2,.8,.2,1)';
+    var sl = document.createElementNS(svgNS, 'line');
+    sl.setAttribute('x1', 0); sl.setAttribute('y1', 12); sl.setAttribute('x2', 0); sl.setAttribute('y2', -(R - 6));
+    sl.setAttribute('stroke', '#E9D29A'); sl.setAttribute('stroke-width', '2.2'); sl.setAttribute('stroke-linecap', 'round');
+    g2.appendChild(sl);
+    var tip = document.createElementNS(svgNS, 'circle');
+    tip.setAttribute('cx', 0); tip.setAttribute('cy', -(R - 6)); tip.setAttribute('r', 3.2); tip.setAttribute('fill', '#E9D29A');
+    g2.appendChild(tip);
+    svg.appendChild(g2);
+
+    var old = host.querySelector('svg');
+    if (old) host.removeChild(old);
+    host.insertBefore(svg, host.firstChild);
+  }
+
+  function render(){
+    var st = readState();
+    if (syncAux(st)) st = readState();   // auto-DST may have changed the checkbox
+
+    if (!$('birthDate').value || !$('birthTime').value) return;
+    if (isNaN(st.y) || isNaN(st.hh)) return;
+
+    var res = compute(st);
+    res.clockTod = st.hh * 60 + st.mm;
+
+    /* ---- true solar time ---- */
+    $('tstTime').innerHTML = res.tstLabel.slice(0, 2) + '<span>:</span>' + res.tstLabel.slice(3);
+    var shiftAbs = Math.abs(Math.round(res.shift));
+    $('shiftBadge').textContent = shiftAbs === 0 ? '±0 min' : (res.shift < 0 ? '−' : '+') + shiftAbs + ' min';
+    $('dialTime').textContent = res.tstLabel;
+
+    var dateNote = '';
+    if (res.dayShift !== 0){
+      var dd = new Date(Date.UTC(st.y, st.m - 1, st.d));
+      dd.setUTCDate(dd.getUTCDate() + res.dayShift);
+      dateNote = ' · falls on ' + dd.getUTCDate() + '/' + (dd.getUTCMonth() + 1) + '/' + dd.getUTCFullYear();
+    }
+    var cityName = st.city ? st.city.name : 'your coordinates';
+    var lonTxt = st.lon.toFixed(2).replace('-', '−');
+    $('tstSub').textContent = shiftAbs === 0
+      ? 'At ' + cityName + ' (longitude ' + lonTxt + '°), your clock already agreed with the sun' + dateNote + '.'
+      : 'At ' + cityName + ' (longitude ' + lonTxt + '°), the sun was ' + shiftAbs + ' minutes ' +
+        (res.shift < 0 ? 'behind' : 'ahead of') + ' your clock' + dateNote + '.';
+
+    var lmtTxt = (res.lmt >= 0 ? '+' : '−') + Math.abs(res.lmt).toFixed(1).replace(/\.0$/, '') + '′';
+    $('breakdown').innerHTML =
+      '<div class="bd"><div class="k">Clock</div><div class="v">' + pad2(st.hh) + ':' + pad2(st.mm) + '</div></div>' +
+      '<div class="bd ' + (res.dstMin ? 'neg' : '') + '"><div class="k">DST</div><div class="v">' + (res.dstMin ? '−60′' : '—') + '</div></div>' +
+      '<div class="bd ' + (res.lmt < 0 ? 'neg' : 'pos') + '"><div class="k">Longitude</div><div class="v">' + lmtTxt + '</div></div>' +
+      '<div class="bd final"><div class="k">True solar</div><div class="v">' + res.tstLabel + '</div></div>';
+
+    buildDial(res);
+
+    var vb = $('verdict');
+    var sunB = BRANCHES[res.hour.branch], clkB = BRANCHES[res.hour.clockBranch];
+    if (res.changedHour){
+      vb.className = 'verdict';
+      vb.innerHTML = 'Your clock time points to the <b>' + clkB.han + ' (' + clkB.animal + ')</b> hour, but at true solar time you were born in the <b>' +
+        sunB.han + ' (' + sunB.animal + ')</b> hour. A clock-only reading would have given you a different hour pillar.';
+    } else {
+      vb.className = 'verdict hold';
+      var into = Math.floor((res.tod - ((res.hour.branch * 2 + 23) % 24) * 60 + 1440) % 1440);
+      vb.innerHTML = 'Your clock correction stayed inside the same block: the <b>' + sunB.han + ' (' + sunB.animal + ')</b> hour holds, ' +
+        into + ' minutes in. ' + (120 - into) + ' minutes would have moved you to the next hour pillar.';
+    }
+
+    /* ---- pillars ---- */
+    $('pillars').innerHTML =
+      renderPillar('Hour', STEMS[res.hour.stem].en + ' ' + BRANCHES[res.hour.branch].han, res.hour.stem, res.hour.branch, false) +
+      renderPillar('Day · Self', STEMS[res.day.stem].en + ' ' + BRANCHES[res.day.branch].han, res.day.stem, res.day.branch, true) +
+      renderPillar('Month', STEMS[res.month.stem].en + ' ' + BRANCHES[res.month.branch].han, res.month.stem, res.month.branch, false) +
+      renderPillar('Year', STEMS[res.year.stem].en + ' ' + BRANCHES[res.year.branch].han, res.year.stem, res.year.branch, false);
+
+    var dtxt = res.day.date;
+    $('pillarNote').innerHTML = 'Year counted from <b>立春</b> (' + res.year.termLabel + ') · Month turns at <b>' +
+      res.month.term.han + '</b> (' + res.month.termLabel + ') · Day pillar for ' + niceDate(dtxt) +
+      (res.tod >= 1380 ? ' — advanced at 23:00 true solar time' : '') + '.';
+
+    /* ---- day master ---- */
+    var dstem = STEMS[res.day.stem];
+    $('dmHanja').textContent = dstem.han;
+    $('dmName').innerHTML = dstem.en + ' ' + dstem.elem + ' <b>(' + dstem.han + ELEM_HAN[dstem.elem] + ')</b>';
+    $('dmEpithet').textContent = dstem.epithet + ' / ' + dstem.role;
+    $('dmFacts').innerHTML =
+      '<span class="fact">Element <b>' + dstem.elem + '</b></span>' +
+      '<span class="fact">' + (dstem.yang ? 'Yang' : 'Yin') + ' <b>' + (dstem.yang ? 'active' : 'receptive') + '</b></span>' +
+      '<span class="fact">At best <b>' + dstem.best + '</b></span>' +
+      '<span class="fact">Watch <b>' + dstem.watch + '</b></span>';
+    $('dmInsight').textContent = dstem.insight;
+    $('y2027').innerHTML = dstem.y2027;
+
+    /* ---- elements ---- */
+    var html = '';
+    var total = 8;
+    ELEM_ORDER.forEach(function(e){
+      var n = res.counts[e];
+      var pct = n / total * 100;
+      html += '<div class="bar-row"><div class="nm">' + e + '</div>' +
+        '<div class="bar-track"><div class="bar-fill" style="width:' + (pct === 0 ? 0 : Math.max(pct, 2)) + '%;background:' + ELEM_COLOR[e] + '"></div></div>' +
+        '<div class="pc">' + n + '/8 · ' + (pct % 1 === 0 ? pct : pct.toFixed(1)) + '%</div></div>';
+    });
+    $('elements').innerHTML = html;
+
+    var max = -1, maxE = [], minE = [];
+    ELEM_ORDER.forEach(function(e){ if (res.counts[e] > max) max = res.counts[e]; });
+    ELEM_ORDER.forEach(function(e){ if (res.counts[e] === max) maxE.push(e); });
+    var mm = Math.min.apply(null, ELEM_ORDER.map(function(e){ return res.counts[e]; }));
+    ELEM_ORDER.forEach(function(e){ if (res.counts[e] === mm) minE.push(e); });
+    var empty = ELEM_ORDER.filter(function(e){ return res.counts[e] === 0; });
+    $('elNote').innerHTML = 'Strongest: <b>' + listJoin(maxE) + '</b> (' + max + '/8). ' +
+      (empty.length ? 'Absent on the surface: <b>' + listJoin(empty) + '</b> — ' +
+                       (empty.length > 1 ? 'those elements reach' : 'that element reaches') +
+                       ' you through cycles and hidden stems, not through absence of need.'
+                    : 'Lightest: <b>' + listJoin(minE) + '</b> (' + mm + '/8).') +
+      ' Surface count of the eight visible characters; hidden stems are read in the full report.';
+  }
+
+  /* ---- events ---- */
+  ['birthDate', 'birthTime', 'city', 'lon', 'utcOff'].forEach(function(id){
+    $(id).addEventListener('change', function(){ render(); });
+    $(id).addEventListener('input', function(){ render(); });
+  });
+  $('dst').addEventListener('change', function(){ render(); });
+
+  $('chipSample').addEventListener('click', function(){
+    $('city').value = 'london';
+    $('birthDate').value = '1995-05-14';
+    $('birthTime').value = '09:30';
+    render();                       /* EU rule auto-ticks DST for this date */
+    $('dst').checked = true;
+    render();
+    this.classList.add('on');
+  });
+
+  /* initial paint */
+  citySel.value = 'london';
+  render();
+})();
+</script>
+</body>
+</html>
