@@ -8,16 +8,41 @@
 <meta name="description" content="Free Korean saju calculator: your exact true solar time, four pillars, Day Master, a couple chemistry check and 2027 Red Goat preview — calibrated to the sun at your birthplace.">
 <meta property="og:title" content="Your True Solar Time &amp; Day Master — True Solar Saju">
 <meta property="og:description" content="Korean four-pillars astrology calibrated to the actual sun at your birthplace, not the clock on the wall.">
+<link rel="canonical" href="https://truesolarsaju.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://truesolarsaju.github.io/">
+<meta property="og:site_name" content="True Solar Saju">
+<meta property="og:image" content="https://truesolarsaju.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="True Solar Saju — your Korean four-pillars chart and Day Master, corrected to the real sun at your birthplace">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Your True Solar Time &amp; Day Master — True Solar Saju">
+<meta name="twitter:description" content="Free Korean saju calculator calibrated to the actual sun at your birthplace.">
+<meta name="twitter:image" content="https://truesolarsaju.github.io/og-image.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/tss-sans-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/bodoni-moda-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+  /* self-hosted fonts (see /fonts/README.md) — no third-party requests */
+  @font-face{font-family:'Bodoni Moda';font-style:normal;font-weight:400;font-display:swap;
+    src:url('/fonts/bodoni-moda-latin-400-normal.woff2') format('woff2')}
+  @font-face{font-family:'Bodoni Moda';font-style:italic;font-weight:400;font-display:swap;
+    src:url('/fonts/bodoni-moda-latin-400-italic.woff2') format('woff2')}
+  @font-face{font-family:'TSS Sans Latin';font-style:normal;font-weight:45 930;font-display:swap;
+    src:url('/fonts/tss-sans-latin-var.woff2') format('woff2-variations'),
+        url('/fonts/tss-sans-latin-var.woff2') format('woff2')}
   :root{
     --navy:#0D1526; --navy-2:#131F38; --navy-3:#0A101C;
     --gold:#D4AF37; --gold-2:#E9D29A; --gold-3:#B08D25;
     --line:rgba(212,175,55,.22); --line-soft:rgba(212,175,55,.12);
-    --ink:#EDF1F8; --muted:#95A2B9; --muted-2:#6E7C95;
+    --ink:#EDF1F8; --muted:#95A2B9; --muted-2:#8A97AE;
     --wood:#3F9C5E; --fire:#C8402F; --earth:#BE8C15; --metal:#66788F; --water:#2E6FD0;
     --display:'Bodoni Moda', 'Hahmlet', Georgia, serif;
     --cjk:'Hahmlet', 'Bodoni Moda', serif;
-    --sans:'Pretendard', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --sans:'TSS Sans Latin', 'Pretendard', system-ui, -apple-system, 'Segoe UI', sans-serif;
     color-scheme: dark;
   }
   *{box-sizing:border-box}
@@ -86,7 +111,7 @@
   .field{display:flex;flex-direction:column;gap:6px;min-width:0}
   .field.full{grid-column:1 / -1}
   label.lbl{
-    font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+    font-size:11px;letter-spacing:.16em;text-transform:uppercase;
     color:var(--muted-2);font-weight:600
   }
   input[type=date],input[type=time],input[type=number],select{
@@ -141,7 +166,7 @@
   }
   .bd{flex:1;min-width:0;padding:9px 10px;text-align:center}
   .bd + .bd{border-left:1px solid rgba(255,255,255,.07)}
-  .bd .k{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2)}
+  .bd .k{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2)}
   .bd .v{font-family:var(--display);font-size:15px;margin-top:3px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .bd.neg .v{color:#E39A8E}
   .bd.pos .v{color:#8FC9A3}
@@ -156,7 +181,7 @@
   }
   .dial-center .t{font-family:var(--display);font-size:25px;color:var(--gold-2);
     font-variant-numeric:tabular-nums;line-height:1}
-  .dial-center .c{font-size:8.5px;letter-spacing:.2em;color:var(--muted-2);text-transform:uppercase}
+  .dial-center .c{font-size:10px;letter-spacing:.2em;color:var(--muted-2);text-transform:uppercase}
   .legend{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:6px;
     font-size:10.5px;letter-spacing:.1em;color:var(--muted-2);text-transform:uppercase}
   .legend i{display:inline-block;width:16px;height:2px;vertical-align:middle;margin-right:6px;border-radius:2px}
@@ -178,7 +203,7 @@
   .pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
   .pil{min-width:0}
   .pil .pl{
-    font-size:8.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted-2);
+    font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted-2);
     text-align:center;margin:0 0 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis
   }
   .pil.self .pl{color:var(--gold)}
@@ -191,7 +216,7 @@
   .cell.stem{box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
   .cell.branch{box-shadow:inset 0 0 0 1px rgba(0,0,0,.18);filter:saturate(.94) brightness(.86)}
   .pil.self .cell.stem{box-shadow:0 0 0 1.5px var(--gold-2), inset 0 0 0 1px rgba(255,255,255,.16)}
-  .pil .pn{font-size:9px;letter-spacing:.09em;text-align:center;color:var(--muted);
+  .pil .pn{font-size:10px;letter-spacing:.09em;text-align:center;color:var(--muted);
     text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .elWood{background:var(--wood)} .elFire{background:var(--fire)} .elEarth{background:var(--earth)}
   .elMetal{background:var(--metal)} .elWater{background:var(--water)}
@@ -225,7 +250,7 @@
     margin:16px 0 0;padding:13px 14px;border:1px solid var(--line);border-radius:12px;
     background:linear-gradient(135deg,rgba(212,175,55,.10),rgba(212,175,55,.02))
   }
-  .y2027 .k{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:5px}
+  .y2027 .k{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:5px}
   .y2027 .v{font-size:14.5px;line-height:1.62}
   .y2027 .v b{color:var(--gold-2);font-weight:600}
 
@@ -261,7 +286,7 @@
   p.tiny{font-size:10.5px;color:var(--muted-2);margin:14px 0 0;letter-spacing:.03em;max-width:none}
 
   /* ---------- conversion: value list, parts, trust ---------- */
-  p.cta-eyebrow{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);
+  p.cta-eyebrow{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);
     font-weight:600;margin:0 0 9px}
   .values{list-style:none;margin:0 0 18px;padding:0;text-align:left;
     display:flex;flex-direction:column;gap:11px}
@@ -274,12 +299,12 @@
   .values .vt{min-width:0;font-size:13px;line-height:1.5;color:var(--muted)}
   .values .vt b{display:block;color:var(--ink);font-weight:600;font-size:13.5px;margin-bottom:2px}
   .parts{margin:18px 0 0;padding:15px 0 0;border-top:1px solid rgba(212,175,55,.2);text-align:left}
-  p.parts-h{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted-2);
+  p.parts-h{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted-2);
     margin:0 0 10px;max-width:none}
   .parts-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:7px}
   .parts-list li{min-width:0;border:1px solid rgba(255,255,255,.09);border-radius:9px;
     padding:8px 9px;background:rgba(10,16,28,.42)}
-  .parts-list .pnum{display:block;font-size:8px;letter-spacing:.16em;text-transform:uppercase;
+  .parts-list .pnum{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;
     color:var(--gold);margin-bottom:3px}
   .parts-list .pname{display:block;font-size:10.5px;line-height:1.36;color:#D5DDEC}
   p.trust{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;
@@ -288,7 +313,7 @@
 
   /* ---------- product ladder ---------- */
   .ladder{margin:20px 0 0;padding:16px 0 0;border-top:1px solid rgba(212,175,55,.2);text-align:left}
-  p.ladder-h{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted-2);
+  p.ladder-h{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted-2);
     margin:0 0 4px;max-width:none}
   p.ladder-sub{font-size:12px;line-height:1.5;color:var(--muted-2);margin:0 0 12px;max-width:none}
   .ladder-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
@@ -315,7 +340,7 @@
   .sheet.pre{display:block}
   .sheet.pre .col{display:block;max-width:560px;margin:0 auto}
   .sheet.pre .col:last-child{display:none}
-  .calc-actions{margin:18px 0 0;padding:16px 0 0;border-top:1px solid rgba(255,255,255,.08)}
+  .calc-actions{margin:12px 0 0;padding:12px 0 0;border-top:1px solid rgba(255,255,255,.08)}
   .calc-note{margin:0 0 11px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
     color:var(--gold-2);text-align:center;line-height:1.5}
   .calc-btn{width:100%;border:0;cursor:pointer;font-family:var(--sans);
@@ -367,7 +392,7 @@
     transform-origin:50% 50%;animation:orbspin 12s linear infinite reverse}
   .orb-core{fill:url(#loadSun)}
   @keyframes orbspin{to{transform:rotate(360deg)}}
-  .load-kicker{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;
+  .load-kicker{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;
     color:var(--gold);font-weight:600;margin:0 0 4px}
   .load-title{font-family:var(--display);font-weight:400;font-size:17.5px;
     line-height:1.2;margin:0;color:var(--ink)}
@@ -383,7 +408,7 @@
     color:var(--muted-2);transition:color .35s ease}
   .load-steps .dot{width:15px;height:15px;flex:none;border-radius:50%;
     border:1px solid rgba(255,255,255,.16);
-    display:inline-flex;align-items:center;justify-content:center;font-size:8.5px;
+    display:inline-flex;align-items:center;justify-content:center;font-size:10px;
     transition:border-color .3s ease, background .3s ease, box-shadow .3s ease}
   .load-steps li.on{color:var(--ink)}
   .load-steps li.on .dot{border-color:rgba(212,175,55,.85);box-shadow:0 0 0 3px rgba(212,175,55,.10)}
@@ -404,8 +429,8 @@
 
   details{border-top:1px solid rgba(255,255,255,.08);padding:12px 0 0;margin-top:4px}
   details summary{
-    cursor:pointer;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--muted-2);list-style:none
+    cursor:pointer;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--muted);list-style:none;padding:12px 0;margin:-12px 0
   }
   details summary::-webkit-details-marker{display:none}
   details summary::after{content:" +";color:var(--gold)}
@@ -430,6 +455,40 @@
     .orbit{max-width:560px}
   }
 
+  /* ---------- result order: Day Master first on one-column layouts ---------- */
+  html{overflow-anchor:none}   /* the 1→2 column switch must not drag the viewport (scroll anchoring) */
+  @media (max-width:939.98px){
+    .sheet:not(.pre){display:flex;flex-direction:column}
+    .sheet:not(.pre) .col{display:contents}
+    .ord-input{order:0} .ord-load{order:1} .ord-dm{order:2} .ord-tst{order:3}
+    .ord-pil{order:4} .ord-el{order:5} .ord-cta{order:6}
+  }
+  .res.is-off{display:none !important}
+
+  /* ---------- unknown birth time ---------- */
+  .tu{display:flex;align-items:center;gap:7px;margin:0;font-size:12.5px;color:var(--muted);cursor:pointer;
+    min-height:42px;line-height:1.2;padding:6px 0 12px;margin:-6px 0 -12px;position:relative}
+  .tu input{width:17px;height:17px;margin:0;accent-color:var(--gold);flex:none}
+  input[type=time]:disabled{opacity:.4}
+  .pil.open .cell{background:rgba(255,255,255,.035);color:var(--muted);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);border:1px dashed rgba(255,255,255,.18)}
+
+  /* ---------- sticky CTA ---------- */
+  .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:30;
+    display:flex;gap:8px;align-items:stretch;justify-content:center;
+    padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    background:rgba(9,14,25,.94);border-top:1px solid var(--line);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    transform:translateY(110%);visibility:hidden;
+    transition:transform .28s ease, visibility 0s linear .28s}
+  .sticky-cta.on{transform:none;visibility:visible;transition:transform .28s ease, visibility 0s}
+  .sticky-cta .btn{flex:1 1 auto;max-width:420px;margin:0;padding:13px 14px;font-size:14.5px;text-align:center}
+  .sticky-cta .sc-alt{flex:none;display:flex;align-items:center;justify-content:center;text-align:center;
+    min-width:72px;padding:6px 10px;border-radius:12px;border:1px solid rgba(212,175,55,.45);
+    color:var(--gold-2);text-decoration:none;font-size:12px;line-height:1.2}
+  body.has-sticky .wrap{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+  @media (prefers-reduced-motion:reduce){ .sticky-cta,.sticky-cta.on{transition:none} }
+
   /* ---------- couple chemistry teaser ---------- */
   .couple,.guide{max-width:760px;margin-left:auto;margin-right:auto}
   .couple{scroll-margin-top:14px}
@@ -446,7 +505,7 @@
   .couple-out{margin:18px 0 0;padding:18px 0 0;border-top:1px solid rgba(212,175,55,.2)}
   .duo{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center}
   .duo-p{min-width:0;text-align:center}
-  .duo-p .who{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted-2);margin:0 0 6px}
+  .duo-p .who{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted-2);margin:0 0 6px}
   .duo-p .seal{width:58px;height:58px;margin:0 auto 6px;border-radius:50%;
     border:1px solid rgba(212,175,55,.55);display:flex;align-items:center;justify-content:center;
     background:radial-gradient(circle at 50% 40%, rgba(212,175,55,.16), transparent 70%)}
@@ -458,16 +517,16 @@
   .duo-p .mini .cell .h{font-size:20px}
   .duo-link{display:flex;flex-direction:column;align-items:center;gap:3px;padding:0 2px}
   .dl-el{font-family:var(--cjk);font-size:17px;color:var(--gold-2);white-space:nowrap}
-  .dl-k{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2);white-space:nowrap}
+  .dl-k{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2);white-space:nowrap}
   .meter{margin:18px 0 0}
   .meter-top{display:flex;justify-content:space-between;align-items:baseline}
-  .meter-k{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+  .meter-k{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
   .meter-v{font-size:12px;color:var(--muted-2);font-variant-numeric:tabular-nums}
   .meter-v b{font-family:var(--display);font-weight:400;font-size:26px;color:var(--gold-2)}
   .meter-track{height:8px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:6px}
   .meter-track i{display:block;height:100%;width:0;border-radius:6px;
     background:linear-gradient(90deg,var(--fire),var(--gold-2));transition:width .9s cubic-bezier(.2,.8,.2,1)}
-  p.arch-k{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted-2);margin:18px 0 4px}
+  p.arch-k{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted-2);margin:18px 0 4px}
   .arch-n{font-family:var(--display);font-weight:400;font-size:clamp(22px,6vw,28px);line-height:1.15;
     margin:0;color:var(--gold-2)}
   .chem-tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
@@ -558,7 +617,7 @@
       "name": "Do I need my exact birth time for a Saju reading?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "It helps, but it is not required. Without a birth time, your year, month and day pillars, including your Day Master, can still be read; only the hour pillar stays open. If you know the time, enter the clock time from your birth record and choose your birth city: the calculator handles daylight saving and the longitude correction for you."
+        "text": "It helps, but it is not required. Without a birth time, your year, month and day pillars, including your Day Master, can still be read; only the hour pillar stays open. Tick “I don't know my birth time” in the calculator to get that reading. If you know the time, enter the clock time from your birth record and choose your birth city: the calculator handles daylight saving and the longitude correction for you."
       }
     }
   ]
@@ -614,7 +673,7 @@
   <div class="col">
 
   <!-- INPUT -->
-  <section class="card" aria-label="Birth details">
+  <section class="card ord-input" aria-label="Birth details">
     <div class="sec-head">
       <span class="sec-num">✦</span>
       <h2>Your birth data</h2>
@@ -628,6 +687,9 @@
       <div class="field">
         <label class="lbl" for="birthTime">Clock time</label>
         <input type="time" id="birthTime" value="09:30">
+        <label class="tu" for="timeUnknown" title="We read your year, month and day pillars, including your Day Master; the hour pillar stays open.">
+          <input type="checkbox" id="timeUnknown"> I don't know it
+        </label>
       </div>
       <div class="field full">
         <label class="lbl" for="city">Birth city</label>
@@ -658,13 +720,13 @@
       <p class="calc-note">Instant True Solar Time + Day Master Result (Free)</p>
       <button class="btn calc-btn" id="calcBtn" type="button">Calculate My True Solar Chart</button>
       <button class="btn-ghost" id="sampleBtn" type="button">Try Sample (Elena Vance)</button>
-      <p class="calc-err" id="calcErr" hidden>Please enter your birth date and time first.</p>
+      <p class="calc-err" id="calcErr" hidden>Please enter your birth date and time first, or tick “I don't know my birth time”.</p>
       <a class="couple-jump" href="#couple">♡ Comparing two charts? Check your Saju chemistry →</a>
     </div>
   </section>
 
   <!-- CALCULATING -->
-  <section class="card calc-loading" id="calcLoading" role="status" aria-live="polite" hidden>
+  <section class="card calc-loading ord-load" id="calcLoading" role="status" aria-live="polite" hidden>
     <div class="load-top">
       <div class="load-orb" aria-hidden="true">
         <svg viewBox="0 0 60 60">
@@ -693,7 +755,7 @@
   </section>
 
   <!-- TRUE SOLAR TIME -->
-  <section class="card res" aria-label="True solar time" hidden>
+  <section class="card res ord-tst" id="secTst" aria-label="True solar time" hidden>
     <div class="sec-head">
       <span class="sec-num">I</span>
       <h2>True Solar Time</h2>
@@ -721,7 +783,7 @@
   </section>
 
   <!-- PILLARS -->
-  <section class="card res" aria-label="Four pillars" hidden>
+  <section class="card res ord-pil" aria-label="Four pillars" hidden>
     <div class="sec-head">
       <span class="sec-num">II</span>
       <h2>Four Pillars</h2>
@@ -735,7 +797,7 @@
   <div class="col">
 
   <!-- DAY MASTER -->
-  <section class="card res" aria-label="Day master" hidden>
+  <section class="card res ord-dm" id="secDm" aria-label="Day master" hidden>
     <div class="sec-head">
       <span class="sec-num">III</span>
       <h2>Your Day Master</h2>
@@ -757,7 +819,7 @@
   </section>
 
   <!-- ELEMENTS -->
-  <section class="card res" aria-label="Element balance" hidden>
+  <section class="card res ord-el" aria-label="Element balance" hidden>
     <div class="sec-head">
       <span class="sec-num">IV</span>
       <h2>Five Elements</h2>
@@ -768,7 +830,7 @@
   </section>
 
   <!-- CTA -->
-  <section class="card cta-card res" aria-label="Full report" hidden>
+  <section class="card cta-card res ord-cta" id="secCta" aria-label="Full report" hidden>
     <p class="cta-eyebrow">Your next step</p>
     <h3>Ready for Your Full 15+ Page <span class="nw">12-Month</span> Strategy Blueprint?</h3>
     <p>You have read four of your eight characters on this page. The full report reads the rest of the chart — and turns it into a dated plan.</p>
@@ -946,7 +1008,7 @@
       </details>
       <details class="faq-item">
         <summary>Do I need my exact birth time for a Saju reading?</summary>
-        <div class="body"><p>It helps, but it is not required. Without a birth time, your year, month and day pillars, including your Day Master, can still be read; only the hour pillar stays open. If you know the time, enter the clock time from your birth record and choose your birth city: the calculator handles daylight saving and the longitude correction for you.</p></div>
+        <div class="body"><p>It helps, but it is not required. Without a birth time, your year, month and day pillars, including your Day Master, can still be read; only the hour pillar stays open. Tick “I don't know my birth time” in the calculator to get that reading. If you know the time, enter the clock time from your birth record and choose your birth city: the calculator handles daylight saving and the longitude correction for you.</p></div>
       </details>
     </div>
   </section>
@@ -955,6 +1017,12 @@
     <div class="mark">TRUE SOLAR SAJU</div>
     <div style="margin-top:6px">Korean astrology, calibrated to the sun.</div>
   </footer>
+
+  <!-- STICKY CTA (appears once the chart is open, hides near the full CTA card / couple section) -->
+  <div class="sticky-cta" id="stickyCta" role="region" aria-label="Full report offer" hidden>
+    <a class="btn" href="https://truesolarsaju.gumroad.com/l/true-solar-saju?utm_source=calculator&amp;utm_medium=sticky_cta&amp;utm_campaign=full_report" target="_blank" rel="noopener">Full 12-Month Report · $19</a>
+    <a class="sc-alt" href="https://truesolarsaju.gumroad.com/l/true-solar-saju-preview?utm_source=calculator&amp;utm_medium=sticky_cta&amp;utm_campaign=sample" target="_blank" rel="noopener">Free<br>sample</a>
+  </div>
 </div>
 
 <script>
@@ -1038,7 +1106,6 @@ var TERMS = [
 /* city data: lon (deg E), meridian (deg of standard meridian), dst rule */
 var CITIES = [
   { g:'Asia · Pacific', key:'seoul',    name:'Seoul, South Korea',        lon:126.9780, mer:135, dst:'kr'  },
-  { g:'Asia · Pacific', key:'namyangju',name:'Namyangju, South Korea',    lon:127.2165, mer:135, dst:'kr'  },
   { g:'Asia · Pacific', key:'busan',    name:'Busan, South Korea',        lon:129.0756, mer:135, dst:'kr'  },
   { g:'Asia · Pacific', key:'tokyo',    name:'Tokyo, Japan',              lon:139.6917, mer:135, dst:'none'},
   { g:'Asia · Pacific', key:'osaka',    name:'Osaka, Japan',              lon:135.5023, mer:135, dst:'none'},
@@ -1377,7 +1444,9 @@ if (typeof module !== 'undefined') module.exports = { compute:compute, STEMS:STE
 
   function readState(){
     var dstr = $('birthDate').value || '1995-05-14';
-    var tstr = $('birthTime').value || '09:30';
+    var unknown = $('timeUnknown').checked;
+    /* unknown birth time: read the date at local noon — year/month/day pillars only, hour left open */
+    var tstr = unknown ? '12:00' : ($('birthTime').value || '09:30');
     var dp = dstr.split('-').map(Number);
     var tp = tstr.split(':').map(Number);
     var c = cityObj();
@@ -1392,7 +1461,8 @@ if (typeof module !== 'undefined') module.exports = { compute:compute, STEMS:STE
     return {
       y:dp[0], m:dp[1], d:dp[2], hh:tp[0], mm:tp[1],
       lon:lon, mer:mer, rule:rule, city:c,
-      dst: $('dst').checked
+      dst: $('dst').checked,
+      unknown: unknown
     };
   }
 
@@ -1428,6 +1498,15 @@ if (typeof module !== 'undefined') module.exports = { compute:compute, STEMS:STE
         '<div class="e">' + br.en + ' · ' + br.elem + '</div>' +
       '</div>' +
       '<div class="pn">' + sub + '</div>' +
+    '</div>';
+  }
+
+  function renderOpenPillar(role){
+    return '<div class="pil open">' +
+      '<div class="pl">' + role + '</div>' +
+      '<div class="cell stem"><div class="h">?</div><div class="e">Unknown</div></div>' +
+      '<div class="cell branch"><div class="h">?</div><div class="e">Unknown</div></div>' +
+      '<div class="pn">Open</div>' +
     '</div>';
   }
 
@@ -1516,11 +1595,20 @@ if (typeof module !== 'undefined') module.exports = { compute:compute, STEMS:STE
     var st = readState();
     if (syncAux(st)) st = readState();   // auto-DST may have changed the checkbox
 
-    if (!$('birthDate').value || !$('birthTime').value) return;
+    if (!$('birthDate').value || (!$('birthTime').value && !st.unknown)) return;
     if (isNaN(st.y) || isNaN(st.hh)) return;
 
     var res = compute(st);
     res.clockTod = st.hh * 60 + st.mm;
+
+    /* unknown time: hide the true-solar-time card, open the hour pillar, count six characters */
+    $('secTst').classList.toggle('is-off', st.unknown);
+    var counts = {}, total = st.unknown ? 6 : 8;
+    ELEM_ORDER.forEach(function(e){ counts[e] = res.counts[e]; });
+    if (st.unknown){
+      counts[STEMS[res.hour.stem].elem] -= 1;
+      counts[BRANCHES[res.hour.branch].elem] -= 1;
+    }
 
     /* ---- true solar time ---- */
     $('tstTime').innerHTML = res.tstLabel.slice(0, 2) + '<span>:</span>' + res.tstLabel.slice(3);
@@ -1565,7 +1653,8 @@ if (typeof module !== 'undefined') module.exports = { compute:compute, STEMS:STE
 
     /* ---- pillars ---- */
     $('pillars').innerHTML =
-      renderPillar('Hour', STEMS[res.hour.stem].en + ' ' + BRANCHES[res.hour.branch].han, res.hour.stem, res.hour.branch, false) +
+      (st.unknown ? renderOpenPillar('Hour')
+                  : renderPillar('Hour', STEMS[res.hour.stem].en + ' ' + BRANCHES[res.hour.branch].han, res.hour.stem, res.hour.branch, false)) +
       renderPillar('Day · Self', STEMS[res.day.stem].en + ' ' + BRANCHES[res.day.branch].han, res.day.stem, res.day.branch, true) +
       renderPillar('Month', STEMS[res.month.stem].en + ' ' + BRANCHES[res.month.branch].han, res.month.stem, res.month.branch, false) +
       renderPillar('Year', STEMS[res.year.stem].en + ' ' + BRANCHES[res.year.branch].han, res.year.stem, res.year.branch, false);
@@ -1574,6 +1663,20 @@ if (typeof module !== 'undefined') module.exports = { compute:compute, STEMS:STE
     $('pillarNote').innerHTML = 'Year counted from <b>立春</b> (' + res.year.termLabel + ') · Month turns at <b>' +
       res.month.term.han + '</b> (' + res.month.termLabel + ') · Day pillar for ' + niceDate(dtxt) +
       (res.tod >= 1380 ? ' — advanced at 23:00 true solar time' : '') + '.';
+    if (st.unknown){
+      /* does the date straddle a solar-term change? check the same date at the first and last clock minute */
+      var early = compute({ y:st.y, m:st.m, d:st.d, hh:0,  mm:0,  lon:st.lon, mer:st.mer, dst:st.dst });
+      var late  = compute({ y:st.y, m:st.m, d:st.d, hh:23, mm:59, lon:st.lon, mer:st.mer, dst:st.dst });
+      var edge = [];
+      if (early.year.idx !== late.year.idx) edge.push('year');
+      if (early.month.branch !== late.month.branch) edge.push('month');
+      var shiftTxt = Math.abs(Math.round(res.shift));
+      $('pillarNote').innerHTML += ' <b>Hour pillar open</b> — birth time unknown, so the date is read at local noon.' +
+        (edge.length ? ' <b>Heads-up:</b> a solar term changes on this date, so your ' + listJoin(edge) +
+                       (edge.length > 1 ? ' pillars depend' : ' pillar depends') + ' on the hour you were born.' : '') +
+        ' At ' + (st.city ? st.city.name.split(',')[0] : 'your birthplace') + ' the sun runs ' + shiftTxt + ' min ' +
+        (res.shift < 0 ? 'behind' : 'ahead of') + ' the clock; add a time to see your true-solar hour pillar.';
+    }
 
     /* ---- day master ---- */
     var dstem = STEMS[res.day.stem];
@@ -1590,28 +1693,28 @@ if (typeof module !== 'undefined') module.exports = { compute:compute, STEMS:STE
 
     /* ---- elements ---- */
     var html = '';
-    var total = 8;
     ELEM_ORDER.forEach(function(e){
-      var n = res.counts[e];
+      var n = counts[e];
       var pct = n / total * 100;
       html += '<div class="bar-row"><div class="nm">' + e + '</div>' +
         '<div class="bar-track"><div class="bar-fill" style="width:' + (pct === 0 ? 0 : Math.max(pct, 2)) + '%;background:' + ELEM_COLOR[e] + '"></div></div>' +
-        '<div class="pc">' + n + '/8 · ' + (pct % 1 === 0 ? pct : pct.toFixed(1)) + '%</div></div>';
+        '<div class="pc">' + n + '/' + total + ' · ' + (pct % 1 === 0 ? pct : pct.toFixed(1)) + '%</div></div>';
     });
     $('elements').innerHTML = html;
 
     var max = -1, maxE = [], minE = [];
-    ELEM_ORDER.forEach(function(e){ if (res.counts[e] > max) max = res.counts[e]; });
-    ELEM_ORDER.forEach(function(e){ if (res.counts[e] === max) maxE.push(e); });
-    var mm = Math.min.apply(null, ELEM_ORDER.map(function(e){ return res.counts[e]; }));
-    ELEM_ORDER.forEach(function(e){ if (res.counts[e] === mm) minE.push(e); });
-    var empty = ELEM_ORDER.filter(function(e){ return res.counts[e] === 0; });
-    $('elNote').innerHTML = 'Strongest: <b>' + listJoin(maxE) + '</b> (' + max + '/8). ' +
+    ELEM_ORDER.forEach(function(e){ if (counts[e] > max) max = counts[e]; });
+    ELEM_ORDER.forEach(function(e){ if (counts[e] === max) maxE.push(e); });
+    var mm = Math.min.apply(null, ELEM_ORDER.map(function(e){ return counts[e]; }));
+    ELEM_ORDER.forEach(function(e){ if (counts[e] === mm) minE.push(e); });
+    var empty = ELEM_ORDER.filter(function(e){ return counts[e] === 0; });
+    $('elNote').innerHTML = 'Strongest: <b>' + listJoin(maxE) + '</b> (' + max + '/' + total + '). ' +
       (empty.length ? 'Absent on the surface: <b>' + listJoin(empty) + '</b> — ' +
                        (empty.length > 1 ? 'those elements reach' : 'that element reaches') +
                        ' you through cycles and hidden stems, not through absence of need.'
-                    : 'Lightest: <b>' + listJoin(minE) + '</b> (' + mm + '/8).') +
-      ' Surface count of the eight visible characters; hidden stems are read in the full report.';
+                    : 'Lightest: <b>' + listJoin(minE) + '</b> (' + mm + '/' + total + ').') +
+      ' Surface count of the ' + (st.unknown ? 'six visible characters (hour pillar open)' : 'eight visible characters') +
+      '; hidden stems are read in the full report.';
   }
 
   /* ---- events ---- */
@@ -1620,6 +1723,11 @@ if (typeof module !== 'undefined') module.exports = { compute:compute, STEMS:STE
     $(id).addEventListener('input', function(){ render(); });
   });
   $('dst').addEventListener('change', function(){ render(); });
+  $('timeUnknown').addEventListener('change', function(){
+    $('birthTime').disabled = this.checked;
+    if (this.checked) $('calcErr').hidden = true;
+    render();
+  });
 
   /* ---- calculating sequence ---- */
   var loadTimers = [], busy = false;
@@ -1650,7 +1758,7 @@ if (typeof module !== 'undefined') module.exports = { compute:compute, STEMS:STE
 
   function startCalc(mode){
     if (busy) return;
-    if (!$('birthDate').value || !$('birthTime').value){ $('calcErr').hidden = false; return; }
+    if (!$('birthDate').value || (!$('birthTime').value && !$('timeUnknown').checked)){ $('calcErr').hidden = false; return; }
     $('calcErr').hidden = true;
     render();
 
@@ -1686,7 +1794,7 @@ if (typeof module !== 'undefined') module.exports = { compute:compute, STEMS:STE
       later(function(){
         box.hidden = true;
         box.classList.remove('out');
-        showResults(false);
+        showResults();          // always land on the Day Master card (desktop used to end up on the couple section)
       }, 190);
     }, dur);
   }
@@ -1697,6 +1805,8 @@ if (typeof module !== 'undefined') module.exports = { compute:compute, STEMS:STE
     if (busy) return;
     citySel.value = 'london';
     $('birthDate').value = '1995-05-14';
+    $('timeUnknown').checked = false;
+    $('birthTime').disabled = false;
     $('birthTime').value = '09:30';
     render();
     $('dst').checked = true;
@@ -1722,13 +1832,46 @@ if (typeof module !== 'undefined') module.exports = { compute:compute, STEMS:STE
         }
       }, 40);
     }
+    updateSticky();
     if (scrollTo === false) return;
     setTimeout(function(){
-      var first = document.querySelector('.res');
+      /* Day Master is the first result card on one column and the top of the right column on two */
+      var first = $('secDm') || document.querySelector('.res');
       if (!first) return;
       var y = first.getBoundingClientRect().top + window.pageYOffset - 14;
-      try { window.scrollTo({ top: y, behavior: 'smooth' }); } catch(e){ window.scrollTo(0, y); }
+      var how = prefersReducedMotion() ? 'auto' : 'smooth';
+      try { window.scrollTo({ top: y, behavior: how }); } catch(e){ window.scrollTo(0, y); }
     }, 150);
+  }
+
+  /* ---- sticky CTA: on while a result card is on screen, off near the full CTA card or the couple section ---- */
+  var sticky = $('stickyCta');
+  var seen = { res:0, block:0 };
+  var onScreen = new Map();
+  function updateSticky(){
+    if (!sticky) return;
+    var showIt = resultsShown && seen.res > 0 && seen.block === 0;
+    if (resultsShown) sticky.hidden = false;
+    sticky.classList.toggle('on', showIt);
+    sticky.setAttribute('aria-hidden', showIt ? 'false' : 'true');
+    if ('inert' in sticky) sticky.inert = !showIt;
+    document.body.classList.toggle('has-sticky', resultsShown);
+  }
+  if (sticky && 'IntersectionObserver' in window){
+    var watchRes = ['secDm', 'secTst'].map($).concat([].slice.call(document.querySelectorAll('.ord-pil, .ord-el')));
+    var watchBlock = [$('secCta'), $('couple')];
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        var kind = watchBlock.indexOf(en.target) >= 0 ? 'block' : 'res';
+        var was = onScreen.get(en.target) || false;
+        if (en.isIntersecting !== was){
+          seen[kind] += en.isIntersecting ? 1 : -1;
+          onScreen.set(en.target, en.isIntersecting);
+        }
+      });
+      updateSticky();
+    }, { rootMargin: '0px 0px -12% 0px' });
+    watchRes.concat(watchBlock).forEach(function(el){ if (el) io.observe(el); });
   }
 
   /* initial paint — values are prepared, the chart stays closed until Calculate */
