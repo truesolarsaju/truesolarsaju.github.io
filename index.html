@@ -286,6 +286,31 @@
     margin:14px 0 0;font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted-2)}
   p.trust .dot{width:3px;height:3px;border-radius:50%;background:rgba(212,175,55,.6);display:inline-block}
 
+  /* ---------- product ladder ---------- */
+  .ladder{margin:20px 0 0;padding:16px 0 0;border-top:1px solid rgba(212,175,55,.2);text-align:left}
+  p.ladder-h{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted-2);
+    margin:0 0 4px;max-width:none}
+  p.ladder-sub{font-size:12px;line-height:1.5;color:var(--muted-2);margin:0 0 12px;max-width:none}
+  .ladder-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .prod{display:flex;flex-direction:column;min-width:0;text-decoration:none;color:inherit;
+    border:1px solid rgba(212,175,55,.26);border-radius:12px;padding:12px 11px 11px;
+    background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.012));
+    transition:border-color .2s ease,background .2s ease,transform .2s ease}
+  .prod:hover{border-color:rgba(212,175,55,.62);background:rgba(212,175,55,.075);transform:translateY(-1px)}
+  .prod .pp{font-family:var(--display);font-size:21px;line-height:1;color:var(--gold-2);letter-spacing:.01em}
+  .prod .pn{font-size:12.5px;font-weight:600;line-height:1.3;color:var(--ink);margin:6px 0 0}
+  .prod .pm{font-size:10.5px;line-height:1.45;color:var(--muted-2);margin:5px 0 0}
+  .prod .pg{margin-top:auto;padding-top:10px;font-size:10px;letter-spacing:.07em;
+    text-transform:uppercase;color:var(--gold);white-space:nowrap}
+  .nw{white-space:nowrap}
+  @media (max-width:340px){
+    .ladder-grid{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .prod{transition:none}
+    .prod:hover{transform:none}
+  }
+
   /* ---------- calculate gate ---------- */
   .sheet.pre{display:block}
   .sheet.pre .col{display:block;max-width:560px;margin:0 auto}
@@ -610,7 +635,7 @@
   <!-- CTA -->
   <section class="card cta-card res" aria-label="Full report" hidden>
     <p class="cta-eyebrow">Your next step</p>
-    <h3>Ready for Your Full 15+ Page 12-Month Strategy Blueprint?</h3>
+    <h3>Ready for Your Full 15+ Page <span class="nw">12-Month</span> Strategy Blueprint?</h3>
     <p>You have read four of your eight characters on this page. The full report reads the rest of the chart — and turns it into a dated plan.</p>
     <ul class="values">
       <li><span class="vi">1</span><span class="vt"><b>A month-by-month 12-month roadmap</b>
@@ -620,9 +645,27 @@
       <li><span class="vi">3</span><span class="vt"><b>One question, answered in depth</b>
         Ask the thing you actually want to know. You get a clear verdict, 3 strategic moves to push now, and 2 traps to avoid.</span></li>
     </ul>
-    <a class="btn" href="https://truesolarsaju.gumroad.com/l/true-solar-saju?utm_source=calculator&amp;utm_medium=cta&amp;utm_campaign=full_report" target="_blank" rel="noopener">Get My Full 15+ Page Report ($19)</a>
+    <a class="btn" href="https://truesolarsaju.gumroad.com/l/true-solar-saju?utm_source=calculator&amp;utm_medium=cta&amp;utm_campaign=full_report" target="_blank" rel="noopener">Get My Full 12-Month Report · $19</a>
     <a class="btn2" href="https://truesolarsaju.gumroad.com/l/true-solar-saju-preview?utm_source=calculator&amp;utm_medium=cta&amp;utm_campaign=sample" target="_blank" rel="noopener">Download Free 21-Page Sample</a>
     <p class="tiny">15–23 pages depending on your chart · Instant PDF delivery by email · $19 (Reg. $49)</p>
+    <div class="ladder">
+      <p class="ladder-h">Not ready for the full blueprint?</p>
+      <p class="ladder-sub">Smaller readings from the same true-solar chart work.</p>
+      <div class="ladder-grid">
+        <a class="prod" href="https://truesolarsaju.gumroad.com/l/2027-saju-mini?utm_source=calculator&amp;utm_medium=cta&amp;utm_campaign=2027_mini" target="_blank" rel="noopener" aria-label="2027 Year Ahead Mini, $9, 8 to 10 page PDF">
+          <span class="pp">$9</span>
+          <span class="pn">2027 Year Ahead Mini</span>
+          <span class="pm">8–10p PDF · Just 2027 timing</span>
+          <span class="pg">Get the mini →</span>
+        </a>
+        <a class="prod" href="https://truesolarsaju.gumroad.com/l/couple-compatibility-saju?utm_source=calculator&amp;utm_medium=cta&amp;utm_campaign=couple_compat" target="_blank" rel="noopener" aria-label="Couple Compatibility report, $24, 12 to 16 page PDF">
+          <span class="pp">$24</span>
+          <span class="pn">Couple Compatibility</span>
+          <span class="pm">12–16p PDF · Compare <span class="nw">2 charts</span></span>
+          <span class="pg">Get the report →</span>
+        </a>
+      </div>
+    </div>
     <div class="parts">
       <p class="parts-h">Inside your 15+ page report</p>
       <ol class="parts-list">
