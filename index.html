@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0D1526">
 <title>True Solar Saju Calculator</title>
-<meta name="description" content="Free Korean saju calculator: your exact true solar time, four pillars, Day Master and 2027 Red Goat preview — calibrated to the sun at your birthplace.">
+<meta name="description" content="Free Korean saju calculator: your exact true solar time, four pillars, Day Master, a couple chemistry check and 2027 Red Goat preview — calibrated to the sun at your birthplace.">
 <meta property="og:title" content="Your True Solar Time &amp; Day Master — True Solar Saju">
 <meta property="og:description" content="Korean four-pillars astrology calibrated to the actual sun at your birthplace, not the clock on the wall.">
 <style>
@@ -429,7 +429,141 @@
     .hero{padding:14px 0 30px}
     .orbit{max-width:560px}
   }
+
+  /* ---------- couple chemistry teaser ---------- */
+  .couple,.guide{max-width:760px;margin-left:auto;margin-right:auto}
+  .couple{scroll-margin-top:14px}
+  .couple-lede{margin:-4px 0 16px;color:var(--muted);font-size:14px}
+  .couple-inputs{display:grid;grid-template-columns:1fr;gap:12px;margin:0 0 16px}
+  .person{margin:0;min-width:0;border:1px solid rgba(255,255,255,.1);border-radius:13px;
+    padding:12px 12px 13px;background:rgba(10,16,28,.35)}
+  .person legend{padding:0 6px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--gold-2);font-weight:600}
+  .tag-a,.tag-b{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;
+    border-radius:50%;font-size:10px;margin-right:4px;color:#0B1220;background:var(--gold-2)}
+  .tag-b{background:#9DB8E8}
+  .opt{text-transform:none;letter-spacing:0;font-weight:400}
+  .couple-out{margin:18px 0 0;padding:18px 0 0;border-top:1px solid rgba(212,175,55,.2)}
+  .duo{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center}
+  .duo-p{min-width:0;text-align:center}
+  .duo-p .who{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted-2);margin:0 0 6px}
+  .duo-p .seal{width:58px;height:58px;margin:0 auto 6px;border-radius:50%;
+    border:1px solid rgba(212,175,55,.55);display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(circle at 50% 40%, rgba(212,175,55,.16), transparent 70%)}
+  .duo-p .seal span{font-family:var(--cjk);font-size:28px;line-height:1;color:var(--gold-2)}
+  .duo-p .nm{font-family:var(--display);font-size:16px;line-height:1.2}
+  .duo-p .ep{font-size:11px;color:var(--muted);margin-top:2px}
+  .duo-p .mini{display:flex;gap:4px;justify-content:center;margin-top:8px}
+  .duo-p .mini .cell{width:42px;margin:0;padding:5px 2px 4px}
+  .duo-p .mini .cell .h{font-size:20px}
+  .duo-link{display:flex;flex-direction:column;align-items:center;gap:3px;padding:0 2px}
+  .dl-el{font-family:var(--cjk);font-size:17px;color:var(--gold-2);white-space:nowrap}
+  .dl-k{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2);white-space:nowrap}
+  .meter{margin:18px 0 0}
+  .meter-top{display:flex;justify-content:space-between;align-items:baseline}
+  .meter-k{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+  .meter-v{font-size:12px;color:var(--muted-2);font-variant-numeric:tabular-nums}
+  .meter-v b{font-family:var(--display);font-weight:400;font-size:26px;color:var(--gold-2)}
+  .meter-track{height:8px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:6px}
+  .meter-track i{display:block;height:100%;width:0;border-radius:6px;
+    background:linear-gradient(90deg,var(--fire),var(--gold-2));transition:width .9s cubic-bezier(.2,.8,.2,1)}
+  p.arch-k{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted-2);margin:18px 0 4px}
+  .arch-n{font-family:var(--display);font-weight:400;font-size:clamp(22px,6vw,28px);line-height:1.15;
+    margin:0;color:var(--gold-2)}
+  .chem-tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+  .chem-tags span{font-size:10.5px;letter-spacing:.06em;border:1px solid rgba(255,255,255,.14);
+    border-radius:999px;padding:4px 10px;color:var(--muted)}
+  .chem-tags span.hot{border-color:rgba(200,64,47,.6);color:#E39A8E}
+  .chem-tags span.glue{border-color:rgba(212,175,55,.55);color:var(--gold-2)}
+  .chem-text{margin:12px 0 0;font-size:14.5px;line-height:1.7;color:#DFE6F2}
+  .chem-text b{color:var(--gold-2);font-weight:600}
+  .couple-cta{margin:20px 0 0;padding:18px 16px;border:1px solid rgba(212,175,55,.38);border-radius:14px;
+    text-align:center;background:radial-gradient(120% 140% at 50% 0%, rgba(212,175,55,.14), transparent 62%),
+      linear-gradient(180deg, var(--navy-2), var(--navy-3))}
+  .locked{list-style:none;margin:0 0 16px;padding:0;text-align:left;display:flex;flex-direction:column;gap:8px}
+  .locked li{position:relative;padding-left:22px;font-size:13px;line-height:1.45;color:var(--muted)}
+  .locked li::before{content:"🔒";position:absolute;left:0;top:0;font-size:11px;opacity:.75}
+  .couple-note{font-size:11px;color:var(--muted-2);margin:14px 0 0;line-height:1.55}
+  .couple-jump{display:block;margin:12px 0 0;text-align:center;font-size:12.5px;text-decoration:none;color:var(--gold-2)}
+  .couple-jump:hover{text-decoration:underline}
+  @media (max-width:420px){
+    .person .fields{grid-template-columns:1fr;gap:10px}
+  }
+  @media (min-width:600px){
+    .couple-inputs{grid-template-columns:1fr 1fr}
+    .duo{gap:16px}
+  }
+  @media (prefers-reduced-motion:reduce){ .meter-track i{transition:none} }
+
+  /* ---------- guide & faq ---------- */
+  .guide-steps{margin:0 0 6px;padding:0 0 0 20px;display:flex;flex-direction:column;gap:9px}
+  .guide-steps li{font-size:13.5px;line-height:1.6;color:var(--muted)}
+  .guide-steps li::marker{color:var(--gold);font-family:var(--display)}
+  .guide-steps b{color:var(--ink);font-weight:600}
+  .faq-h{font-family:var(--display);font-weight:400;font-size:19px;margin:20px 0 6px}
+  .faq details{margin-top:0;padding:13px 0}
+  .faq details summary{font-size:14.5px;letter-spacing:0;text-transform:none;color:var(--ink);
+    line-height:1.4;display:flex;gap:10px;justify-content:space-between;align-items:flex-start}
+  .faq details summary::after{content:"+";color:var(--gold);font-size:18px;line-height:1;flex:none}
+  .faq details[open] summary::after{content:"–"}
+  .faq details .body p{margin:0;font-size:13.5px}
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is True Solar Time in Korean Saju?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "True Solar Time is the time shown by the sun's actual position at your birthplace, not the clock on the wall. Clock time follows the standard meridian of your time zone; a city east or west of that meridian sees the sun earlier or later by 4 minutes for every degree of longitude, and daylight saving adds another hour of offset. Seoul, for example, sits about 8° west of Korea's 135°E meridian, so its sun runs roughly 32 minutes behind the clock. Saju reads the hour pillar from the sun, so this calculator applies both corrections before it builds your chart."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do two people born 15 minutes apart have different Hour Pillars?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Saju splits the day into twelve two-hour branches (子 Rat 23:00–01:00, 丑 Ox 01:00–03:00 and so on, in true solar time). Fifteen minutes is enough to cross one of those boundaries, and after the True Solar Time correction the boundary can fall far from the clock hour you would expect. A new hour branch also brings a new hour stem, so two people born 15 minutes apart can carry a different hour pillar and a different element balance. Close to 23:00 true solar time, the classical 子-hour rule can even move the day pillar, and with it the Day Master."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Saju differ from Western Astrology?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Western astrology maps the planets against the zodiac at the moment of birth. Korean Saju (사주, \"four pillars\") turns that moment into eight characters, a heavenly stem and an earthly branch for each of the year, month, day and hour, and reads them through the five elements: Wood, Fire, Earth, Metal and Water. Your core self is the Day Master, the stem of your day pillar, rather than a Sun sign. The Saju year turns at 立春 (Start of Spring, around 4 February) instead of 1 January, months turn at solar terms, and timing is read through 10-year luck cycles and yearly pillars instead of planetary transits."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is included in the 15–23 page Full Report and the 21-page Free Sample?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Full Personalized Saju Strategy Report ($19, regularly $49) is a 15–23 page English PDF built on your True Solar Time chart, in six parts: Core Temperament & Four Pillars, 10-Year Luck Cycle & Macro Timing, Your Question Answered, a 12-Month Timing Roadmap, Wealth, Career & Relationships, and Elemental Routines with a 30-Day Plan. The exact length depends on your chart. The 21-page Free Sample is a complete example report for a sample chart, so you can check the depth and format before you order. If you only want next year, the 2027 Red Goat Year Mini Report is $9 for 10 pages."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can Saju show compatibility between two people?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The free Saju Chemistry check above compares two Day Masters and day branches: whether your elements feed, mirror or control each other, and whether your spouse palaces combine or clash. The Couple Compatibility Saju Report ($24, 16 pages) reads both full charts side by side: every cross-pillar clash and combination, your combined element balance, how each of you sees the other, and the 2027 months that land on your relationship."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need my exact birth time for a Saju reading?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It helps, but it is not required. Without a birth time, your year, month and day pillars, including your Day Master, can still be read; only the hour pillar stays open. If you know the time, enter the clock time from your birth record and choose your birth city: the calculator handles daylight saving and the longitude correction for you."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -525,6 +659,7 @@
       <button class="btn calc-btn" id="calcBtn" type="button">Calculate My True Solar Chart</button>
       <button class="btn-ghost" id="sampleBtn" type="button">Try Sample (Elena Vance)</button>
       <p class="calc-err" id="calcErr" hidden>Please enter your birth date and time first.</p>
+      <a class="couple-jump" href="#couple">♡ Comparing two charts? Check your Saju chemistry →</a>
     </div>
   </section>
 
@@ -683,6 +818,84 @@
   </div>
   </div>
 
+  <!-- COUPLE CHEMISTRY TEASER -->
+  <section class="card couple" id="couple" aria-labelledby="coupleTitle">
+    <div class="sec-head">
+      <span class="sec-num">♡</span>
+      <h2 id="coupleTitle">Check Your Saju Chemistry</h2>
+      <span class="rule"></span>
+    </div>
+    <p class="couple-lede">Two birth dates, two Day Masters, one instant read on your push-pull. Free, and nothing is stored.</p>
+    <div class="couple-inputs">
+      <fieldset class="person">
+        <legend><span class="tag-a">A</span> You</legend>
+        <div class="fields">
+          <div class="field">
+            <label class="lbl" for="cpDateA">Birth date</label>
+            <input type="date" id="cpDateA" min="1900-01-01" max="2100-12-31">
+          </div>
+          <div class="field">
+            <label class="lbl" for="cpTimeA">Time <span class="opt">(optional)</span></label>
+            <input type="time" id="cpTimeA">
+          </div>
+        </div>
+      </fieldset>
+      <fieldset class="person">
+        <legend><span class="tag-b">B</span> Them</legend>
+        <div class="fields">
+          <div class="field">
+            <label class="lbl" for="cpDateB">Birth date</label>
+            <input type="date" id="cpDateB" min="1900-01-01" max="2100-12-31">
+          </div>
+          <div class="field">
+            <label class="lbl" for="cpTimeB">Time <span class="opt">(optional)</span></label>
+            <input type="time" id="cpTimeB">
+          </div>
+        </div>
+      </fieldset>
+    </div>
+    <button class="btn calc-btn" id="coupleBtn" type="button">Reveal Our Chemistry</button>
+    <button class="btn-ghost" id="coupleSampleBtn" type="button">Try a Sample Couple</button>
+    <p class="calc-err" id="coupleErr" hidden>Please enter both birth dates first.</p>
+
+    <div class="couple-out" id="coupleOut" aria-live="polite" hidden>
+      <div class="duo">
+        <div class="duo-p" id="cpCardA"></div>
+        <div class="duo-link">
+          <span class="dl-el" id="cpLinkEl">木 → 火</span>
+          <span class="dl-k" id="cpLinkK">feeds</span>
+        </div>
+        <div class="duo-p" id="cpCardB"></div>
+      </div>
+
+      <div class="meter">
+        <div class="meter-top">
+          <span class="meter-k">Spark index</span>
+          <span class="meter-v"><b id="cpScore">0</b>/100</span>
+        </div>
+        <div class="meter-track"><i id="cpBar"></i></div>
+      </div>
+
+      <p class="arch-k">Your compatibility archetype</p>
+      <h3 class="arch-n" id="cpArch">—</h3>
+      <div class="chem-tags" id="cpTags"></div>
+      <p class="chem-text" id="cpText">—</p>
+
+      <div class="couple-cta">
+        <p class="cta-eyebrow">This is two characters out of sixteen</p>
+        <ul class="locked">
+          <li>Every cross-pillar clash &amp; combination between your two charts</li>
+          <li>How each of you sees the other (Ten Gods view)</li>
+          <li>Your combined Five Elements: what you supply and what you both lack</li>
+          <li>The 2027 months that land on your spouse palaces</li>
+        </ul>
+        <a class="btn" href="https://truesolarsaju.gumroad.com/l/couple-compatibility-saju?utm_source=calculator&amp;utm_medium=couple_teaser&amp;utm_campaign=couple_compat" target="_blank" rel="noopener">Get Our Couple Compatibility Report · $24</a>
+        <p class="tiny">16-page English PDF · Both charts True Solar Time corrected · Instant delivery by email</p>
+      </div>
+    </div>
+    <p class="couple-note">The teaser reads the clock time you enter (noon if blank). The full couple report corrects both charts to true solar time at each birthplace.</p>
+  </section>
+
   <section class="card" aria-label="Method">
     <details>
       <summary>How this is calculated</summary>
@@ -694,6 +907,48 @@
         <p><b>Privacy.</b> Everything is computed in your browser. Nothing you type is sent anywhere or saved.</p>
       </div>
     </details>
+  </section>
+
+  <!-- GUIDE & FAQ -->
+  <section class="card guide" id="faq" aria-labelledby="faqTitle">
+    <div class="sec-head">
+      <span class="sec-num">?</span>
+      <h2 id="faqTitle">Korean Saju, Explained</h2>
+      <span class="rule"></span>
+    </div>
+    <ol class="guide-steps">
+      <li><b>Four pillars, eight characters.</b> Your birth year, month, day and hour each become a pillar: a heavenly stem on top, an earthly branch below.</li>
+      <li><b>The Day Master is you.</b> The stem of your day pillar is your core element. Every other character is read in relation to it.</li>
+      <li><b>Five elements in motion.</b> Wood feeds Fire, Fire feeds Earth, Earth feeds Metal, Metal feeds Water, Water feeds Wood; each element also controls another. Balance and timing come from that cycle.</li>
+      <li><b>The sun sets the clock.</b> Pillars turn at solar terms and true-solar hours, which is why your birthplace's longitude matters.</li>
+    </ol>
+    <h3 class="faq-h">Frequently asked questions</h3>
+    <div class="faq">
+      <details class="faq-item">
+        <summary>What is True Solar Time in Korean Saju?</summary>
+        <div class="body"><p>True Solar Time is the time shown by the sun's actual position at your birthplace, not the clock on the wall. Clock time follows the standard meridian of your time zone; a city east or west of that meridian sees the sun earlier or later by 4 minutes for every degree of longitude, and daylight saving adds another hour of offset. Seoul, for example, sits about 8° west of Korea's 135°E meridian, so its sun runs roughly 32 minutes behind the clock. Saju reads the hour pillar from the sun, so this calculator applies both corrections before it builds your chart.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>Why do two people born 15 minutes apart have different Hour Pillars?</summary>
+        <div class="body"><p>Saju splits the day into twelve two-hour branches (子 Rat 23:00–01:00, 丑 Ox 01:00–03:00 and so on, in true solar time). Fifteen minutes is enough to cross one of those boundaries, and after the True Solar Time correction the boundary can fall far from the clock hour you would expect. A new hour branch also brings a new hour stem, so two people born 15 minutes apart can carry a different hour pillar and a different element balance. Close to 23:00 true solar time, the classical 子-hour rule can even move the day pillar, and with it the Day Master.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>How does Saju differ from Western Astrology?</summary>
+        <div class="body"><p>Western astrology maps the planets against the zodiac at the moment of birth. Korean Saju (사주, "four pillars") turns that moment into eight characters, a heavenly stem and an earthly branch for each of the year, month, day and hour, and reads them through the five elements: Wood, Fire, Earth, Metal and Water. Your core self is the Day Master, the stem of your day pillar, rather than a Sun sign. The Saju year turns at 立春 (Start of Spring, around 4 February) instead of 1 January, months turn at solar terms, and timing is read through 10-year luck cycles and yearly pillars instead of planetary transits.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>What is included in the 15–23 page Full Report and the 21-page Free Sample?</summary>
+        <div class="body"><p>The Full Personalized Saju Strategy Report ($19, regularly $49) is a 15–23 page English PDF built on your True Solar Time chart, in six parts: Core Temperament &amp; Four Pillars, 10-Year Luck Cycle &amp; Macro Timing, Your Question Answered, a 12-Month Timing Roadmap, Wealth, Career &amp; Relationships, and Elemental Routines with a 30-Day Plan. The exact length depends on your chart. The 21-page Free Sample is a complete example report for a sample chart, so you can check the depth and format before you order. If you only want next year, the 2027 Red Goat Year Mini Report is $9 for 10 pages.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>Can Saju show compatibility between two people?</summary>
+        <div class="body"><p>Yes. The free Saju Chemistry check above compares two Day Masters and day branches: whether your elements feed, mirror or control each other, and whether your spouse palaces combine or clash. The Couple Compatibility Saju Report ($24, 16 pages) reads both full charts side by side: every cross-pillar clash and combination, your combined element balance, how each of you sees the other, and the 2027 months that land on your relationship.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>Do I need my exact birth time for a Saju reading?</summary>
+        <div class="body"><p>It helps, but it is not required. Without a birth time, your year, month and day pillars, including your Day Master, can still be read; only the hour pillar stays open. If you know the time, enter the clock time from your birth record and choose your birth city: the calculator handles daylight saving and the longitude correction for you.</p></div>
+      </details>
+    </div>
   </section>
 
   <footer>
@@ -1479,6 +1734,181 @@ if (typeof module !== 'undefined') module.exports = { compute:compute, STEMS:STE
   /* initial paint — values are prepared, the chart stays closed until Calculate */
   citySel.value = 'london';
   render();
+})();
+</script>
+<script>
+/* ============================================================
+   COUPLE CHEMISTRY TEASER — reuses compute() for both charts.
+   Relation names mirror the paid couple report.
+   ============================================================ */
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  if (!$('coupleBtn')) return;
+
+  var ELEM_HAN = { Wood:'木', Fire:'火', Earth:'土', Metal:'金', Water:'水' };
+  var FEEDS    = { Wood:'Fire', Fire:'Earth', Earth:'Metal', Metal:'Water', Water:'Wood' };
+  var CONTROLS = { Wood:'Earth', Earth:'Water', Water:'Fire', Fire:'Metal', Metal:'Wood' };
+  var FEED_IMG = {
+    Wood:'kindling becoming flame', Fire:'fire leaving rich ash for new ground',
+    Earth:'the mountain yielding ore', Metal:'cool metal gathering water',
+    Water:'rain growing the forest'
+  };
+  var CTRL_IMG = {
+    Wood:'roots splitting open the ground', Earth:'the riverbank holding the current',
+    Water:'water taming the flame', Fire:'fire forging the blade',
+    Metal:'the blade pruning the tree'
+  };
+  var TRINE_ELEM = ['Water','Metal','Fire','Wood'];   // branch % 4
+
+  function chart(dateStr, timeStr){
+    var dp = dateStr.split('-').map(Number);
+    var tp = (timeStr || '12:00').split(':').map(Number);
+    /* clock time read as solar time; the paid report applies each birthplace's correction */
+    var r = compute({ y:dp[0], m:dp[1], d:dp[2], hh:tp[0], mm:tp[1], lon:135, mer:135, dst:false });
+    return { stem:r.day.stem, branch:r.day.branch, s:STEMS[r.day.stem], b:BRANCHES[r.day.branch] };
+  }
+
+  function dynamic(ea, eb){
+    if (ea === eb) return 'same';
+    if (FEEDS[ea] === eb) return 'a_feeds_b';
+    if (FEEDS[eb] === ea) return 'b_feeds_a';
+    if (CONTROLS[ea] === eb) return 'a_controls_b';
+    return 'b_controls_a';
+  }
+  function stemRel(a, b){
+    var d = Math.abs(a - b);
+    if (d === 5) return 'combine';
+    if (d === 6 && Math.min(a, b) <= 3) return 'clash';
+    if (a === b) return 'duplicate';
+    return '';
+  }
+  function branchRel(a, b){
+    if (a === b) return 'duplicate';
+    if ((a + b) % 12 === 1) return 'combine';
+    if (Math.abs(a - b) === 6) return 'clash';
+    if (a % 4 === b % 4) return 'trine';
+    if ((a + b) % 12 === 7) return 'harm';
+    return '';
+  }
+
+  function personCard(who, c){
+    return '<p class="who">' + who + '</p>' +
+      '<div class="seal"><span>' + c.s.han + '</span></div>' +
+      '<div class="nm">' + c.s.epithet + '</div>' +
+      '<div class="ep">' + (c.s.yang ? 'Yang ' : 'Yin ') + c.s.elem + ' · ' + c.b.animal + ' day</div>' +
+      '<div class="mini">' +
+        '<div class="cell stem el' + c.s.elem + '"><div class="h">' + c.s.han + '</div><div class="e">' + c.s.elem + '</div></div>' +
+        '<div class="cell branch el' + c.b.elem + '"><div class="h">' + c.b.han + '</div><div class="e">' + c.b.animal + '</div></div>' +
+      '</div>';
+  }
+
+  function read(A, B){
+    var ea = A.s.elem, eb = B.s.elem;
+    var dyn = dynamic(ea, eb), sr = stemRel(A.stem, B.stem), br = branchRel(A.branch, B.branch);
+    var score = 70, tags = [], arch, link, s1, s2, s3;
+
+    if (dyn === 'same'){
+      score += 6; link = { el: ELEM_HAN[ea] + ' = ' + ELEM_HAN[eb], k: 'mirrors' };
+      arch = 'The Mirror Pair';
+      s1 = '<b>' + A.s.epithet + '</b> meets <b>' + B.s.epithet + '</b>: two ' + ea + ' Day Masters, a same-element mirror.';
+      s2 = 'You recognise each other instantly and defend each other fiercely, but you also share one blind spot, doubled. Someone has to be the one who says what neither of you wants to hear.';
+    } else if (dyn === 'a_feeds_b' || dyn === 'b_feeds_a'){
+      var giver = dyn === 'a_feeds_b' ? 'You' : 'They', gEl = dyn === 'a_feeds_b' ? ea : eb, rEl = FEEDS[gEl];
+      score += 12; link = dyn === 'a_feeds_b' ? { el: ELEM_HAN[ea] + ' → ' + ELEM_HAN[eb], k: 'you feed' }
+                                              : { el: ELEM_HAN[ea] + ' ← ' + ELEM_HAN[eb], k: 'they feed' };
+      arch = 'The Giver & The Grower';
+      s1 = '<b>' + A.s.epithet + '</b> meets <b>' + B.s.epithet + '</b>: ' + gEl + ' feeds ' + rEl + ', ' + FEED_IMG[gEl] + '.';
+      s2 = giver + ' pour energy in and the other one visibly blooms; it feels easy from day one. The push-pull: the giver can quietly run empty while the grower never notices the tank.';
+    } else {
+      var ctrl = dyn === 'a_controls_b' ? 'You' : 'They', cEl = dyn === 'a_controls_b' ? ea : eb, tEl = CONTROLS[cEl];
+      score -= 2; tags.push(['Magnetic tension', 'hot']);
+      link = dyn === 'a_controls_b' ? { el: ELEM_HAN[ea] + ' ⟶ ' + ELEM_HAN[eb], k: 'you shape' }
+                                     : { el: ELEM_HAN[ea] + ' ⟵ ' + ELEM_HAN[eb], k: 'they shape' };
+      arch = 'The Sculptor & The Stone';
+      s1 = '<b>' + A.s.epithet + '</b> meets <b>' + B.s.epithet + '</b>: ' + cEl + ' controls ' + tEl + ', ' + CTRL_IMG[cEl] + '.';
+      s2 = ctrl + ' set the pace and the rules, and the other one feels both challenged and sharpened. That friction is the attraction: it turns into growth when the pressure is named, and into resentment when it is not.';
+    }
+
+    if (sr === 'combine'){
+      score += 12; tags.unshift(['Stems bind 天干合', 'glue']);
+      arch = 'The Fated Knot';
+      s1 += ' Your Day Masters also form a classical stem bond, one of the five pairs that pull toward each other.';
+    } else if (sr === 'clash'){
+      score -= 6; tags.push(['Stems clash', 'hot']);
+    }
+
+    var aA = A.b.animal, bA = B.b.animal;
+    if (br === 'combine'){
+      score += 10; tags.push(['Spouse palaces combine 六合', 'glue']);
+      s3 = 'Your day branches (' + aA + ' + ' + bA + ') form a Six Harmony bond, so your spouse palaces lock together.';
+    } else if (br === 'trine'){
+      score += 7; tags.push(['Trine 三合 · ' + TRINE_ELEM[A.branch % 4], 'glue']);
+      s3 = 'Your day branches (' + aA + ' + ' + bA + ') share a ' + TRINE_ELEM[A.branch % 4] + ' trine: when it matters, you pull in the same direction.';
+    } else if (br === 'clash'){
+      score -= 8; tags.push(['Spouse palaces clash 冲', 'hot']);
+      s3 = 'Your day branches (' + aA + ' vs ' + bA + ') clash head-on: attraction that runs hot and needs house rules.';
+    } else if (br === 'harm'){
+      score -= 4; tags.push(['Hidden harm 害', 'hot']);
+      s3 = 'Your day branches (' + aA + ' + ' + bA + ') sit in a Harm pattern: small misreads add up unless you say things out loud.';
+    } else if (br === 'duplicate'){
+      score += 2; tags.push(['Same day branch', '']);
+      s3 = 'You share the same day branch (' + aA + '): you know each other\'s habits instantly, including the annoying ones.';
+    } else {
+      tags.push(['Branches neutral', '']);
+      s3 = 'Your day branches (' + aA + ' + ' + bA + ') stay neutral: no automatic glue, no automatic friction. This bond is the one you build.';
+    }
+    if (dyn !== 'same' && dyn.indexOf('feeds') > -1) tags.unshift(['Generating 相生', 'glue']);
+
+    score = Math.max(52, Math.min(98, score));
+    return { score:score, arch:arch, tags:tags, link:link, text: s1 + ' ' + s2 + ' ' + s3 };
+  }
+
+  var tick = null;
+  function animateScore(to){
+    var el = $('cpScore'), bar = $('cpBar');
+    if (tick) clearInterval(tick);
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    bar.style.width = '0';
+    setTimeout(function(){ bar.style.width = to + '%'; }, 30);
+    if (reduce){ el.textContent = to; return; }
+    var n = 0, step = Math.max(1, Math.round(to / 30));
+    tick = setInterval(function(){
+      n = Math.min(to, n + step); el.textContent = n;
+      if (n >= to){ clearInterval(tick); tick = null; }
+    }, 28);
+  }
+
+  function run(){
+    var da = $('cpDateA').value, db = $('cpDateB').value;
+    if (!da || !db){ $('coupleErr').hidden = false; return; }
+    $('coupleErr').hidden = true;
+    var A = chart(da, $('cpTimeA').value), B = chart(db, $('cpTimeB').value);
+    var r = read(A, B);
+    $('cpCardA').innerHTML = personCard('You', A);
+    $('cpCardB').innerHTML = personCard('Them', B);
+    $('cpLinkEl').textContent = r.link.el;
+    $('cpLinkK').textContent = r.link.k;
+    $('cpArch').textContent = r.arch;
+    $('cpTags').innerHTML = r.tags.map(function(t){
+      return '<span' + (t[1] ? ' class="' + t[1] + '"' : '') + '>' + t[0] + '</span>';
+    }).join('');
+    $('cpText').innerHTML = r.text;
+    var out = $('coupleOut');
+    out.hidden = false;
+    animateScore(r.score);
+    setTimeout(function(){
+      var y = out.getBoundingClientRect().top + window.pageYOffset - 14;
+      try { window.scrollTo({ top: y, behavior: 'smooth' }); } catch(e){ window.scrollTo(0, y); }
+    }, 60);
+  }
+
+  $('coupleBtn').addEventListener('click', run);
+  $('coupleSampleBtn').addEventListener('click', function(){
+    $('cpDateA').value = '1995-05-14'; $('cpTimeA').value = '09:30';
+    $('cpDateB').value = '1993-11-02'; $('cpTimeB').value = '';
+    run();
+  });
+
 })();
 </script>
 </body>
