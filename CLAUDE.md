@@ -14,3 +14,9 @@ This is the public GitHub Pages site for **True Solar Saju** (`https://truesolar
 
 ## Prompts
 - `prompts/upgrade-calculator.md` — Add the dopamine-driven 2-person Couple Compatibility Teaser and SEO FAQ/Guide section.
+
+## Handoff Report Rule (Required on Every Task)
+When finishing any task, write a concise markdown report in `reports/YYYY-MM-DD-{short-topic}.md` (and commit it to your branch) covering:
+1. **Changes made** (files, sections, behavior)
+2. **Checks run** (375px/1440px, console errors, logic/link checks)
+3. **Mismatches / Open questions / Improvements** (anything differing from `CLAUDE.md`, risks, or next improvements)
