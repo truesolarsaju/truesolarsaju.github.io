@@ -6,7 +6,7 @@ This is the public GitHub Pages site for **True Solar Saju** (`https://truesolar
 - **Public repository**: NEVER commit API keys, tokens, emails, or real personal birth dates/cities. Use neutral/fictional defaults (e.g., `1995-05-14 14:30 Seoul` or blank placeholders).
 - **Preserve existing calculator accuracy**: Do NOT break the existing True Solar Time longitude adjustment, solar-term (절기) boundary math, or Day Master / Four Pillars calculation in `index.html`.
 - **Consistent product lineup & page counts**:
-  - Free 21-Page Sample Report (`https://truesolarsaju.gumroad.com/l/true-solar-saju`)
+  - Free 21-Page Sample Report (`https://truesolarsaju.gumroad.com/l/true-solar-saju-preview`)
   - Full Personalized Saju Strategy Report — **$19** (`15–23 pages`, Reg. `$49`, `https://truesolarsaju.gumroad.com/l/true-solar-saju`)
   - 2027 Red Goat Year Mini Report — **$9** (`10 pages`, `https://truesolarsaju.gumroad.com/l/2027-saju-mini`)
   - Couple Compatibility Saju Report — **$24** (`16 pages`, `https://truesolarsaju.gumroad.com/l/couple-compatibility-saju`)
