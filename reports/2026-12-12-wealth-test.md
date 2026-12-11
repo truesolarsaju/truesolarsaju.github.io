@@ -78,3 +78,13 @@ OK    wealthRead deterministic over 1032 charts
 4. **Existing issue (not caused by this change).** On `origin/main` the main calculator's "Calculate" button ends 4px below the fold at 375×812 and 18px below at 1440×900, after the recent CTA and footer changes on main. Worth tightening the hero.
 5. Event names `wealth_test_done` / `wealth_cta_click` were added to CLAUDE.md's analytics list. The CTA product goes in the event title rather than the event name, as the brief asked.
 6. The page needs a merge to `main` to go live on GitHub Pages.
+
+## 4. Review pass (Pickle, 2026-12-12 07:20 KST) — Payhip wired, merged and live
+
+- **Payhip filled in:** `var PAYHIP_MINI_URL = 'https://payhip.com/b/q0Wjc';` — the result CTA and the mobile sticky `$9` button now go to the Payhip product (with `utm_source=wealth_test`), and the "Prefer Gumroad? Buy it there" link (`#wMiniAlt`) is shown as the alternate. Event titles become `mini_9_payhip · result` / `mini_9_payhip · sticky`.
+- **Payhip pages checked live:** `b/q0Wjc` US$9.00, `b/8GWJV` US$19.00, `b/jsT4W` US$24.00 — all load (403 to a plain curl/Cloudflare, 200 in a real browser). The `$19` / `$24` cards on this page still point to Gumroad, matching `index.html`.
+- **Engine:** `CORE` sha256 `a06ae6808d7e4952…` is identical in `index.html`, `wealth-test/index.html` and `index.html@origin/main`; the 5,164-chart grid over both pages gave 0 differences, and the calculator's own result (乙 Yi Wood for 1995-05-14 14:30 Seoul) matches the test page's seal.
+- **Share card:** 1080×1350 PNG; every `fillText` string on the canvas was recorded — archetype, hook, Day Master, wealth element, peak month + 干支/animal, counts, site URL. No birth date, time, city or longitude appears (checked for known and unknown-hour charts).
+- **Analytics:** the GoatCounter snippet is the same as `index.html`; with `count.js` mocked, `wealth_test_done · <archetype>` fires when the result appears and `wealth_cta_click · mini_9_payhip · result` on the CTA click.
+- **Layout:** 375px and 1440px — horizontal overflow 0, 0 console errors (excluding the deliberately blocked `gc.zgo.at` request), no 4xx. Sticky bar on at the result cards and off at the offer card. `index.html` → `/wealth-test/` and back both work; the Calculate button sits at exactly the same y as on `origin/main` (764px @375, 866px @1440).
+- **Open:** the Payhip `$9` instant download is still the 2KB placeholder file (real PDF is emailed); its product "Preview" PDF is the test order built from the owner's own birth data (1997-08-03 14:30 Seoul) and is publicly viewable from the product page.
