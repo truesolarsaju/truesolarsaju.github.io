@@ -439,6 +439,22 @@
   details .body b{color:var(--ink);font-weight:600}
   footer{text-align:center;color:var(--muted-2);font-size:11px;letter-spacing:.06em;margin-top:6px}
   footer .mark{font-family:var(--display);letter-spacing:.2em;color:var(--gold);font-size:11px}
+  footer .about{margin:18px auto 0;max-width:46ch;font-size:11.5px;line-height:1.7;letter-spacing:.01em;
+    color:var(--muted-2);text-align:left}
+  footer .about p{margin:0 0 7px}
+  footer .about p:last-child{margin-bottom:0}
+  footer .about a{color:var(--gold-2);text-decoration:none;border-bottom:1px solid rgba(212,175,55,.4)}
+
+  /* ---------- offers: value block, six parts, sample link ---------- */
+  .values-wrap{margin:20px 0 0;padding:16px 0 0;border-top:1px solid rgba(212,175,55,.2);text-align:left}
+  .values-wrap .values{margin:0}
+  details.parts-more{margin:16px 0 0;padding:13px 0 0;border-top:1px solid rgba(255,255,255,.08);text-align:left}
+  details.parts-more summary{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted-2)}
+  details.parts-more .parts-list{margin-top:11px}
+  p.sample-link{margin:18px 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.08);
+    font-size:11.5px;line-height:1.55;letter-spacing:.01em;max-width:none}
+  p.sample-link a{color:var(--muted);text-decoration:none;border-bottom:1px solid rgba(212,175,55,.35)}
+  p.sample-link a:hover{color:var(--gold-2)}
 
   .sheet{display:block}
   .col{min-width:0}
@@ -642,7 +658,7 @@
       "name": "What is included in the 15–23 page Full Report and the 21-page Free Sample?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The Full Personalized Saju Strategy Report ($19, regularly $49) is a 15–23 page English PDF built on your True Solar Time chart, in six parts: Core Temperament & Four Pillars, 10-Year Luck Cycle & Macro Timing, Your Question Answered, a 12-Month Timing Roadmap, Wealth, Career & Relationships, and Elemental Routines with a 30-Day Plan. The exact length depends on your chart. The 21-page Free Sample is a complete example report for a sample chart, so you can check the depth and format before you order. If you only want next year, the 2027 Red Goat Year Mini Report is $9 for 10 pages."
+        "text": "The Full Personalized Saju Strategy Report ($19) is a 15–23 page English PDF built on your True Solar Time chart, in six parts: Core Temperament & Four Pillars, 10-Year Luck Cycle & Macro Timing, Your Question Answered, a 12-Month Timing Roadmap, Wealth, Career & Relationships, and Elemental Routines with a 30-Day Plan. The exact length depends on your chart. The 21-page Free Sample is a complete example report for a sample chart, so you can check the depth and format before you order. If you only want next year, the 2027 Red Goat Year Mini Report is $9 for 10 pages."
       }
     },
     {
@@ -663,6 +679,31 @@
     }
   ]
 }
+</script>
+<!-- Visitor statistics: GoatCounter. No cookies, no personal data, no cross-site tracking. -->
+<script data-goatcounter="https://truesolarsaju.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script>
+/* GoatCounter events (cookieless). count.js loads async, so the helper guards
+   itself and simply does nothing if it has not arrived yet. */
+(function(){
+  window.gcEvent = function(name){
+    try{
+      if (window.goatcounter && typeof window.goatcounter.count === 'function'){
+        window.goatcounter.count({ path: name, title: name, event: true });
+      }
+    }catch(e){}
+  };
+  /* one capture listener for every report button/link marked data-gc */
+  document.addEventListener('click', function(e){
+    var el = e.target;
+    while (el && el.nodeType === 1){
+      var name = el.getAttribute && el.getAttribute('data-gc');
+      if (name){ window.gcEvent(name); return; }
+      el = el.parentNode;
+    }
+  }, true);
+})();
 </script>
 </head>
 <body>
@@ -707,7 +748,7 @@
     </svg>
     <p class="eyebrow">True Solar Saju · Korean Astrology</p>
     <h1>Your True Solar Time<br><em>&amp; Day Master</em></h1>
-    <p class="lede">Korean four-pillars astrology calibrated to the actual sun at your birthplace — not the clock on the wall. No sign-up. Nothing stored.</p>
+    <p class="lede">Korean four-pillars astrology calibrated to the actual sun at your birthplace — not the clock on the wall. No sign-up. Your birth data is never stored on our servers.</p>
   </header>
 
   <div class="sheet pre">
@@ -896,48 +937,50 @@
       <li>Nov <span>辛亥</span></li><li>Dec <span>壬子</span></li><li>Jan&nbsp;’28 <span>癸丑</span></li>
     </ul>
     <div class="y27-cta" id="y27Cta">
-      <a class="btn" href="https://truesolarsaju.gumroad.com/l/2027-saju-mini?utm_source=calculator&amp;utm_medium=y27_teaser&amp;utm_campaign=2027_mini" target="_blank" rel="noopener">See My Whole 2027 · Mini Report $9</a>
-      <a class="btn2" href="https://truesolarsaju.gumroad.com/l/true-solar-saju?utm_source=calculator&amp;utm_medium=y27_teaser&amp;utm_campaign=full_report" target="_blank" rel="noopener">Every month mapped? <span class="nw">Full Report · $19</span></a>
-      <p class="tiny">2027 Mini: 10-page PDF · Full report: 15–23 pages, month-by-month roadmap · Instant delivery by email</p>
+      <a class="btn" data-gc="cta_click_mini_9" href="https://truesolarsaju.gumroad.com/l/2027-saju-mini?utm_source=calculator&amp;utm_medium=y27_teaser&amp;utm_campaign=2027_mini" target="_blank" rel="noopener">See My Whole 2027 · Mini Report $9</a>
+      <a class="btn2" data-gc="cta_click_full_19" href="https://truesolarsaju.gumroad.com/l/true-solar-saju?utm_source=calculator&amp;utm_medium=y27_teaser&amp;utm_campaign=full_report" target="_blank" rel="noopener">Every month mapped? <span class="nw">Full Report · $19</span></a>
+      <p class="tiny">2027 Mini: 10-page PDF · Full report: 15–23 pages, month-by-month roadmap · personalized PDF emailed <span class="nw">within 5–15 min</span> (up to 24h)</p>
     </div>
   </section>
 
-  <!-- CTA -->
-  <section class="card cta-card res ord-cta" id="secCta" aria-label="Full report" hidden>
+  <!-- OFFERS — the $9 2027 Mini leads; $19 blueprint and $24 couple sit beside it -->
+  <section class="card cta-card res ord-cta" id="secCta" aria-label="Reports" hidden>
     <p class="cta-eyebrow">Your next step</p>
-    <h3>Ready for Your Full 15+ Page <span class="nw">12-Month</span> Strategy Blueprint?</h3>
-    <p>You have read four of your eight characters on this page. The full report reads the rest of the chart — and turns it into a dated plan.</p>
-    <ul class="values">
-      <li><span class="vi">1</span><span class="vt"><b>A month-by-month 12-month roadmap</b>
-        True Solar Time and DST corrected, then mapped month by month — the best action and the caution for each of your next twelve months.</span></li>
-      <li><span class="vi">2</span><span class="vt"><b>Career, wealth and relationship timing</b>
-        Where money actually flows to your chart, where your energy leaks, and which partner types multiply you instead of draining you.</span></li>
-      <li><span class="vi">3</span><span class="vt"><b>One question, answered in depth</b>
-        Ask the thing you actually want to know. You get a clear verdict, 3 strategic moves to push now, and 2 traps to avoid.</span></li>
-    </ul>
-    <a class="btn" href="https://truesolarsaju.gumroad.com/l/true-solar-saju?utm_source=calculator&amp;utm_medium=cta&amp;utm_campaign=full_report" target="_blank" rel="noopener">Get My Full 12-Month Report · $19</a>
-    <a class="btn2" href="https://truesolarsaju.gumroad.com/l/true-solar-saju-preview?utm_source=calculator&amp;utm_medium=cta&amp;utm_campaign=sample" target="_blank" rel="noopener">Download Free 21-Page Sample</a>
-    <p class="tiny">15–23 pages depending on your chart · Instant PDF delivery by email · $19 (Reg. $49)</p>
+    <h3>2027 Is Weeks Away. Read It for Your Chart.</h3>
+    <p>You have read four of your eight characters on this page. The 2027 Mini reads the year that is about to start: all twelve months of the Red Goat year, each with the move that works for your chart and the one to watch.</p>
+    <a class="btn" data-gc="cta_click_mini_9" href="https://truesolarsaju.gumroad.com/l/2027-saju-mini?utm_source=calculator&amp;utm_medium=cta&amp;utm_campaign=2027_mini" target="_blank" rel="noopener">Get My 2027 Mini Report · $9</a>
+    <p class="tiny">10-page English PDF · every month of 2027 · personalized PDF emailed <span class="nw">within 5–15 min</span> (up to 24h)</p>
     <div class="ladder">
-      <p class="ladder-h">Not ready for the full blueprint?</p>
-      <p class="ladder-sub">Smaller readings from the same true-solar chart work.</p>
+      <p class="ladder-h">Or read more of the chart</p>
+      <p class="ladder-sub">Same true-solar work, larger scope.</p>
       <div class="ladder-grid">
-        <a class="prod" href="https://truesolarsaju.gumroad.com/l/2027-saju-mini?utm_source=calculator&amp;utm_medium=cta&amp;utm_campaign=2027_mini" target="_blank" rel="noopener" aria-label="2027 Year Ahead Mini, $9, 10 page PDF">
-          <span class="pp">$9</span>
-          <span class="pn">2027 Year Ahead Mini</span>
-          <span class="pm">10p PDF · Just 2027 timing</span>
-          <span class="pg">Get the mini →</span>
+        <a class="prod" data-gc="cta_click_full_19" href="https://truesolarsaju.gumroad.com/l/true-solar-saju?utm_source=calculator&amp;utm_medium=cta&amp;utm_campaign=full_report" target="_blank" rel="noopener" aria-label="Full Saju Strategy Blueprint, $19, 15 to 23 page PDF">
+          <span class="pp">$19</span>
+          <span class="pn">Full Strategy Blueprint</span>
+          <span class="pm">15–23p PDF · whole chart + <span class="nw">12-month</span> roadmap</span>
+          <span class="pg">Get blueprint →</span>
         </a>
-        <a class="prod" href="https://truesolarsaju.gumroad.com/l/couple-compatibility-saju?utm_source=calculator&amp;utm_medium=cta&amp;utm_campaign=couple_compat" target="_blank" rel="noopener" aria-label="Couple Compatibility report, $24, 16 page PDF">
+        <a class="prod" data-gc="cta_click_couple_24" href="https://truesolarsaju.gumroad.com/l/couple-compatibility-saju?utm_source=calculator&amp;utm_medium=cta&amp;utm_campaign=couple_compat" target="_blank" rel="noopener" aria-label="Couple Compatibility report, $24, 16 page PDF">
           <span class="pp">$24</span>
           <span class="pn">Couple Compatibility</span>
-          <span class="pm">16p PDF · Compare <span class="nw">2 charts</span></span>
+          <span class="pm">16p PDF · compare <span class="nw">2 charts</span></span>
           <span class="pg">Get the report →</span>
         </a>
       </div>
     </div>
-    <div class="parts">
-      <p class="parts-h">Inside your 15+ page report</p>
+    <div class="values-wrap">
+      <p class="parts-h">Inside the $19 Full Blueprint</p>
+      <ul class="values">
+        <li><span class="vi">1</span><span class="vt"><b>A month-by-month 12-month roadmap</b>
+          True Solar Time and DST corrected, then mapped month by month — the best action and the caution for each of your next twelve months.</span></li>
+        <li><span class="vi">2</span><span class="vt"><b>Career, wealth and relationship timing</b>
+          Where money actually flows to your chart, where your energy leaks, and which partner types multiply you instead of draining you.</span></li>
+        <li><span class="vi">3</span><span class="vt"><b>One question, answered in depth</b>
+          Ask the thing you actually want to know. You get a clear verdict, 3 strategic moves to push now, and 2 traps to avoid.</span></li>
+      </ul>
+    </div>
+    <details class="parts-more">
+      <summary>See all six parts</summary>
       <ol class="parts-list">
         <li><span class="pnum">Part 01</span><span class="pname">Core Temperament &amp; Four Pillars</span></li>
         <li><span class="pnum">Part 02</span><span class="pname">10-Year Luck Cycle &amp; Macro Timing</span></li>
@@ -946,7 +989,8 @@
         <li><span class="pnum">Part 05</span><span class="pname">Wealth, Career &amp; Relationships</span></li>
         <li><span class="pnum">Part 06</span><span class="pname">Elemental Routines &amp; 30-Day Plan</span></li>
       </ol>
-    </div>
+    </details>
+    <p class="sample-link"><a data-gc="cta_click_sample_21" href="https://truesolarsaju.gumroad.com/l/true-solar-saju-preview?utm_source=calculator&amp;utm_medium=cta&amp;utm_campaign=sample" target="_blank" rel="noopener">Not ready to buy? Read the free 21-page sample first →</a></p>
     <p class="trust"><span>Calibrated to the sun at your birth city</span><span class="dot"></span><span>English PDF</span><span class="dot"></span><span>No sign-up</span></p>
   </section>
 
@@ -960,7 +1004,7 @@
       <h2 id="coupleTitle">Check Your Saju Chemistry</h2>
       <span class="rule"></span>
     </div>
-    <p class="couple-lede">Two birth dates, two Day Masters, one instant read on your push-pull. Free, and nothing is stored.</p>
+    <p class="couple-lede">Two birth dates, two Day Masters, one instant read on your push-pull. Free, and nothing you type is sent to a server.</p>
     <div class="couple-inputs">
       <fieldset class="person">
         <legend><span class="tag-a">A</span> You</legend>
@@ -1025,13 +1069,13 @@
           <li>The 2027 months that land on your spouse palaces</li>
         </ul>
         <a class="btn" href="https://truesolarsaju.gumroad.com/l/couple-compatibility-saju?utm_source=calculator&amp;utm_medium=couple_teaser&amp;utm_campaign=couple_compat" target="_blank" rel="noopener">Get Our Couple Compatibility Report · $24</a>
-        <p class="tiny">16-page English PDF · Both charts True Solar Time corrected · Instant delivery by email</p>
+        <p class="tiny">16-page English PDF · Both charts True Solar Time corrected · personalized PDF emailed <span class="nw">within 5–15 min</span> (up to 24h)</p>
       </div>
     </div>
     <div class="couple-strip" id="coupleStrip">
       <p>Want the full read on both charts — every clash, every combination, and your 2027 timing together?</p>
       <a class="btn" href="https://truesolarsaju.gumroad.com/l/couple-compatibility-saju?utm_source=calculator&amp;utm_medium=couple_section&amp;utm_campaign=couple_compat" target="_blank" rel="noopener">Get Our Couple Compatibility Report · $24</a>
-      <p class="tiny">16-page English PDF · Both charts True Solar Time corrected · Instant delivery by email</p>
+      <p class="tiny">16-page English PDF · Both charts True Solar Time corrected · personalized PDF emailed <span class="nw">within 5–15 min</span> (up to 24h)</p>
     </div>
     <p class="couple-note">The teaser reads the clock time you enter (noon if blank). The full couple report corrects both charts to true solar time at each birthplace.</p>
   </section>
@@ -1044,7 +1088,7 @@
         <p><b>Pillars.</b> The day pillar comes from the Julian day number; the year pillar turns at 立春 (solar longitude 315°), not on 1 January; month pillars turn at the twelve 節 solar terms, computed here from the Sun's apparent geocentric longitude (VSOP87, accurate to about a minute); the hour pillar uses the Five Tigers rule on the true-solar hour.</p>
         <p><b>Day change.</b> Under the classical 子-hour rule the day advances at 23:00 true solar time; this page applies that rule and tells you when it moves a pillar.</p>
         <p><b>Element count.</b> Surface count of the eight visible characters. Hidden stems inside the branches — and what they do to your chart — are read in the full report.</p>
-        <p><b>Privacy.</b> Everything is computed in your browser. Nothing you type is sent anywhere or saved.</p>
+        <p><b>Privacy.</b> Everything is computed in your browser. Nothing you type is sent anywhere or saved. Visits are counted with GoatCounter, which sets no cookies and keeps no personal data — only which page was opened and which report button was pressed.</p>
       </div>
     </details>
   </section>
@@ -1078,7 +1122,7 @@
       </details>
       <details class="faq-item">
         <summary>What is included in the 15–23 page Full Report and the 21-page Free Sample?</summary>
-        <div class="body"><p>The Full Personalized Saju Strategy Report ($19, regularly $49) is a 15–23 page English PDF built on your True Solar Time chart, in six parts: Core Temperament &amp; Four Pillars, 10-Year Luck Cycle &amp; Macro Timing, Your Question Answered, a 12-Month Timing Roadmap, Wealth, Career &amp; Relationships, and Elemental Routines with a 30-Day Plan. The exact length depends on your chart. The 21-page Free Sample is a complete example report for a sample chart, so you can check the depth and format before you order. If you only want next year, the 2027 Red Goat Year Mini Report is $9 for 10 pages.</p></div>
+        <div class="body"><p>The Full Personalized Saju Strategy Report ($19) is a 15–23 page English PDF built on your True Solar Time chart, in six parts: Core Temperament &amp; Four Pillars, 10-Year Luck Cycle &amp; Macro Timing, Your Question Answered, a 12-Month Timing Roadmap, Wealth, Career &amp; Relationships, and Elemental Routines with a 30-Day Plan. The exact length depends on your chart. The 21-page Free Sample is a complete example report for a sample chart, so you can check the depth and format before you order. If you only want next year, the 2027 Red Goat Year Mini Report is $9 for 10 pages.</p></div>
       </details>
       <details class="faq-item">
         <summary>Can Saju show compatibility between two people?</summary>
@@ -1094,13 +1138,18 @@
   <footer>
     <div class="mark">TRUE SOLAR SAJU</div>
     <div style="margin-top:6px">Korean astrology, calibrated to the sun.</div>
+    <div class="about">
+      <p>True Solar Saju is a one-person studio in Seoul. Every chart is built from the true solar time at your birthplace — no sign-up, and no birth data kept on the site.</p>
+      <p>Reports are written from your own chart and delivered as a PDF by email. Most arrive within 5–15 minutes; allow up to 24 hours.</p>
+      <p>Questions before or after an order: <a href="mailto:truesolarsaju@gmail.com">truesolarsaju@gmail.com</a> — answered within a day.</p>
+    </div>
   </footer>
 
-  <!-- STICKY CTA (appears once the chart is open, hides near the full CTA card / couple section) -->
+  <!-- STICKY CTA (appears once the chart is open, hides near the offers block / couple section) — $9 leads -->
   <div class="sticky-cta" id="stickyCta" role="region" aria-label="Report offers" hidden>
-    <a class="btn" href="https://truesolarsaju.gumroad.com/l/true-solar-saju?utm_source=calculator&amp;utm_medium=sticky_cta&amp;utm_campaign=full_report" target="_blank" rel="noopener">12-Month Report · $19</a>
-    <a class="sc-alt" href="https://truesolarsaju.gumroad.com/l/2027-saju-mini?utm_source=calculator&amp;utm_medium=sticky_cta&amp;utm_campaign=2027_mini" target="_blank" rel="noopener" aria-label="2027 Red Goat Year Mini Report, $9"><b>$9</b>2027</a>
-    <a class="sc-alt" href="https://truesolarsaju.gumroad.com/l/couple-compatibility-saju?utm_source=calculator&amp;utm_medium=sticky_cta&amp;utm_campaign=couple_compat" target="_blank" rel="noopener" aria-label="Couple Compatibility Report, $24"><b>$24</b>Couple</a>
+    <a class="btn" data-gc="cta_click_mini_9" href="https://truesolarsaju.gumroad.com/l/2027-saju-mini?utm_source=calculator&amp;utm_medium=sticky_cta&amp;utm_campaign=2027_mini" target="_blank" rel="noopener">2027 Mini Report · $9</a>
+    <a class="sc-alt" data-gc="cta_click_full_19" href="https://truesolarsaju.gumroad.com/l/true-solar-saju?utm_source=calculator&amp;utm_medium=sticky_cta&amp;utm_campaign=full_report" target="_blank" rel="noopener" aria-label="Full 12-Month Strategy Blueprint, $19"><b>$19</b>Full</a>
+    <a class="sc-alt" data-gc="cta_click_couple_24" href="https://truesolarsaju.gumroad.com/l/couple-compatibility-saju?utm_source=calculator&amp;utm_medium=sticky_cta&amp;utm_campaign=couple_compat" target="_blank" rel="noopener" aria-label="Couple Compatibility Report, $24"><b>$24</b>Couple</a>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 </div>
@@ -2091,7 +2140,7 @@ if (typeof module !== 'undefined') module.exports = { compute:compute, STEMS:STE
     render();
 
     var box = $('calcLoading');
-    if (!box || prefersReducedMotion()){ showResults(); return; }
+    if (!box || prefersReducedMotion()){ showResults(); if (mode === 'calc') gcEvent('calc_done'); return; }
 
     busy = true;
     clearLoadTimers();
@@ -2123,6 +2172,7 @@ if (typeof module !== 'undefined') module.exports = { compute:compute, STEMS:STE
         box.hidden = true;
         box.classList.remove('out');
         showResults();          // always land on the Day Master card (desktop used to end up on the couple section)
+        if (mode === 'calc') gcEvent('calc_done');
       }, 190);
     }, dur);
   }
@@ -2367,6 +2417,7 @@ if (typeof module !== 'undefined') module.exports = { compute:compute, STEMS:STE
     var out = $('coupleOut');
     out.hidden = false;
     $('coupleStrip').hidden = true;   // the revealed teaser carries its own $24 CTA
+    gcEvent('couple_done');
     animateScore(r.score);
     setTimeout(function(){
       var y = out.getBoundingClientRect().top + window.pageYOffset - 14;
