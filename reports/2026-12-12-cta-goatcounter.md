@@ -43,7 +43,7 @@ AI 감사(`reports/2026-12-11-full-business-audit.md`)의 #2·#3 권고와 종�
 - **라이브 종단 검증**: 실제 Chrome(Windows)으로 라이브 페이지를 열고 계산·CTA 클릭까지 하자 GoatCounter 대시보드에 `Pages 1 out of 1 visits` — `/` · "True Solar Saju Calculator" · Chrome · Windows · South Korea · Computer monitors 1건이 기록됐습니다. 계산 완료 시 `calc_done` 요청(`?p=calc_done&t=calc_done&e=true`)도 200으로 전송됐습니다.
   - 자동화 테스트(헤드리스 Chrome, curl)로 보낸 히트는 GoatCounter가 봇으로 분류해 통계에서 제외합니다(count.js가 `b:` 파라미터로 봇 신호를 보내고 서버가 걸러냅니다). 그래서 테스트 트래픽이 실제 방문 수를 오염시키지 않았습니다.
 - **라이브 스크린샷**: 375px/1440px (히어로·결과·오퍼·전체) — 검증 산출물로 함께 보관.
-- 참고: 이벤트 이름은 GoatCounter에 일반 페이지뷰와 분리해 저장되며, 대시보드의 이벤트 목록에서 보입니다(페이지 표에는 나오지 않음).
+- 참고: 이벤트는 GoatCounter의 Pages 표에 `calc_done` · `event` 표시로 함께 나옵니다. 라이브 검증 뒤 대시보드에서 `calc_done` 1건과 `/` 1건(합계 2 visits)을 눈으로 확인했습니다.
 
 ## 3. 남은 것 / 열린 질문
 
