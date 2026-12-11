@@ -39,6 +39,11 @@ AI 감사(`reports/2026-12-11-full-business-audit.md`)의 #2·#3 권고와 종�
 - **이벤트 발생**: 375px·1440px 모두에서 `count.js` 로드 확인, 실제 요청 확인 — `p=%2Findex.html`(페이지뷰), `p=calc_done&e=true`, `p=cta_click_mini_9&e=true`, `p=cta_click_full_19&e=true`, `p=cta_click_sample_21&e=true`, `p=couple_done&e=true`. (로컬 검증은 count.js가 localhost를 무시하므로 테스트에서만 `allow_local`을 켰고, 요청은 가로채 실제 계정에 기록되지 않게 했습니다. 배포 후 라이브에서 실제 1건을 확인합니다.)
 - **콘솔/페이지 오류**: 375px·1440px 모두 0건. 실패한 요청 0건.
 - **고정 바**: 계산 후 375px·1440px 모두 표시되고 주 버튼이 `2027 Mini Report · $9`임을 확인.
+- **배포**: `main`에 푸시(`74dfc38`, 보고서 커밋 `a82d7c2`) → GitHub Pages `pages build and deployment` 성공(46s) → 라이브 `https://truesolarsaju.github.io/` HTML에 스니펫과 새 CTA 반영 확인(HTTP 200, 140,903 bytes, `Reg. $49` 0건).
+- **라이브 종단 검증**: 실제 Chrome(Windows)으로 라이브 페이지를 열고 계산·CTA 클릭까지 하자 GoatCounter 대시보드에 `Pages 1 out of 1 visits` — `/` · "True Solar Saju Calculator" · Chrome · Windows · South Korea · Computer monitors 1건이 기록됐습니다. 계산 완료 시 `calc_done` 요청(`?p=calc_done&t=calc_done&e=true`)도 200으로 전송됐습니다.
+  - 자동화 테스트(헤드리스 Chrome, curl)로 보낸 히트는 GoatCounter가 봇으로 분류해 통계에서 제외합니다(count.js가 `b:` 파라미터로 봇 신호를 보내고 서버가 걸러냅니다). 그래서 테스트 트래픽이 실제 방문 수를 오염시키지 않았습니다.
+- **라이브 스크린샷**: 375px/1440px (히어로·결과·오퍼·전체) — 검증 산출물로 함께 보관.
+- 참고: 이벤트 이름은 GoatCounter에 일반 페이지뷰와 분리해 저장되며, 대시보드의 이벤트 목록에서 보입니다(페이지 표에는 나오지 않음).
 
 ## 3. 남은 것 / 열린 질문
 
