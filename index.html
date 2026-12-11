@@ -460,8 +460,8 @@
   @media (max-width:939.98px){
     .sheet:not(.pre){display:flex;flex-direction:column}
     .sheet:not(.pre) .col{display:contents}
-    .ord-input{order:0} .ord-load{order:1} .ord-dm{order:2} .ord-tst{order:3}
-    .ord-pil{order:4} .ord-el{order:5} .ord-cta{order:6}
+    .ord-input{order:0} .ord-load{order:1} .ord-dm{order:2} .ord-y27{order:3} .ord-tst{order:4}
+    .ord-pil{order:5} .ord-el{order:6} .ord-cta{order:7}
   }
   .res.is-off{display:none !important}
 
@@ -483,9 +483,50 @@
     transition:transform .28s ease, visibility 0s linear .28s}
   .sticky-cta.on{transform:none;visibility:visible;transition:transform .28s ease, visibility 0s}
   .sticky-cta .btn{flex:1 1 auto;max-width:420px;margin:0;padding:13px 14px;font-size:14.5px;text-align:center}
-  .sticky-cta .sc-alt{flex:none;display:flex;align-items:center;justify-content:center;text-align:center;
-    min-width:72px;padding:6px 10px;border-radius:12px;border:1px solid rgba(212,175,55,.45);
-    color:var(--gold-2);text-decoration:none;font-size:12px;line-height:1.2}
+  .sticky-cta .sc-alt{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+    min-width:62px;padding:5px 8px;border-radius:12px;border:1px solid rgba(212,175,55,.45);
+    color:var(--muted);text-decoration:none;font-size:11px;line-height:1.15;letter-spacing:.02em}
+  .sticky-cta .sc-alt b{color:var(--gold-2);font-family:var(--display);font-weight:400;font-size:16px;line-height:1.1}
+  .sticky-cta .sc-alt:hover{border-color:var(--gold);color:var(--ink)}
+
+  /* ---------- share row ---------- */
+  .share-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 0}
+  .share-btn{min-height:44px;padding:10px 12px;border-radius:11px;cursor:pointer;font-family:var(--sans);
+    font-size:13px;letter-spacing:.02em;color:var(--gold-2);background:rgba(212,175,55,.07);
+    border:1px solid rgba(212,175,55,.4)}
+  .share-btn:hover{background:rgba(212,175,55,.14)}
+  .share-btn:disabled{opacity:.6;cursor:progress}
+  .share-note{margin:8px 0 0;font-size:11px;color:var(--muted-2);text-align:center}
+  .toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;
+    padding:10px 16px;border-radius:999px;background:#F2E6BF;color:#0B1220;font-size:13px;font-weight:600;
+    box-shadow:0 8px 24px rgba(0,0,0,.35);max-width:calc(100% - 32px);text-align:center}
+
+  /* ---------- 2027 first-month teaser ---------- */
+  .y27-when{margin:-6px 0 14px;font-size:12.5px;color:var(--muted)}
+  .y27-when b{color:var(--gold-2);font-weight:600}
+  .y27-god{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:12px;
+    background:linear-gradient(135deg,rgba(200,64,47,.16),rgba(212,175,55,.08));border:1px solid rgba(212,175,55,.28)}
+  .y27-god .k{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .y27-god .v{font-family:var(--display);font-size:clamp(20px,5.4vw,24px);line-height:1.2;color:var(--gold-2)}
+  .y27-god .v small{display:block;font-family:var(--sans);font-size:11.5px;letter-spacing:.04em;color:var(--muted);margin-top:2px}
+  .y27-text{margin:14px 0 0;font-size:14.5px;line-height:1.62}
+  .y27-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 0}
+  .y27-pair > div{min-width:0;padding:11px 12px;border-radius:11px;background:rgba(10,16,28,.4);border:1px solid rgba(255,255,255,.09)}
+  .y27-pair .k{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  .y27-pair p{margin:5px 0 0;font-size:13px;line-height:1.5;color:var(--ink)}
+  p.y27-lock-h{margin:18px 0 8px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-2)}
+  .y27-locked{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .y27-locked li{font-size:11.5px;color:var(--muted);padding:5px 9px;border-radius:999px;
+    border:1px dashed rgba(255,255,255,.2);background:rgba(255,255,255,.025);white-space:nowrap}
+  .y27-locked li::after{content:" 🔒";font-size:10px}
+  .y27-locked span{font-family:var(--cjk);color:var(--muted-2)}
+  .y27-cta{margin:18px 0 0;text-align:center}
+  .y27-cta .btn2{margin-top:12px;line-height:1.45}
+  @media (max-width:360px){ .y27-pair{grid-template-columns:1fr} }
+
+  /* ---------- couple CTA strip ---------- */
+  .couple-strip{margin:18px 0 0;padding:16px 0 0;border-top:1px solid rgba(255,255,255,.08);text-align:center}
+  .couple-strip p:first-child{margin:0 0 12px;font-size:13.5px;color:var(--muted)}
   body.has-sticky .wrap{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
   @media (prefers-reduced-motion:reduce){ .sticky-cta,.sticky-cta.on{transition:none} }
 
@@ -793,6 +834,17 @@
     <p class="el-note" id="pillarNote">—</p>
   </section>
 
+  <!-- ELEMENTS -->
+  <section class="card res ord-el" aria-label="Element balance" hidden>
+    <div class="sec-head">
+      <span class="sec-num">IV</span>
+      <h2>Five Elements</h2>
+      <span class="rule"></span>
+    </div>
+    <div id="elements"></div>
+    <p class="el-note" id="elNote">—</p>
+  </section>
+
   </div>
   <div class="col">
 
@@ -816,17 +868,38 @@
       <div class="k">2027 · Red Goat Year 丁未</div>
       <div class="v" id="y2027">—</div>
     </div>
+    <div class="share-row">
+      <button class="share-btn" id="saveImgBtn" type="button">⤓ Save image</button>
+      <button class="share-btn" id="shareBtn" type="button">↗ Share my result</button>
+    </div>
+    <p class="share-note">The image shows your pillars and Day Master only — no birth date or place.</p>
   </section>
 
-  <!-- ELEMENTS -->
-  <section class="card res ord-el" aria-label="Element balance" hidden>
+  <!-- 2027 FIRST-MONTH TEASER -->
+  <section class="card res ord-y27 y27" id="secY27" aria-labelledby="y27Title" hidden>
     <div class="sec-head">
-      <span class="sec-num">IV</span>
-      <h2>Five Elements</h2>
+      <span class="sec-num">未</span>
+      <h2 id="y27Title">Your First Month of 2027</h2>
       <span class="rule"></span>
     </div>
-    <div id="elements"></div>
-    <p class="el-note" id="elNote">—</p>
+    <p class="y27-when"><b>Tiger month 壬寅</b> · the first month of the Red Goat year · <span class="nw" id="y27Dates">4 Feb → 6 Mar 2027</span></p>
+    <div class="y27-god"><span class="k">For your Day Master this is a</span><span class="v" id="y27God">—</span></div>
+    <p class="y27-text" id="y27Text">—</p>
+    <div class="y27-pair">
+      <div><span class="k">Best move</span><p id="y27Do">—</p></div>
+      <div><span class="k">Watch</span><p id="y27Watch">—</p></div>
+    </div>
+    <p class="y27-lock-h">11 more months, each with its own push and caution</p>
+    <ul class="y27-locked" aria-label="Locked months of 2027">
+      <li>Mar <span>癸卯</span></li><li>Apr <span>甲辰</span></li><li>May <span>乙巳</span></li><li>Jun <span>丙午</span></li>
+      <li>Jul <span>丁未</span></li><li>Aug <span>戊申</span></li><li>Sep <span>己酉</span></li><li>Oct <span>庚戌</span></li>
+      <li>Nov <span>辛亥</span></li><li>Dec <span>壬子</span></li><li>Jan&nbsp;’28 <span>癸丑</span></li>
+    </ul>
+    <div class="y27-cta" id="y27Cta">
+      <a class="btn" href="https://truesolarsaju.gumroad.com/l/2027-saju-mini?utm_source=calculator&amp;utm_medium=y27_teaser&amp;utm_campaign=2027_mini" target="_blank" rel="noopener">See My Whole 2027 · Mini Report $9</a>
+      <a class="btn2" href="https://truesolarsaju.gumroad.com/l/true-solar-saju?utm_source=calculator&amp;utm_medium=y27_teaser&amp;utm_campaign=full_report" target="_blank" rel="noopener">Every month mapped? <span class="nw">Full Report · $19</span></a>
+      <p class="tiny">2027 Mini: 10-page PDF · Full report: 15–23 pages, month-by-month roadmap · Instant delivery by email</p>
+    </div>
   </section>
 
   <!-- CTA -->
@@ -955,6 +1028,11 @@
         <p class="tiny">16-page English PDF · Both charts True Solar Time corrected · Instant delivery by email</p>
       </div>
     </div>
+    <div class="couple-strip" id="coupleStrip">
+      <p>Want the full read on both charts — every clash, every combination, and your 2027 timing together?</p>
+      <a class="btn" href="https://truesolarsaju.gumroad.com/l/couple-compatibility-saju?utm_source=calculator&amp;utm_medium=couple_section&amp;utm_campaign=couple_compat" target="_blank" rel="noopener">Get Our Couple Compatibility Report · $24</a>
+      <p class="tiny">16-page English PDF · Both charts True Solar Time corrected · Instant delivery by email</p>
+    </div>
     <p class="couple-note">The teaser reads the clock time you enter (noon if blank). The full couple report corrects both charts to true solar time at each birthplace.</p>
   </section>
 
@@ -1019,10 +1097,12 @@
   </footer>
 
   <!-- STICKY CTA (appears once the chart is open, hides near the full CTA card / couple section) -->
-  <div class="sticky-cta" id="stickyCta" role="region" aria-label="Full report offer" hidden>
-    <a class="btn" href="https://truesolarsaju.gumroad.com/l/true-solar-saju?utm_source=calculator&amp;utm_medium=sticky_cta&amp;utm_campaign=full_report" target="_blank" rel="noopener">Full 12-Month Report · $19</a>
-    <a class="sc-alt" href="https://truesolarsaju.gumroad.com/l/true-solar-saju-preview?utm_source=calculator&amp;utm_medium=sticky_cta&amp;utm_campaign=sample" target="_blank" rel="noopener">Free<br>sample</a>
+  <div class="sticky-cta" id="stickyCta" role="region" aria-label="Report offers" hidden>
+    <a class="btn" href="https://truesolarsaju.gumroad.com/l/true-solar-saju?utm_source=calculator&amp;utm_medium=sticky_cta&amp;utm_campaign=full_report" target="_blank" rel="noopener">12-Month Report · $19</a>
+    <a class="sc-alt" href="https://truesolarsaju.gumroad.com/l/2027-saju-mini?utm_source=calculator&amp;utm_medium=sticky_cta&amp;utm_campaign=2027_mini" target="_blank" rel="noopener" aria-label="2027 Red Goat Year Mini Report, $9"><b>$9</b>2027</a>
+    <a class="sc-alt" href="https://truesolarsaju.gumroad.com/l/couple-compatibility-saju?utm_source=calculator&amp;utm_medium=sticky_cta&amp;utm_campaign=couple_compat" target="_blank" rel="noopener" aria-label="Couple Compatibility Report, $24"><b>$24</b>Couple</a>
   </div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 </div>
 
 <script>
@@ -1715,7 +1795,255 @@ if (typeof module !== 'undefined') module.exports = { compute:compute, STEMS:STE
                     : 'Lightest: <b>' + listJoin(minE) + '</b> (' + mm + '/' + total + ').') +
       ' Surface count of the ' + (st.unknown ? 'six visible characters (hour pillar open)' : 'eight visible characters') +
       '; hidden stems are read in the full report.';
+
+    lastChart = { res:res, st:st, counts:counts, total:total };
+    renderY27(res, st);
+    queueShareImage();
   }
+
+  /* ---- 2027 first-month teaser: Day Master vs. the 壬 stem of the 壬寅 month (Ten Gods) ---- */
+  var lastChart = null;
+  var Y27_MONTH_STEM = 8;   // 壬 (Yang Water) — 丁 year starts its months at 壬寅
+  var TEN_GODS = {
+    companion: { name:'Peers month', term:'Companion · 比肩',
+      text:'People who think like you show up — collaborators, rivals, a friend with the same plan. Your confidence is high and so is your appetite to go it alone.',
+      doIt:'Team up on one concrete project and agree the split before you start.',
+      watch:'Comparing yourself, or sharing money on a handshake.' },
+    rob:       { name:'Competition month', term:'Rob Wealth · 劫財',
+      text:'Energy runs hot and so does the urge to keep up with someone else. It is a strong month to finish something hard, and a weak month for your wallet.',
+      doIt:'Use the drive on one difficult finish; set a spending cap on day one.',
+      watch:'Lending money or joining someone else’s “sure thing”.' },
+    eating:    { name:'Flow month', term:'Eating God · 食神',
+      text:'Work gets easier and more enjoyable, and people respond to what you make. Taste and generosity are your edge.',
+      doIt:'Put output out: ship, write, cook, teach, post the finished thing.',
+      watch:'Comfort drift — pleasant weeks that end with nothing finished.' },
+    hurting:   { name:'Spotlight month', term:'Hurting Officer · 傷官',
+      text:'Your talent and your opinions get noticed fast. It is the month to be visible — and to choose your words, because they land harder than usual.',
+      doIt:'Pitch, publish, or ask for the role you want.',
+      watch:'Sharp words with a boss or partner; bending rules in writing.' },
+    iwealth:   { name:'Opportunity month', term:'Indirect Wealth · 偏財',
+      text:'Deals, side income and people with offers move toward you. You read the room well and can turn a conversation into money.',
+      doIt:'Say yes to one opportunity — and price it properly.',
+      watch:'Saying yes to five and delivering none of them well.' },
+    dwealth:   { name:'Steady-money month', term:'Direct Wealth · 正財',
+      text:'Effort turns into income reliably. It is a month for order: the numbers, the routine, the agreement you keep postponing.',
+      doIt:'Negotiate pay or fees, tidy your finances, automate savings.',
+      watch:'Playing it so safe that you skip a good ask.' },
+    killings:  { name:'Pressure month', term:'Seven Killings · 七殺',
+      text:'Deadlines, demanding people and a test of nerve. Pressure sharpens you when you choose the fight, and drains you when the fight chooses you.',
+      doIt:'Take on the hard thing deliberately and pick one battle.',
+      watch:'Reacting to every provocation; skipping rest.' },
+    officer:   { name:'Recognition month', term:'Direct Officer · 正官',
+      text:'Structure comes to you: titles, contracts, commitments, people who want something defined. Being reliable is what gets rewarded now.',
+      doIt:'Formalise it — the contract, the application, the conversation about “what are we”.',
+      watch:'Over-pleasing authority at your own expense.' },
+    iresource: { name:'Insight month', term:'Indirect Resource · 偏印',
+      text:'Odd ideas, solitude and unusual learning. Your intuition is sharp; your patience for small talk is not.',
+      doIt:'Study the unconventional idea — and give it a deadline.',
+      watch:'Overthinking until you withdraw from people.' },
+    dresource: { name:'Support month', term:'Direct Resource · 正印',
+      text:'Mentors, rest and learning refill you. Help is available this month if you let yourself take it.',
+      doIt:'Ask for help, take the course, protect your sleep.',
+      watch:'Waiting for permission instead of starting.' }
+  };
+  function tenGod(dm, other){
+    var ed = Math.floor(dm / 2), eo = Math.floor(other / 2), same = (dm % 2) === (other % 2);
+    switch ((eo - ed + 5) % 5){
+      case 0: return same ? 'companion' : 'rob';
+      case 1: return same ? 'eating' : 'hurting';
+      case 2: return same ? 'iwealth' : 'dwealth';
+      case 3: return same ? 'killings' : 'officer';
+      default: return same ? 'iresource' : 'dresource';
+    }
+  }
+  function renderY27(res, st){
+    var g = TEN_GODS[tenGod(res.day.stem, Y27_MONTH_STEM)];
+    $('y27God').innerHTML = g.name + ' <small>(' + g.term + ')</small>';
+    $('y27Text').textContent = g.text;
+    $('y27Do').textContent = g.doIt;
+    $('y27Watch').textContent = g.watch;
+    /* month runs from 立春 to 驚蟄 2027, shown in the birthplace's time zone */
+    var off = Math.round(st.mer / 15 * 60);
+    if (st.city && dstActive(st.city.dst, 2027, 2, 4)) off += 60;
+    var a = termLocalLabel(solarTermJD(2027, 315), off).replace(' 2027', '');
+    var b = termLocalLabel(solarTermJD(2027, 345), off);
+    $('y27Dates').textContent = a + ' → ' + b;
+  }
+
+  /* ---- result card image: save / share ---- */
+  var EL_HEX = { Wood:'#3F9C5E', Fire:'#C8402F', Earth:'#BE8C15', Metal:'#66788F', Water:'#2E6FD0' };
+  var SHARE_URL = 'https://truesolarsaju.github.io/?utm_source=share&utm_medium=result_card&utm_campaign=day_master';
+  var shareCache = null, shareTimer = null;
+  function queueShareImage(){
+    shareCache = null;
+    clearTimeout(shareTimer);
+    shareTimer = setTimeout(function(){ buildShareImage().catch(function(){}); }, 400);
+  }
+  function wrapLines(ctx, text, maxW){
+    var words = text.split(' '), lines = [], cur = '';
+    words.forEach(function(w){
+      var t = cur ? cur + ' ' + w : w;
+      if (ctx.measureText(t).width > maxW && cur){ lines.push(cur); cur = w; } else cur = t;
+    });
+    if (cur) lines.push(cur);
+    return lines;
+  }
+  function rrect(ctx, x, y, w, h, r){
+    ctx.beginPath();
+    ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  }
+  function spaced(ctx, px){ if ('letterSpacing' in ctx) ctx.letterSpacing = px + 'px'; }
+  function drawShareCard(){
+    var c = lastChart; if (!c) return null;
+    var W = 1080, H = 1350, P = 72;
+    var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    var x = cv.getContext('2d');
+    var SERIF = '"Bodoni Moda", Georgia, "Noto Serif CJK KR", "Songti SC", serif';
+    var SANS = '"TSS Sans Latin", system-ui, -apple-system, "Segoe UI", sans-serif';
+    var CJK = '"Noto Serif CJK KR", "Noto Serif CJK SC", "Songti SC", "SimSun", serif';
+    /* background */
+    x.fillStyle = '#0D1526'; x.fillRect(0, 0, W, H);
+    var g1 = x.createRadialGradient(W / 2, -60, 40, W / 2, -60, 760);
+    g1.addColorStop(0, 'rgba(212,175,55,.20)'); g1.addColorStop(1, 'rgba(212,175,55,0)');
+    x.fillStyle = g1; x.fillRect(0, 0, W, H);
+    var g2 = x.createRadialGradient(W + 40, H + 40, 40, W + 40, H + 40, 700);
+    g2.addColorStop(0, 'rgba(46,111,208,.18)'); g2.addColorStop(1, 'rgba(46,111,208,0)');
+    x.fillStyle = g2; x.fillRect(0, 0, W, H);
+    rrect(x, 28, 28, W - 56, H - 56, 34); x.strokeStyle = 'rgba(212,175,55,.45)'; x.lineWidth = 2; x.stroke();
+    x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+    /* header */
+    spaced(x, 6); x.fillStyle = '#D4AF37'; x.font = '600 24px ' + SANS;
+    x.fillText('TRUE SOLAR SAJU · KOREAN ASTROLOGY', W / 2, 108);
+    spaced(x, 4); x.fillStyle = '#95A2B9'; x.font = '600 22px ' + SANS;
+    x.fillText('MY DAY MASTER', W / 2, 160); spaced(x, 0);
+    /* seal */
+    var st = STEMS[c.res.day.stem];
+    x.beginPath(); x.arc(W / 2, 280, 92, 0, Math.PI * 2);
+    x.fillStyle = 'rgba(212,175,55,.08)'; x.fill();
+    x.strokeStyle = 'rgba(233,210,154,.75)'; x.lineWidth = 3; x.stroke();
+    x.beginPath(); x.arc(W / 2, 280, 80, 0, Math.PI * 2); x.strokeStyle = 'rgba(212,175,55,.3)'; x.lineWidth = 1.5; x.stroke();
+    x.fillStyle = '#E9D29A'; x.font = '400 104px ' + CJK; x.textBaseline = 'middle';
+    x.fillText(st.han, W / 2, 286); x.textBaseline = 'alphabetic';
+    /* name */
+    x.fillStyle = '#EDF1F8'; x.font = '400 68px ' + SERIF;
+    x.fillText(st.en + ' ' + st.elem + ' (' + st.han + ELEM_HAN[st.elem] + ')', W / 2, 452);
+    x.fillStyle = '#B4BFD2'; x.font = '400 30px ' + SANS;
+    x.fillText(st.epithet + ' · ' + st.role, W / 2, 502);
+    /* pillars */
+    var cols = [
+      { role:'HOUR', s:c.st.unknown ? null : c.res.hour.stem, b:c.st.unknown ? null : c.res.hour.branch },
+      { role:'DAY · SELF', s:c.res.day.stem, b:c.res.day.branch, self:true },
+      { role:'MONTH', s:c.res.month.stem, b:c.res.month.branch },
+      { role:'YEAR', s:c.res.year.stem, b:c.res.year.branch }
+    ];
+    var gx = 150, gw = W - 300, gap = 18, cw = (gw - gap * 3) / 4, ch = 116, y0 = 560;
+    cols.forEach(function(col, i){
+      var cx = gx + i * (cw + gap);
+      spaced(x, 3); x.font = '600 18px ' + SANS; x.fillStyle = col.self ? '#D4AF37' : '#8A97AE';
+      x.fillText(col.role, cx + cw / 2, y0 + 4); spaced(x, 0);
+      [['s', STEMS], ['b', BRANCHES]].forEach(function(pair, k){
+        var cy = y0 + 22 + k * (ch + 12), idx = col[pair[0]];
+        rrect(x, cx, cy, cw, ch, 16);
+        if (idx === null){
+          x.fillStyle = 'rgba(255,255,255,.04)'; x.fill();
+          x.setLineDash([8, 7]); x.strokeStyle = 'rgba(255,255,255,.3)'; x.lineWidth = 2; x.stroke(); x.setLineDash([]);
+          x.fillStyle = '#95A2B9'; x.font = '400 56px ' + SERIF; x.fillText('?', cx + cw / 2, cy + 74);
+          return;
+        }
+        var item = pair[1][idx];
+        x.fillStyle = EL_HEX[item.elem]; x.fill();
+        if (k === 1){ x.fillStyle = 'rgba(0,0,0,.16)'; x.fill(); }
+        if (col.self && k === 0){ x.strokeStyle = '#E9D29A'; x.lineWidth = 4; x.stroke(); }
+        x.fillStyle = '#FFFFFF'; x.font = '400 60px ' + CJK; x.fillText(item.han, cx + cw / 2, cy + 70);
+        spaced(x, 2); x.font = '600 15px ' + SANS; x.fillStyle = 'rgba(255,255,255,.9)';
+        x.fillText((item.en + ' · ' + item.elem).toUpperCase(), cx + cw / 2, cy + 100); spaced(x, 0);
+      });
+    });
+    /* elements */
+    var ey = 880, order = ['Wood','Fire','Earth','Metal','Water'];
+    x.textAlign = 'left';
+    order.forEach(function(e, i){
+      var yy = ey + i * 40, n = c.counts[e];
+      spaced(x, 3); x.font = '600 19px ' + SANS; x.fillStyle = '#95A2B9'; x.fillText(e.toUpperCase(), 150, yy + 7); spaced(x, 0);
+      rrect(x, 290, yy - 6, 560, 12, 6); x.fillStyle = 'rgba(255,255,255,.09)'; x.fill();
+      if (n > 0){ rrect(x, 290, yy - 6, Math.max(12, 560 * n / c.total), 12, 6); x.fillStyle = EL_HEX[e]; x.fill(); }
+      x.textAlign = 'right'; x.font = '400 19px ' + SANS; x.fillStyle = '#B4BFD2';
+      x.fillText(n + '/' + c.total, 930, yy + 7); x.textAlign = 'left';
+    });
+    /* 2027 line */
+    x.textAlign = 'center';
+    spaced(x, 4); x.font = '600 19px ' + SANS; x.fillStyle = '#D4AF37';
+    x.fillText('MY 2027 IN ONE LINE', W / 2, 1098); spaced(x, 0);
+    var tmp = document.createElement('div'); tmp.innerHTML = st.y2027;
+    var line = tmp.textContent || '';
+    x.font = '400 27px ' + SANS; x.fillStyle = '#EDF1F8';
+    wrapLines(x, line, W - 2 * P - 80).slice(0, 3).forEach(function(l, i){ x.fillText(l, W / 2, 1142 + i * 38); });
+    /* footer */
+    x.font = '400 30px ' + SERIF; x.fillStyle = '#E9D29A';
+    x.fillText('Find yours → truesolarsaju.github.io', W / 2, 1284);
+    return cv;
+  }
+  function buildShareImage(){
+    var ready = (document.fonts && document.fonts.load)
+      ? Promise.all(['400 60px "Bodoni Moda"', '600 20px "TSS Sans Latin"'].map(function(f){ return document.fonts.load(f); })).catch(function(){})
+      : Promise.resolve();
+    return ready.then(function(){
+      var cv = drawShareCard();
+      if (!cv) throw new Error('no chart');
+      return new Promise(function(resolve, reject){
+        cv.toBlob(function(blob){
+          if (!blob) return reject(new Error('toBlob failed'));
+          var st = STEMS[lastChart.res.day.stem];
+          var name = 'true-solar-saju-' + st.en.toLowerCase() + '-' + st.elem.toLowerCase() + '.jpg';
+          var file = null;
+          try { file = new File([blob], name, { type:'image/jpeg' }); } catch(e){}
+          shareCache = { blob:blob, file:file, name:name };
+          resolve(shareCache);
+        }, 'image/jpeg', 0.92);
+      });
+    });
+  }
+  var toastTimer = null;
+  function toast(msg){
+    var t = $('toast'); if (!t) return;
+    t.textContent = msg; t.hidden = false;
+    clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.hidden = true; }, 2600);
+  }
+  function shareText(){
+    var st = STEMS[lastChart.res.day.stem];
+    return 'My Korean saju Day Master is ' + st.en + ' ' + st.elem + ' — ' + st.epithet + '. Find yours, corrected to the real sun:';
+  }
+  $('saveImgBtn').addEventListener('click', function(){
+    var btn = this; btn.disabled = true;
+    (shareCache ? Promise.resolve(shareCache) : buildShareImage()).then(function(img){
+      var url = URL.createObjectURL(img.blob);
+      var a = document.createElement('a'); a.href = url; a.download = img.name;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+      toast('Image saved');
+    }).catch(function(){ toast('Could not create the image — try again'); })
+      .then(function(){ btn.disabled = false; });
+  });
+  $('shareBtn').addEventListener('click', function(){
+    if (!lastChart) return;
+    var text = shareText();
+    function copyLink(){
+      var full = text + ' ' + SHARE_URL;
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(full).then(function(){ toast('Link copied — paste it anywhere'); },
+                                                 function(){ toast(SHARE_URL); });
+      } else toast(SHARE_URL);
+    }
+    function ignoreAbort(e){ if (!e || e.name !== 'AbortError') copyLink(); }
+    /* share the cached image synchronously so the browser still sees the tap (Safari needs this) */
+    var file = shareCache && shareCache.file;
+    if (file && navigator.canShare && navigator.canShare({ files:[file] })){
+      navigator.share({ files:[file], title:'My True Solar Saju Day Master', text:text + ' ' + SHARE_URL }).catch(ignoreAbort);
+    } else if (navigator.share){
+      navigator.share({ title:'My True Solar Saju Day Master', text:text, url:SHARE_URL }).catch(ignoreAbort);
+    } else copyLink();
+  });
 
   /* ---- events ---- */
   ['birthDate', 'birthTime', 'city', 'lon', 'utcOff'].forEach(function(id){
@@ -1858,8 +2186,8 @@ if (typeof module !== 'undefined') module.exports = { compute:compute, STEMS:STE
     document.body.classList.toggle('has-sticky', resultsShown);
   }
   if (sticky && 'IntersectionObserver' in window){
-    var watchRes = ['secDm', 'secTst'].map($).concat([].slice.call(document.querySelectorAll('.ord-pil, .ord-el')));
-    var watchBlock = [$('secCta'), $('couple')];
+    var watchRes = ['secDm', 'secY27', 'secTst'].map($).concat([].slice.call(document.querySelectorAll('.ord-pil, .ord-el')));
+    var watchBlock = [$('secCta'), $('couple'), $('y27Cta')];
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(en){
         var kind = watchBlock.indexOf(en.target) >= 0 ? 'block' : 'res';
@@ -2038,6 +2366,7 @@ if (typeof module !== 'undefined') module.exports = { compute:compute, STEMS:STE
     $('cpText').innerHTML = r.text;
     var out = $('coupleOut');
     out.hidden = false;
+    $('coupleStrip').hidden = true;   // the revealed teaser carries its own $24 CTA
     animateScore(r.score);
     setTimeout(function(){
       var y = out.getBoundingClientRect().top + window.pageYOffset - 14;
