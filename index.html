@@ -584,6 +584,7 @@
   .meter-track i{display:block;height:100%;width:0;border-radius:6px;
     background:linear-gradient(90deg,var(--fire),var(--gold-2));transition:width .9s cubic-bezier(.2,.8,.2,1)}
   p.arch-k{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted-2);margin:18px 0 4px}
+  p.arch-roles{font-size:12.5px;line-height:1.55;color:var(--muted);margin:6px 0 0}
   .arch-n{font-family:var(--display);font-weight:400;font-size:clamp(22px,6vw,28px);line-height:1.15;
     margin:0;color:var(--gold-2)}
   .chem-tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
@@ -1058,6 +1059,7 @@
 
       <p class="arch-k">Your compatibility archetype</p>
       <h3 class="arch-n" id="cpArch">—</h3>
+      <p class="arch-roles" id="cpArchRoles" hidden>—</p>
       <div class="chem-tags" id="cpTags"></div>
       <p class="chem-text" id="cpText">—</p>
 
@@ -2327,28 +2329,48 @@ if (typeof module !== 'undefined') module.exports = { compute:compute, STEMS:STE
   function read(A, B){
     var ea = A.s.elem, eb = B.s.elem;
     var dyn = dynamic(ea, eb), sr = stemRel(A.stem, B.stem), br = branchRel(A.branch, B.branch);
-    var score = 70, tags = [], arch, link, s1, s2, s3;
+    var score = 70, tags = [], arch, link, s1, s2, s3, roles = '';
+    /* Who is who, spelled out: the cards are labelled You / Them, and every
+       directional sentence names each side by archetype so no reader has to
+       guess whether "giver" / "sculptor" is You or Them. */
+    var aN = A.s.epithet, bN = B.s.epithet;               /* archetype names */
+    var you = 'You (' + aN + ')', youLow = 'you (' + aN + ')';   /* You, sentence-start / mid-sentence */
+    var them = bN + ' (Them)';                            /* Them, named first so the doer reads first */
 
     if (dyn === 'same'){
       score += 6; link = { el: ELEM_HAN[ea] + ' = ' + ELEM_HAN[eb], k: 'mirrors' };
       arch = 'The Mirror Pair';
-      s1 = '<b>' + A.s.epithet + '</b> meets <b>' + B.s.epithet + '</b>: two ' + ea + ' Day Masters, a same-element mirror.';
+      s1 = '<b>' + aN + ' (You)</b> and <b>' + them + '</b> are both ' + ea + ' Day Masters, a same-element mirror.';
       s2 = 'You recognise each other instantly and defend each other fiercely, but you also share one blind spot, doubled. Someone has to be the one who says what neither of you wants to hear.';
     } else if (dyn === 'a_feeds_b' || dyn === 'b_feeds_a'){
-      var giver = dyn === 'a_feeds_b' ? 'You' : 'They', gEl = dyn === 'a_feeds_b' ? ea : eb, rEl = FEEDS[gEl];
-      score += 12; link = dyn === 'a_feeds_b' ? { el: ELEM_HAN[ea] + ' → ' + ELEM_HAN[eb], k: 'you feed' }
-                                              : { el: ELEM_HAN[ea] + ' ← ' + ELEM_HAN[eb], k: 'they feed' };
-      arch = 'The Giver & The Grower';
-      s1 = '<b>' + A.s.epithet + '</b> meets <b>' + B.s.epithet + '</b>: ' + gEl + ' feeds ' + rEl + ', ' + FEED_IMG[gEl] + '.';
-      s2 = giver + ' pour energy in and the other one visibly blooms; it feels easy from day one. The push-pull: the giver can quietly run empty while the grower never notices the tank.';
+      var youGive = dyn === 'a_feeds_b';
+      var gEl = youGive ? ea : eb, rEl = FEEDS[gEl], feedImg = FEED_IMG[gEl];
+      score += 12; link = youGive ? { el: ELEM_HAN[ea] + ' → ' + ELEM_HAN[eb], k: 'you feed' }
+                                  : { el: ELEM_HAN[ea] + ' ← ' + ELEM_HAN[eb], k: 'they feed' };
+      /* title runs left to right exactly like the cards: You first, Them second */
+      arch = youGive ? 'The Giver & The Grower' : 'The Grower & The Giver';
+      roles = youGive ? 'You: The Giver · Them: The Grower'
+                      : 'You: The Grower · Them: The Giver';
+      s1 = '<b>' + gEl + ' feeds ' + rEl + '</b>, ' + feedImg + '. ' + (youGive
+        ? you + ' pour energy in, and ' + them + ' visibly blooms.'
+        : them + ' pours energy in, and ' + youLow + ' visibly bloom.');
+      s2 = 'It feels easy from day one. The catch: as the giver, ' + (youGive
+        ? youLow + ' can quietly run empty while ' + them + ' never notices the tank.'
+        : them + ' can quietly run empty while ' + youLow + ' never notice the tank.');
     } else {
-      var ctrl = dyn === 'a_controls_b' ? 'You' : 'They', cEl = dyn === 'a_controls_b' ? ea : eb, tEl = CONTROLS[cEl];
+      var youShape = dyn === 'a_controls_b';
+      var cEl = youShape ? ea : eb, tEl = CONTROLS[cEl];
       score -= 2; tags.push(['Magnetic tension', 'hot']);
-      link = dyn === 'a_controls_b' ? { el: ELEM_HAN[ea] + ' ⟶ ' + ELEM_HAN[eb], k: 'you shape' }
-                                     : { el: ELEM_HAN[ea] + ' ⟵ ' + ELEM_HAN[eb], k: 'they shape' };
-      arch = 'The Sculptor & The Stone';
-      s1 = '<b>' + A.s.epithet + '</b> meets <b>' + B.s.epithet + '</b>: ' + cEl + ' controls ' + tEl + ', ' + CTRL_IMG[cEl] + '.';
-      s2 = ctrl + ' set the pace and the rules, and the other one feels both challenged and sharpened. That friction is the attraction: it turns into growth when the pressure is named, and into resentment when it is not.';
+      link = youShape ? { el: ELEM_HAN[ea] + ' ⟶ ' + ELEM_HAN[eb], k: 'you shape' }
+                      : { el: ELEM_HAN[ea] + ' ⟵ ' + ELEM_HAN[eb], k: 'they shape' };
+      arch = youShape ? 'The Sculptor & The Stone' : 'The Stone & The Sculptor';
+      roles = youShape ? 'You: The Sculptor · Them: The Stone'
+                       : 'You: The Stone · Them: The Sculptor';
+      s1 = '<b>' + cEl + ' controls ' + tEl + '</b>, ' + CTRL_IMG[cEl] + '. ' + (youShape
+        ? you + ' set the pace and the rules, and ' + them + ' feels both challenged and sharpened.'
+        : them + ' sets the pace and the rules, and ' + youLow + ' feel both challenged and sharpened.');
+      s2 = 'That friction is the attraction: named, it turns into growth for '
+         + (youShape ? them : youLow) + '; unnamed, it curdles into resentment.';
     }
 
     if (sr === 'combine'){
@@ -2382,7 +2404,7 @@ if (typeof module !== 'undefined') module.exports = { compute:compute, STEMS:STE
     if (dyn !== 'same' && dyn.indexOf('feeds') > -1) tags.unshift(['Generating 相生', 'glue']);
 
     score = Math.max(52, Math.min(98, score));
-    return { score:score, arch:arch, tags:tags, link:link, text: s1 + ' ' + s2 + ' ' + s3 };
+    return { score:score, arch:arch, tags:tags, link:link, roles:roles, text: s1 + ' ' + s2 + ' ' + s3 };
   }
 
   var tick = null;
@@ -2411,6 +2433,9 @@ if (typeof module !== 'undefined') module.exports = { compute:compute, STEMS:STE
     $('cpLinkEl').textContent = r.link.el;
     $('cpLinkK').textContent = r.link.k;
     $('cpArch').textContent = r.arch;
+    var rolesEl = $('cpArchRoles');
+    if (r.roles){ rolesEl.textContent = r.roles; rolesEl.hidden = false; }
+    else { rolesEl.textContent = ''; rolesEl.hidden = true; }
     $('cpTags').innerHTML = r.tags.map(function(t){
       return '<span' + (t[1] ? ' class="' + t[1] + '"' : '') + '>' + t[0] + '</span>';
     }).join('');
