@@ -11,8 +11,10 @@ This is the public GitHub Pages site for **True Solar Saju** (`https://truesolar
   - 2027 Red Goat Year Mini Report — **$9** (`10 pages`, `https://truesolarsaju.gumroad.com/l/2027-saju-mini`)
   - Couple Compatibility Saju Report — **$24** (`16 pages`, `https://truesolarsaju.gumroad.com/l/couple-compatibility-saju`)
 - **Mobile-first**: Everything must render cleanly at `375px` width with zero horizontal overflow.
-- **Analytics**: GoatCounter only (`https://truesolarsaju.goatcounter.com`, site code `truesolarsaju`), loaded from `<head>`; it is cookieless and stores no personal data. Report-button events are sent with `window.gcEvent('name')` and whole links are tagged with `data-gc="name"` (current names: `calc_done`, `couple_done`, `cta_click_mini_9`, `cta_click_full_19`, `cta_click_couple_24`, `cta_click_sample_21`). Do not add a cookie-based or third-party tracking script.
+- **Analytics**: GoatCounter only (`https://truesolarsaju.goatcounter.com`, site code `truesolarsaju`), loaded from `<head>`; it is cookieless and stores no personal data. Report-button events are sent with `window.gcEvent('name')` and whole links are tagged with `data-gc="name"` (current names: `calc_done`, `couple_done`, `cta_click_mini_9`, `cta_click_full_19`, `cta_click_couple_24`, `cta_click_sample_21`; on `/wealth-test/`: `wealth_test_done`, `wealth_cta_click` with the product in the event title). Do not add a cookie-based or third-party tracking script.
 - **Offer order**: the `$9` 2027 Mini is the primary CTA (result area + mobile sticky bar); `$19` and `$24` sit beside it, and the free 21-page sample is always a secondary text link, never a large button.
+
+- **Shared engine**: `wealth-test/index.html` carries a byte-identical copy of the `CORE` script block from `index.html`. After any change to `CORE`, copy it to both pages and run `node tools/check-core.js` (add a git ref, e.g. `node tools/check-core.js main`, to compare results against an earlier version).
 
 ## Prompts
 - `prompts/upgrade-calculator.md` — Add the dopamine-driven 2-person Couple Compatibility Teaser and SEO FAQ/Guide section.
