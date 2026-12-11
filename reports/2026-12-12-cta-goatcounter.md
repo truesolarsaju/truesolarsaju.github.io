@@ -25,7 +25,7 @@ AI 감사(`reports/2026-12-11-full-business-audit.md`)의 #2·#3 권고와 종�
 - `($19, regularly $49)`(FAQ 본문 + JSON-LD)와 `$19 (Reg. $49)`(CTA 카드) → `$19`만 표기. 정가는 $19로 통일.
 - `Instant PDF delivery by email` → `personalized PDF emailed within 5–15 min (up to 24h)` (CTA 카드·2027 티저·커플 티저·커플 스트립 4곳).
 - 히어로 `Nothing stored.` → `Your birth data is never stored on our servers.`, 커플 섹션 `nothing is stored` → `nothing you type is sent to a server`.
-- "How this is calculated → Privacy"에 "Visits are counted with GoatCounter, which sets no cookies and keeps no personal data — only which page was opened and which report button was pressed."를 덧붙여 방문 통계와 문구가 모순되지 않게 했습니다.
+- "How this is calculated → Privacy"에 "Visits are counted with GoatCounter, which sets no cookies and keeps no personal data — only which page was opened, the country it came from, and which report button was pressed."를 덧붙여 방문 통계와 문구가 모순되지 않게 했습니다. (GoatCounter 설정에서 위치 수집이 켜져 있어 국가 단위만 저장되므로 그대로 문구에 밝혔습니다. 국가 통계가 필요 없으면 Settings → Collect location을 끄고 문구에서 "the country it came from,"만 빼면 됩니다.)
 - 푸터에 운영자 소개 3줄(서울 1인 스튜디오 / PDF 발송 시간 / 문의 이메일 `truesolarsaju@gmail.com`, 하루 안에 답변)을 넣었습니다.
 
 ### ④ `CLAUDE.md`
