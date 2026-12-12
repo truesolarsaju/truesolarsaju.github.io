@@ -79,6 +79,7 @@
   }
   h1 em{font-style:italic;color:var(--gold-2)}
   .lede{margin:0 auto;max-width:38ch;text-align:center;color:var(--muted);font-size:14.5px}
+  .lede.trust{margin-top:7px;font-size:12px;color:var(--muted-2)}
 
   /* ---------- cards & sections ---------- */
   .card{
@@ -706,6 +707,29 @@
   }, true);
 })();
 </script>
+<script>
+/* Link position (utm_medium). GoatCounter stores utm_source as the referrer source and
+   utm_campaign as the campaign, but has no field for utm_medium, so it is sent once per
+   load as an event named "source:medium" (for example threads:profile). count.js loads
+   async, so wait for it briefly and give up quietly if it never arrives. */
+(function(){
+  var mm = /[?&]utm_medium=([^&]*)/.exec(location.search);
+  if (!mm || !mm[1]) return;
+  var ms = /[?&]utm_source=([^&]*)/.exec(location.search);
+  var dec = function(v){ try{ return decodeURIComponent(v.replace(/\+/g,' ')) }catch(e){ return v } };
+  var medium = dec(mm[1]);
+  var source = (ms && ms[1]) ? dec(ms[1]) : '';
+  var name = ((source || 'utm_medium') + ':' + medium).replace(/[^\w.:-]/g,'_').slice(0,80);
+  var tries = 0;
+  (function send(){
+    if (window.goatcounter && typeof window.goatcounter.count === 'function'){
+      try{ window.goatcounter.count({ path: name, title: name, event: true }); }catch(e){}
+      return;
+    }
+    if (++tries < 50) setTimeout(send, 200);
+  })();
+})();
+</script>
 </head>
 <body>
 
@@ -748,8 +772,9 @@
       <circle cx="440" cy="34" r="1.4" fill="#E9D29A" opacity=".6"/>
     </svg>
     <p class="eyebrow">True Solar Saju · Korean Astrology</p>
-    <h1>Your True Solar Time<br><em>&amp; Day Master</em></h1>
-    <p class="lede">Korean four-pillars astrology calibrated to the actual sun at your birthplace — not the clock on the wall. No sign-up. Your birth data is never stored on our servers.</p>
+    <h1>Korean Saju, calculated<br><em>from the sun, not the clock.</em></h1>
+    <p class="lede">Your birthplace longitude and daylight saving, corrected before your chart is built.</p>
+    <p class="lede trust">No sign-up. Your birth data is never stored on our servers.</p>
   </header>
 
   <div class="sheet pre">
