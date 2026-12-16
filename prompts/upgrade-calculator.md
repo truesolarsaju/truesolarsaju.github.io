@@ -11,7 +11,7 @@ Make `index.html` more engaging ("dopamine + clear need") and better for Google 
    - Compute both Day Masters & Earthly Branches using the existing calculation logic in `index.html` and show an instant, fun, dopamine-sparking chemistry summary:
      - Element dynamic (e.g., Water feeds Wood, Fire clashes Metal, Same-element mirror)
      - Compatibility Archetype & 2–3 punchy sentences on their push-pull dynamic
-     - Clear CTA button linking directly to the **$24 Couple Compatibility Saju Report (16 pages)** (`https://truesolarsaju.gumroad.com/l/couple-compatibility-saju`).
+     - Clear CTA button linking directly to the **$24 Couple Compatibility Saju Report (12–16 pages)** (`https://truesolarsaju.gumroad.com/l/couple-compatibility-saju`).
 2. **SEO Guide & FAQ Section (at the bottom of `index.html`)**:
    - Add clean, expandable `<details>` FAQ + short educational guide covering high-intent queries:
      - *What is True Solar Time in Korean Saju?*
