@@ -3,6 +3,33 @@
   "published": "2026-12-17",
   "people": [
     {
+      "slug": "ateez-san",
+      "name": "ATEEZ San",
+      "episode": "ep9",
+      "type": "career",
+      "birth": { "date": "1999-07-10", "time": null, "place": "Namhae, South Korea", "lon": 127.89, "mer": 135, "dst": "kr",
+                 "source": "publicly reported birth date" },
+      "expect": { "year": "己卯", "month": "辛未", "day": "癸亥", "hour": null },
+      "keyword": "The Private-Work Star",
+      "metaDescription": "ATEEZ San's Korean Saju (BaZi, Four Pillars) birth chart: a Gui Water Day Master sitting on the Pig, with the Yin Metal month stem that marks work you do alone.",
+      "lede": "ATEEZ San is a <b>Gui Water</b> Day Master, rain, sitting on <b>亥 Pig</b>, born in a <b>辛未</b> month: Yin Metal over the Goat.",
+      "highlight": ["month"],
+      "keyChars": ["辛"],
+      "section": {
+        "label": "The BAD challenge chest move",
+        "date": "2026-12-09",
+        "eventPlace": { "lon": 126.98, "mer": 135, "dst": "kr" },
+        "fact": "On <b>9 December 2026</b>, on MBC's Radio Star, San said the chest move of the viral BAD challenge was his own idea, and that the chest had once been something he worked on for about three years.",
+        "relationTitle": "偏印 · the Indirect Resource on his month stem",
+        "relation": "For a 癸 Water Day Master, Metal is <b>Resource</b>: what feeds and builds you. <b>辛 Yin Metal</b> has the same polarity as 癸, which makes it the <b>Indirect Resource</b> (偏印): the skill you find alone, odd training, private study. It sits on his <b>month pillar</b>, the pillar of work and career. A chart whose career pillar holds the self-taught star fits a challenge move that came out of quiet gym work nobody was watching."
+      },
+      "summary": [
+        "<b>Day Master Gui Water (癸):</b> rain. Quick, adaptive, and at its best in motion.",
+        "<b>Key star:</b> Indirect Resource (辛 · 偏印) on the month stem, the star of skills built alone rather than taught.",
+        "<b>2026 (丙午):</b> both letters are his Wealth stars (丙 Direct, 午 Indirect), and 午 combines with his 未 month branch."
+      ]
+    },
+    {
       "slug": "jung-kook",
       "name": "Jung Kook",
       "episode": "ep6",
