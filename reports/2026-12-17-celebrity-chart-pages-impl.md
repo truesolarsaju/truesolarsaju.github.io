@@ -103,7 +103,7 @@ Other checks:
    - Zendaya uses her Emmys rather than an event, because 丙 ×3 explains a career better than one night.
 3. **Event choices**, each a verifiable, neutral fact (no verdicts or accusations):
    - **Holmes:** the 2018 SEC charges, indictment and Theranos dissolution, described as filings and an announcement. The 2022 jury verdict was not used.
-   - **Kai Cenat:** the February 2024 Twitch subscriber record rather than the Dec 2026 Avengers livestream, because that livestream can't be verified from this environment.
+   - **Kai Cenat:** the November 2024 Mafiathon 2 Twitch subscriber record rather than the Dec 2026 Avengers livestream, because that livestream can't be verified from this environment.
 4. **No photographs.** Celebrity photos raise licensing and personality-rights questions on a page with a sales CTA. Each page instead gets a generated chart image, and the credit line says so.
    - A licensed photo (e.g. the CC BY 4.0 Jung Kook photo in saju-automation) could be added later; that would mean adding a photo/credit field to the template.
 5. **Birth data in a public repo.** CLAUDE.md forbids committing "real personal birth dates", which is about visitors' data. These pages publish public figures' publicly reported dates, which is the point of the request. The rule now written in CLAUDE.md is "public figures' public records only".
@@ -118,3 +118,7 @@ Other checks:
 4. **Check Search Console:** once the pages are live, submit the sitemap and watch which of "{Name} birth chart / BaZi / Saju / Four Pillars" brings traffic, then decide which content to expand (luck cycles, two-person comparisons).
 5. **Consider an FAQ block per page** (FAQPage schema, e.g. "What is {Name}'s Day Master?") for a better chance at rich search results.
 6. **Cross-links:** a "See this person's chart" link from `/wealth-test/` (with the same Day Master as the visitor's result) would add internal links between the two.
+
+## 5. Post-review note (2026-12-17, review pass before merge)
+1. **Kai Cenat's event date was wrong.** The page had "Mafiathon 2 … February 2024". Mafiathon 2 ran **1–30 November 2024** (Kai passed Ironmouse's record on the night of **11 November 2024** and finished the month at about 728,000 subscribers; Forbes / Polygon 2024-11-12, BBC 2024-12-01). `tools/charts-data.json` now carries `section.date = 2024-11-11` and a corrected fact line, so the badge reads `2024 · 甲辰年` with the event month 乙亥 instead of 丙寅. The relation text (子 month, Companion) did not depend on the event date and is unchanged.
+2. **Mobile ten-god line break.** On a 375px screen the Hanja pair in the pillar cells broke apart (偏 / 財). `.pillars .t` now uses `word-break:keep-all` and the two Hanja sit in a `nowrap` span, so the label wraps as "Indirect Wealth ·" / "偏財". Rebuilt with `node tools/build-charts.js`; `python3 tools/verify-charts.py` still reports 0 mismatches.

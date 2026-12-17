@@ -92,6 +92,8 @@ const strip = s => String(s).replace(/<[^>]+>/g, '');
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const niceDate = iso => { const [y, m, d] = iso.split('-').map(Number); return `${MONTHS[m - 1]} ${d}, ${y}`; };
 const yinYang = i => (i % 2 === 0 ? 'Yang' : 'Yin');
+/* the two Hanja characters stay on one line, so a narrow mobile cell never breaks them apart */
+const godLabel = g => `${g[0]} · <span class="zh">${g[1]}</span>`;
 
 function pillarCells(p, c) {
   const dm = c.r.day.stem;
@@ -105,9 +107,9 @@ function pillarCells(p, c) {
     return {
       label, cls: hl,
       stem: `<td class="g ${ELEM_KEY[st.elem]}${kS}"><span class="h">${st.han}</span><span class="e">${yinYang(s)} ${st.elem} ${ELEM_HAN[st.elem]}</span>` +
-        (gS ? `<span class="t">${gS[0]} · ${gS[1]}</span>` : `<span class="t dmt">Day Master</span>`) + `</td>`,
+        (gS ? `<span class="t">${godLabel(gS)}</span>` : `<span class="t dmt">Day Master</span>`) + `</td>`,
       branch: `<td class="g ${ELEM_KEY[bb.elem]}${kB}"><span class="h">${bb.han}</span><span class="e">${bb.animal} · ${bb.elem} ${ELEM_HAN[bb.elem]}</span>` +
-        `<span class="t">${gB[0]} · ${gB[1]}</span></td>`
+        `<span class="t">${godLabel(gB)}</span></td>`
     };
   };
   const cols = [];
@@ -201,7 +203,8 @@ const CSS = `${FONT_CSS}
   .pillars .h{display:block;font-family:var(--display);font-size:clamp(30px,8.5vw,40px);line-height:1.05;color:var(--ink)}
   .pillars td.key .h{color:var(--gold-2)}
   .pillars .e{display:block;font-size:11px;line-height:1.3;color:var(--muted);margin-top:5px}
-  .pillars .t{display:block;font-size:10.5px;line-height:1.3;color:var(--gold-2);margin-top:3px}
+  .pillars .t{display:block;font-size:10.5px;line-height:1.3;color:var(--gold-2);margin-top:3px;word-break:keep-all}
+  .pillars .t .zh{white-space:nowrap}
   .pillars .t.dmt{color:var(--gold);letter-spacing:.06em;text-transform:uppercase;font-size:9.5px;font-weight:600}
   .pillars td.unk{vertical-align:middle;background:rgba(10,16,28,.3);border-style:dashed}
   .pillars td.unk .h{color:var(--muted-2)}
