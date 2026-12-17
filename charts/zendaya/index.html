@@ -147,6 +147,10 @@
   .person .m{display:block;font-size:11.5px;color:var(--muted);line-height:1.35;margin-top:2px}
   .more-all{display:block;text-align:center;margin:12px 0 0;font-size:13.5px}
 
+  /* source & disclaimer: kept in the body (not only in <footer>) so text extractors keep it */
+  .notice .k{margin-bottom:6px}
+  .notice h2{font-size:22px;margin-bottom:10px}
+  .notice p{font-size:12.5px;line-height:1.65;color:var(--muted)}
   footer{text-align:center;color:var(--muted-2);font-size:11.5px;line-height:1.6;margin-top:14px}
   footer .mark{font-family:var(--display);letter-spacing:.2em;color:var(--gold);font-size:12px}
   footer p{margin:6px auto 0;max-width:60ch}
@@ -325,11 +329,15 @@
     <a class="more-all" href="/charts/">All celebrity charts →</a>
   </section>
 
+  <section class="card notice" aria-labelledby="noticeTitle">
+    <p class="k">Disclosure</p>
+    <h2 id="noticeTitle">Chart source &amp; disclaimer</h2>
+    <p>Chart based on Zendaya's publicly reported birth date and time (Astro-Databank, Rodden rating AA, from a birth certificate): September 1, 1996 18:01, Walnut Creek, California, USA. Pillars computed with the same true-solar-time engine as the <a href="/">free calculator</a>. Not affiliated with or endorsed by Zendaya. For entertainment and self-reflection only; not financial, medical, legal, or psychological advice. A reading does not predict guaranteed events. Charts are computed in code; the text is drafted with AI writing tools under the studio's direction and reviewed before it is published.</p>
+    <p>Image credit: chart graphics and share image by True Solar Saju, generated from the public birth data above. No photographs are used.</p>
+  </section>
+
   <footer>
     <div class="mark">TRUE SOLAR SAJU</div>
-    <p>Chart based on Zendaya's publicly reported birth date and time (Astro-Databank, Rodden rating AA, from a birth certificate): September 1, 1996 18:01, Walnut Creek, California, USA. Pillars computed with the same true-solar-time engine as the <a href="/">free calculator</a>. Not affiliated with or endorsed by Zendaya.</p>
-    <p>For entertainment and reflection. A reading does not predict guaranteed events and is not medical, legal, financial or psychological advice. Charts are computed in code; the text is drafted with AI writing tools under the studio's direction and reviewed before it is published.</p>
-    <p>Image credit: chart graphics and share image by True Solar Saju, generated from the public birth data above. No photographs are used.</p>
     <p>Visits are counted with GoatCounter, which sets no cookies and keeps no personal data.</p>
   </footer>
 </div>

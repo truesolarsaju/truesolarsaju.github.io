@@ -262,6 +262,10 @@ const CSS = `${FONT_CSS}
   .person .m{display:block;font-size:11.5px;color:var(--muted);line-height:1.35;margin-top:2px}
   .more-all{display:block;text-align:center;margin:12px 0 0;font-size:13.5px}
 
+  /* source & disclaimer: kept in the body (not only in <footer>) so text extractors keep it */
+  .notice .k{margin-bottom:6px}
+  .notice h2{font-size:22px;margin-bottom:10px}
+  .notice p{font-size:12.5px;line-height:1.65;color:var(--muted)}
   footer{text-align:center;color:var(--muted-2);font-size:11.5px;line-height:1.6;margin-top:14px}
   footer .mark{font-family:var(--display);letter-spacing:.2em;color:var(--gold);font-size:12px}
   footer p{margin:6px auto 0;max-width:60ch}
@@ -328,7 +332,7 @@ ${GC}
 </head>`;
 }
 
-const TRUST = `For entertainment and reflection. A reading does not predict guaranteed events and is not medical, legal, financial or psychological advice. Charts are computed in code; the text is drafted with AI writing tools under the studio's direction and reviewed before it is published.`;
+const TRUST = `For entertainment and self-reflection only; not financial, medical, legal, or psychological advice. A reading does not predict guaranteed events. Charts are computed in code; the text is drafted with AI writing tools under the studio's direction and reviewed before it is published.`;
 const FOOT_GC = `Visits are counted with GoatCounter, which sets no cookies and keeps no personal data.`;
 
 function utm(base, slug, campaign) {
@@ -456,11 +460,15 @@ function personPage({ p, c, ev }) {
     <a class="more-all" href="/charts/">All celebrity charts →</a>
   </section>
 
+  <section class="card notice" aria-labelledby="noticeTitle">
+    <p class="k">Disclosure</p>
+    <h2 id="noticeTitle">Chart source &amp; disclaimer</h2>
+    <p>Chart based on ${esc(p.name)}'s ${esc(p.birth.source)}: ${niceDate(p.birth.date)}${c.known ? ' ' + p.birth.time : ''}, ${esc(p.birth.place)}. Pillars computed with the same true-solar-time engine as the <a href="/">free calculator</a>. Not affiliated with or endorsed by ${esc(p.name)}. ${TRUST}</p>
+    <p>Image credit: chart graphics and share image by True Solar Saju, generated from the public birth data above. No photographs are used.</p>
+  </section>
+
   <footer>
     <div class="mark">TRUE SOLAR SAJU</div>
-    <p>Chart based on ${esc(p.name)}'s ${esc(p.birth.source)}: ${niceDate(p.birth.date)}${c.known ? ' ' + p.birth.time : ''}, ${esc(p.birth.place)}. Pillars computed with the same true-solar-time engine as the <a href="/">free calculator</a>. Not affiliated with or endorsed by ${esc(p.name)}.</p>
-    <p>${TRUST}</p>
-    <p>Image credit: chart graphics and share image by True Solar Saju, generated from the public birth data above. No photographs are used.</p>
     <p>${FOOT_GC}</p>
   </footer>
 </div>
@@ -508,10 +516,14 @@ function indexPage() {
     <a class="btn" data-gc="chart_to_calc" data-gc-title="charts_index" href="/?utm_source=charts&amp;utm_medium=index&amp;utm_campaign=celebrity_charts">Check My Chart Free — True Solar Calculator</a>
   </section>
 
+  <section class="card notice" aria-labelledby="noticeTitle">
+    <p class="k">Disclosure</p>
+    <h2 id="noticeTitle">Chart source &amp; disclaimer</h2>
+    <p>Charts use publicly reported birth dates (and a birth time only where one is on public record). Not affiliated with or endorsed by the people shown. ${TRUST}</p>
+  </section>
+
   <footer>
     <div class="mark">TRUE SOLAR SAJU</div>
-    <p>Charts use publicly reported birth dates (and a birth time only where one is on public record). Not affiliated with or endorsed by the people shown.</p>
-    <p>${TRUST}</p>
     <p>${FOOT_GC}</p>
   </footer>
 </div>
