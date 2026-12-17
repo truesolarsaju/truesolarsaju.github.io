@@ -1,0 +1,222 @@
+{
+  "_readme": "Source data for /charts/. Build with `node tools/build-charts.js` (add --og to redraw the share images), then check with `python3 tools/verify-charts.py`. Pillars are NOT typed by hand for the page: the build computes them with the calculator's CORE engine from index.html and stops if they differ from `expect`. Birth data here is the public record of public figures only.",
+  "published": "2026-12-17",
+  "people": [
+    {
+      "slug": "jung-kook",
+      "name": "Jung Kook",
+      "episode": "ep6",
+      "type": "event",
+      "birth": { "date": "1997-09-01", "time": null, "place": "Busan, South Korea", "lon": 129.0756, "mer": 135, "dst": "kr",
+                 "source": "publicly reported birth date" },
+      "expect": { "year": "丁丑", "month": "戊申", "day": "丙午", "hour": null },
+      "keyword": "Military Enlistment 2023",
+      "metaDescription": "Jung Kook's Korean Saju (BaZi, Four Pillars) birth chart: a Bing Fire Day Master sitting on the Horse, and the Rat month he enlisted in December 2023 that clashed it.",
+      "lede": "Jung Kook is a <b>Bing Fire</b> Day Master, the sun, sitting on <b>午 Horse</b>, Fire at full strength. Half of his visible chart is Fire.",
+      "highlight": ["day"],
+      "keyChars": ["午"],
+      "section": {
+        "label": "Military enlistment",
+        "date": "2023-12-12",
+        "eventPlace": { "lon": 127.0, "mer": 135, "dst": "kr" },
+        "fact": "On <b>12 December 2023</b> Jung Kook began his mandatory military service in South Korea.",
+        "relationTitle": "子午沖 · the Rat month clashed the Horse he sits on",
+        "relation": "His day branch, the seat of the self, is <b>午 Horse</b>. He enlisted in a <b>{eventMonthGZ}</b> month, and <b>子 Rat</b> is the one branch that clashes 午 head-on (子午沖). The Rat also carries 癸 Water, his <b>Direct Officer</b>: the star of duty, rank and rules. The month that asked him to step away from the stage hit the exact centre of his chart."
+      },
+      "summary": [
+        "<b>Day Master Bing Fire (丙):</b> the sun. Visible, warm, at its best when it is shining for a crowd.",
+        "<b>Key relation:</b> 午 Horse in the day pillar is Fire at full strength (Rob Wealth · 劫財, the Yang Blade), so a 子 Rat clash lands right on the self.",
+        "<b>2026 (丙午):</b> the year carries his own day pillar, 丙午, a return of the same Fire on Fire."
+      ]
+    },
+    {
+      "slug": "zendaya",
+      "name": "Zendaya",
+      "episode": "ep7",
+      "type": "career",
+      "birth": { "date": "1996-09-01", "time": "18:01", "place": "Walnut Creek, California, USA", "lon": -122.0652, "mer": -120, "dst": "us",
+                 "source": "publicly reported birth date and time (Astro-Databank, Rodden rating AA, from a birth certificate)" },
+      "expect": { "year": "丙子", "month": "丙申", "day": "辛丑", "hour": "丙申" },
+      "keyword": "Three Fire Officer Stars",
+      "metaDescription": "Zendaya's Korean Saju (BaZi, Four Pillars) birth chart: a Xin Metal Day Master with three Bing Fire Direct Officer stars, the star of recognition, and two Emmys.",
+      "lede": "Zendaya is a <b>Xin Metal</b> Day Master, a polished jewel, and three of the four stems around her are <b>丙 Bing Fire</b>, her Direct Officer.",
+      "highlight": ["hour", "month", "year"],
+      "keyChars": ["丙"],
+      "section": {
+        "label": "Two Emmys",
+        "date": "2020-09-20",
+        "eventPlace": { "lon": -118.24, "mer": -120, "dst": "us" },
+        "fact": "Zendaya won the Primetime Emmy for Outstanding Lead Actress in a Drama Series for <i>Euphoria</i> in <b>2020</b>, the youngest winner in that category, and won it again in <b>2022</b>.",
+        "relationTitle": "正官 ×3 · three Direct Officer stars",
+        "relation": "For a 辛 Metal Day Master, 丙 Fire is the <b>Direct Officer</b> (正官): the star of recognition, rank and being chosen. She carries it <b>three times</b>, in the year, month and hour stems, and 丙 is the one stem that combines straight into 辛 (丙辛合). A chart this full of the 'chosen' star fits a career built on being picked: by casting rooms first, then by the Television Academy twice."
+      },
+      "summary": [
+        "<b>Day Master Xin Metal (辛):</b> a jewel. Refined, precise, and at its best when it is set and shown.",
+        "<b>Key star:</b> Direct Officer (丙 · 正官) three times, all reaching for her Day Master through the 丙辛 combination.",
+        "<b>2026 (丙午):</b> the year adds a fourth 丙 Officer, and its 午 Horse clashes the 子 Rat in her year pillar."
+      ]
+    },
+    {
+      "slug": "kai-cenat",
+      "name": "Kai Cenat",
+      "episode": "ep8",
+      "type": "career",
+      "birth": { "date": "2001-12-16", "time": null, "place": "New York City, New York, USA", "lon": -73.87, "mer": -75, "dst": "us",
+                 "source": "publicly reported birth date" },
+      "expect": { "year": "辛巳", "month": "庚子", "day": "癸丑", "hour": null },
+      "keyword": "The Companion Star",
+      "metaDescription": "Kai Cenat's Korean Saju (BaZi, Four Pillars) birth chart: a Gui Water Day Master born in the Rat month with the Companion star, and a Twitch subscriber record.",
+      "lede": "Kai Cenat is a <b>Gui Water</b> Day Master, rain, born in the <b>子 Rat</b> month at the height of winter Water, with two Metal stems feeding him.",
+      "highlight": ["month"],
+      "keyChars": ["子"],
+      "section": {
+        "label": "Twitch subscriber record",
+        "date": "2024-02-15",
+        "eventPlace": { "lon": -74.0, "mer": -75, "dst": "us" },
+        "fact": "During his month-long <b>Mafiathon 2</b> stream in <b>February 2024</b>, Kai Cenat set Twitch's all-time record for active subscribers on a single channel.",
+        "relationTitle": "比肩 · the Companion star in the month pillar",
+        "relation": "His month branch, the pillar of career and the crowd around him, is <b>子 Rat</b>, Water just like his Day Master. That is the <b>Companion</b> (比肩): peers, a crew, people who move as one with you. Metal 庚 and 辛 above it feed that Water as Resource. A chart whose career pillar is a crowd of equals fits a career built live, every night, with the chat."
+      },
+      "summary": [
+        "<b>Day Master Gui Water (癸):</b> rain. Quick, adaptive, and everywhere at once.",
+        "<b>Key star:</b> Companion (子 · 比肩) in the month pillar, backed by two Metal Resource stems (庚 · 辛).",
+        "<b>2026 (丙午):</b> both letters are his Wealth stars (丙 Direct, 午 Indirect), and 午 clashes the 子 in his month pillar."
+      ]
+    },
+    {
+      "slug": "taylor-swift",
+      "name": "Taylor Swift",
+      "episode": "ep5",
+      "type": "career",
+      "birth": { "date": "1989-12-13", "time": null, "place": "West Reading, Pennsylvania, USA", "lon": -75.95, "mer": -75, "dst": "us",
+                 "source": "publicly reported birth date" },
+      "expect": { "year": "己巳", "month": "丙子", "day": "丁未", "hour": null },
+      "keyword": "The Songwriter's Output Star",
+      "metaDescription": "Taylor Swift's Korean Saju (BaZi, Four Pillars) birth chart: a Ding Fire Day Master sitting on the Eating God, the output star, and four Album of the Year wins.",
+      "lede": "Taylor Swift is a <b>Ding Fire</b> Day Master, a candle: a small flame that burns for hours. She sits on <b>未 Goat</b>, Earth.",
+      "highlight": ["day", "year"],
+      "keyChars": ["己", "未"],
+      "section": {
+        "label": "Four Album of the Year wins",
+        "date": "2024-02-04",
+        "eventPlace": { "lon": -118.24, "mer": -120, "dst": "us" },
+        "fact": "In <b>February 2024</b> Taylor Swift became the first artist to win the Grammy for Album of the Year <b>four times</b>, for albums she wrote or co-wrote.",
+        "relationTitle": "食神 · the Eating God under her Day Master",
+        "relation": "For a 丁 Fire Day Master, Earth is <b>Output</b>, and 己 Earth is the <b>Eating God</b> (食神): the star of making things that come easily and keep coming. She has it twice: 己 on top of her year pillar and <b>未</b>, whose main stem is 己, directly under her Day Master. Output sitting in her own seat fits a career where the work is the writing."
+      },
+      "summary": [
+        "<b>Day Master Ding Fire (丁):</b> a candle. Focused heat that lasts, rather than a blaze.",
+        "<b>Key star:</b> Eating God (己 / 未 · 食神), the output star, in her year stem and her own day branch.",
+        "<b>2026 (丙午):</b> a Fire-on-Fire year of peers (丙 Rob Wealth, 午 Companion); 午 combines with her 未 and clashes her 子."
+      ]
+    },
+    {
+      "slug": "sam-altman",
+      "name": "Sam Altman",
+      "episode": "ep4",
+      "type": "event",
+      "birth": { "date": "1985-04-22", "time": null, "place": "Chicago, Illinois, USA", "lon": -87.6298, "mer": -90, "dst": "us",
+                 "source": "publicly reported birth date" },
+      "expect": { "year": "乙丑", "month": "庚辰", "day": "辛卯", "hour": null },
+      "keyword": "OpenAI Board Ouster 2023",
+      "metaDescription": "Sam Altman's Korean Saju (BaZi, Four Pillars) birth chart: a Xin Metal Day Master on the Rabbit, and the 2023 Rabbit year when OpenAI's board removed him.",
+      "lede": "Sam Altman is a <b>Xin Metal</b> Day Master, polished metal, sitting on <b>卯 Rabbit</b>, with 庚 Metal, a rival of the same element, in his month pillar.",
+      "highlight": ["day"],
+      "keyChars": ["卯"],
+      "section": {
+        "label": "Removed and reinstated",
+        "date": "2023-11-17",
+        "eventPlace": { "lon": -122.42, "mer": -120, "dst": "us" },
+        "fact": "On <b>17 November 2023</b> OpenAI's board announced it had removed Sam Altman as CEO. Within days he returned to the role.",
+        "relationTitle": "卯卯 · the year doubled his day branch",
+        "relation": "His day branch, the seat of the self, is <b>卯 Rabbit</b>. 2023 was a <b>{eventYearGZ}</b> year, so the year's branch was the same 卯, doubling the self palace. For 辛 Metal, 卯 Wood is <b>Indirect Wealth</b> (偏財): deals, ventures, the outside game. The year that put his own seat on the board twice is the year his own board removed him, and then took him back."
+      },
+      "summary": [
+        "<b>Day Master Xin Metal (辛):</b> polished metal. Calm surface, sharp edges.",
+        "<b>Key relation:</b> 卯 Rabbit (Indirect Wealth · 偏財) in the day branch, doubled by the 2023 癸卯 year.",
+        "<b>2026 (丙午):</b> 丙 is his Direct Officer and combines with his Day Master (丙辛合); 午 is Seven Killings, the pressure star."
+      ]
+    },
+    {
+      "slug": "elon-musk",
+      "name": "Elon Musk",
+      "episode": "ep3",
+      "type": "event",
+      "birth": { "date": "1971-06-28", "time": null, "place": "Pretoria, South Africa", "lon": 28.19, "mer": 30, "dst": "none",
+                 "source": "publicly reported birth date" },
+      "expect": { "year": "辛亥", "month": "甲午", "day": "甲申", "hour": null },
+      "keyword": "Twitter Takeover 2022",
+      "metaDescription": "Elon Musk's Korean Saju (BaZi, Four Pillars) birth chart: a Jia Wood Day Master sitting on Seven Killings, and the 2022 Tiger year that clashed it as he bought Twitter.",
+      "lede": "Elon Musk is a <b>Jia Wood</b> Day Master, a tall tree, sitting on <b>申 Monkey</b>, Metal that cuts Wood. He was born in a Fire month.",
+      "highlight": ["day"],
+      "keyChars": ["申"],
+      "section": {
+        "label": "Twitter acquisition",
+        "date": "2022-10-27",
+        "eventPlace": { "lon": -122.42, "mer": -120, "dst": "us" },
+        "fact": "On <b>27 October 2022</b> Elon Musk closed his $44 billion acquisition of Twitter, later renamed X.",
+        "relationTitle": "寅申沖 · the Tiger year clashed his day branch",
+        "relation": "He sits on <b>申 Monkey</b>, Metal: for 甲 Wood it is <b>Seven Killings</b> (七殺), the pressure star, right under the self. 2022 was a <b>{eventYearGZ}</b> year, and <b>寅 Tiger</b> is the branch that clashes 申 head-on (寅申沖). 寅 is also Wood, his own element. The year his own element struck his pressure seat is the year of his biggest, loudest purchase."
+      },
+      "summary": [
+        "<b>Day Master Jia Wood (甲):</b> a tall tree. Grows straight up and does not bend easily.",
+        "<b>Key relation:</b> 申 Monkey (Seven Killings · 七殺) under the Day Master, clashed by the 寅 Tiger of 2022.",
+        "<b>2026 (丙午):</b> both letters are output stars (丙 Eating God, 午 Hurting Officer), and 午 repeats the 午 of his month pillar."
+      ]
+    },
+    {
+      "slug": "elizabeth-holmes",
+      "name": "Elizabeth Holmes",
+      "episode": "ep2",
+      "type": "event",
+      "birth": { "date": "1984-02-03", "time": null, "place": "Washington, D.C., USA", "lon": -77.0369, "mer": -75, "dst": "us",
+                 "source": "publicly reported birth date" },
+      "expect": { "year": "癸亥", "month": "乙丑", "day": "丁卯", "hour": null },
+      "keyword": "Theranos 2018",
+      "metaDescription": "Elizabeth Holmes's Korean Saju (BaZi, Four Pillars) birth chart: a Ding Fire Day Master born a day before Ipchun, and the 2018 Earth Dog year Theranos dissolved.",
+      "lede": "Elizabeth Holmes is a <b>Ding Fire</b> Day Master, a candle. Born one day before 立春 (Start of Spring), her Saju year is the <b>癸亥 Water Pig</b>, not the Rat.",
+      "highlight": ["year"],
+      "keyChars": ["癸", "亥"],
+      "section": {
+        "label": "Theranos dissolved",
+        "date": "2018-09-05",
+        "eventPlace": { "lon": -122.14, "mer": -120, "dst": "us" },
+        "fact": "In <b>2018</b> the SEC filed charges against Theranos and Holmes (March), a federal indictment followed (June), and in <b>September 2018</b> Theranos announced it would dissolve.",
+        "relationTitle": "傷官見官 · the Hurting Officer met her Officer stars",
+        "relation": "Her year pillar, <b>癸亥</b>, holds both Officer stars for a 丁 Day Master: 癸 Seven Killings and 亥 Direct Officer, the stars of rules, regulators and authority. 2018 was a <b>{eventYearGZ}</b> year, and 戊 Earth is her <b>Hurting Officer</b> (傷官), the star that pushes past rules. Hurting Officer meeting Officer (傷官見官) is the classic pattern of a collision with authority, and 戊 also combines with her 癸 (戊癸合), tying that star up."
+      },
+      "summary": [
+        "<b>Day Master Ding Fire (丁):</b> a candle. Focused, persuasive heat in a small space.",
+        "<b>Key relation:</b> both Officer stars in her year pillar (癸 · 亥), met by the 戊 Hurting Officer of 2018.",
+        "<b>2026 (丙午):</b> all Fire, her own element: Rob Wealth (丙) and Companion (午), the peer stars."
+      ]
+    },
+    {
+      "slug": "cristiano-ronaldo",
+      "name": "Cristiano Ronaldo",
+      "episode": "carousel",
+      "type": "career",
+      "birth": { "date": "1985-02-05", "time": null, "place": "Funchal, Madeira, Portugal", "lon": -16.9241, "mer": 0, "dst": "none",
+                 "source": "publicly reported birth date" },
+      "expect": { "year": "乙丑", "month": "戊寅", "day": "乙亥", "hour": null },
+      "keyword": "The Competitor Star",
+      "metaDescription": "Cristiano Ronaldo's Korean Saju (BaZi, Four Pillars) birth chart: a Yi Wood Day Master with Rob Wealth, the competitor star, in his month pillar. Ox, not Rat.",
+      "lede": "Cristiano Ronaldo is a <b>Yi Wood</b> Day Master, a vine that climbs whatever is in front of it. Born after 立春 but before Lunar New Year, his Saju year is the <b>Ox</b>, not the Rat most zodiac apps show.",
+      "highlight": ["month"],
+      "keyChars": ["寅"],
+      "section": {
+        "label": "All-time international top scorer",
+        "date": "2021-09-01",
+        "eventPlace": { "lon": -8.0, "mer": 0, "dst": "eu" },
+        "fact": "In <b>September 2021</b> Cristiano Ronaldo became the all-time leading goalscorer in men's international football, and he has kept extending the record since.",
+        "relationTitle": "劫財 · Rob Wealth in the month pillar",
+        "relation": "His month branch, the pillar of career, is <b>寅 Tiger</b>, whose main stem is 甲 Wood: same element as his 乙 Day Master, opposite polarity. That is <b>Rob Wealth</b> (劫財), the competitor star: the rival who makes you run harder for the same prize. With 乙 again on his year stem, his chart is full of Wood peers, and his career pillar is the competitive one."
+      },
+      "summary": [
+        "<b>Day Master Yi Wood (乙):</b> a vine. Flexible, persistent, always climbing.",
+        "<b>Key star:</b> Rob Wealth (寅 · 劫財), the competitor, in the month pillar of career.",
+        "<b>2026 (丙午):</b> both letters are his output stars (丙 Hurting Officer, 午 Eating God), and 午 half-combines with his 寅 into Fire."
+      ]
+    }
+  ]
+}
