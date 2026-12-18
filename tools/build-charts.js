@@ -167,6 +167,19 @@ const CSS = `${FONT_CSS}
     -webkit-font-smoothing:antialiased;overflow-x:hidden;
   }
   a{color:var(--gold-2)}
+
+  /* top announcement strip · Launch offer (ends Dec 31) — temporary */
+  .launch-strip{position:relative;z-index:2;display:block;width:100%;
+    padding:calc(9px + env(safe-area-inset-top)) 16px 9px;text-align:center;text-decoration:none;
+    font-size:12.5px;line-height:1.55;letter-spacing:.015em;color:var(--ink);text-wrap:balance;
+    background:linear-gradient(180deg,rgba(212,175,55,.20),rgba(212,175,55,.07)),#0A101C;
+    border-bottom:1px solid rgba(212,175,55,.4);box-shadow:0 10px 24px rgba(0,0,0,.22)}
+  .launch-strip:hover{background:linear-gradient(180deg,rgba(212,175,55,.27),rgba(212,175,55,.10)),#0A101C}
+  .launch-strip:focus-visible{outline:2px solid var(--gold-2);outline-offset:-2px}
+  .launch-strip s{color:var(--muted-2);text-decoration-thickness:1px;margin:0 1px}
+  .launch-strip b{font-weight:600;color:var(--gold-2)}
+  .launch-strip .ls-sep{color:var(--gold);margin:0 3px}
+
   .wrap{max-width:720px;margin:0 auto;padding:22px 18px calc(40px + env(safe-area-inset-bottom))}
   .crumbs{font-size:12px;color:var(--muted-2);margin:0 0 14px}
   .crumbs a{color:var(--muted);text-decoration:none}
@@ -333,6 +346,12 @@ ${GC}
 }
 
 const TRUST = `For entertainment and self-reflection only; not financial, medical, legal, or psychological advice. A reading does not predict guaranteed events. Charts are computed in code; the text is drafted with AI writing tools under the studio's direction and reviewed before it is published.`;
+/* Launch offer (ends Dec 31) — temporary: delete this banner and the .launch-strip CSS block to retire it */
+const LAUNCH_URL = 'https://truesolarsaju.gumroad.com/l/2027-saju-mini/FIRST10?utm_source=charts&amp;utm_medium=banner&amp;utm_campaign=launch2026';
+function launchStrip(title) {
+  return `<a class="launch-strip" data-gc="cta_click_mini_1_launch" data-gc-title="charts · ${title}"
+     href="${LAUNCH_URL}" target="_blank" rel="noopener">2027 Mini Report — <s>$9</s> → <b>$1</b> <span class="nw">launch price <span class="ls-sep" aria-hidden="true">·</span></span> <span class="nw">Ends Dec 31 <span class="ls-sep" aria-hidden="true">·</span></span> <span class="nw">code <b>FIRST10</b></span></a>`;
+}
 const FOOT_GC = `Visits are counted with GoatCounter, which sets no cookies and keeps no personal data.`;
 
 function utm(base, slug, campaign) {
@@ -411,6 +430,7 @@ function personPage({ p, c, ev }) {
   const emon = MONTHS[Number(p.section.date.slice(5, 7)) - 1].slice(0, 3);
   return `${head({ title, description: p.metaDescription, url, image, imageAlt: `${p.name} Saju chart: ${pillarsText}`, type: 'article', jsonld })}
 <body>
+${launchStrip(p.slug)}
 <div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">True Solar Saju</a> › <a href="/charts/">Celebrity Charts</a> › ${esc(p.name)}</nav>
 
@@ -495,6 +515,7 @@ function indexPage() {
   };
   return `${head({ title, description, url, image: `${SITE}/charts/og.png`, imageAlt: 'Celebrity Saju birth charts — True Solar Saju', type: 'website', jsonld })}
 <body>
+${launchStrip('index')}
 <div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">True Solar Saju</a> › Celebrity Charts</nav>
   <header class="hero">

@@ -286,6 +286,19 @@
   .tiny{font-size:10.5px;color:var(--muted-2);margin:14px 0 0;letter-spacing:.03em}
   p.tiny{font-size:10.5px;color:var(--muted-2);margin:14px 0 0;letter-spacing:.03em;max-width:none}
 
+  /* ---------- top announcement strip · Launch offer (ends Dec 31) — temporary ---------- */
+  .launch-strip{position:relative;z-index:2;display:block;width:100%;
+    padding:calc(9px + env(safe-area-inset-top)) 16px 9px;text-align:center;text-decoration:none;
+    font-size:12.5px;line-height:1.55;letter-spacing:.015em;color:var(--ink);text-wrap:balance;
+    background:linear-gradient(180deg,rgba(212,175,55,.20),rgba(212,175,55,.07)),var(--navy-3);
+    border-bottom:1px solid rgba(212,175,55,.4);box-shadow:0 10px 24px rgba(0,0,0,.22)}
+  .launch-strip:hover{background:linear-gradient(180deg,rgba(212,175,55,.27),rgba(212,175,55,.10)),var(--navy-3)}
+  .launch-strip:focus-visible{outline:2px solid var(--gold-2);outline-offset:-2px}
+  .launch-strip .ls-k{color:var(--gold);font-weight:600;letter-spacing:.05em}
+  .launch-strip s{color:var(--muted-2);text-decoration-thickness:1px;margin:0 1px}
+  .launch-strip b{font-weight:600;color:var(--gold-2)}
+  .launch-strip .ls-sep{color:var(--gold);margin:0 3px}
+
   /* ---------- launch offer banner (FIRST10 · temporary) ---------- */
   .launch{padding:0;overflow:hidden;border-color:rgba(212,175,55,.42);
     background:linear-gradient(180deg,rgba(212,175,55,.10),rgba(212,175,55,.03))}
@@ -758,6 +771,9 @@
 </head>
 <body>
 
+<!-- TOP ANNOUNCEMENT STRIP · Launch offer (ends Dec 31) — temporary: delete this link and the .launch-strip CSS block to retire it -->
+<a class="launch-strip" data-gc="cta_click_mini_1_topstrip" href="https://truesolarsaju.gumroad.com/l/2027-saju-mini/FIRST10?utm_source=calculator&amp;utm_medium=top_strip&amp;utm_campaign=first10" target="_blank" rel="noopener"><span class="ls-k nw">Launch offer (ends Dec 31):</span> <span class="nw">2027 Mini Report <s>$9</s> → <b>$1</b> <span class="ls-sep" aria-hidden="true">·</span></span> <span class="nw">Full &amp; Couple 75% off</span></a>
+
 <svg class="stars" aria-hidden="true" width="100%" height="100%" preserveAspectRatio="none">
   <g fill="#E9D29A">
     <circle cx="8%" cy="12%" r="0.8" opacity=".5"/><circle cx="23%" cy="6%" r="1.1" opacity=".35"/>
@@ -976,7 +992,7 @@
       <div class="launch-txt">
         <p class="launch-k">Launch offer</p>
         <p class="launch-price"><s>$9</s><b>$1</b></p>
-        <p class="launch-sub">First 10 buyers · code <code>FIRST10</code> · 8–10 page PDF, emailed within a day</p>
+        <p class="launch-sub">Ends Dec 31 · code <code>FIRST10</code> · 8–10 page PDF, emailed within a day</p>
       </div>
       <a class="btn launch-cta" data-gc="cta_click_mini_1_launch" href="https://truesolarsaju.gumroad.com/l/2027-saju-mini/FIRST10?utm_source=calculator&amp;utm_medium=launch_banner&amp;utm_campaign=first10" target="_blank" rel="noopener">Get the 2027 mini report · $1</a>
     </div>
@@ -1135,14 +1151,14 @@
           <li>Your combined Five Elements: what you supply and what you both lack</li>
           <li>The 2027 months that land on your spouse palaces</li>
         </ul>
-        <a class="btn" href="https://truesolarsaju.gumroad.com/l/couple-compatibility-saju?utm_source=calculator&amp;utm_medium=couple_teaser&amp;utm_campaign=couple_compat" target="_blank" rel="noopener">Get Our Couple Compatibility Report · $24</a>
-        <p class="tiny">12–16-page English PDF · Both charts True Solar Time corrected · personalized PDF emailed <span class="nw">usually within 10 min</span> (up to 24h)</p>
+        <a class="btn" data-gc="cta_click_couple_24" href="https://truesolarsaju.gumroad.com/l/couple-compatibility-saju/LAUNCH75?utm_source=calculator&amp;utm_medium=couple_cta&amp;utm_campaign=launch75" target="_blank" rel="noopener" aria-label="Couple Compatibility report, was $24, now $6 with launch code LAUNCH75, 12 to 16 page PDF">Get Our Couple Compatibility Report · <s>$24</s> $6</a>
+        <p class="tiny">Launch offer · ends Dec 31 · code LAUNCH75 applied · 12–16-page English PDF · Both charts True Solar Time corrected · personalized PDF emailed <span class="nw">usually within 10 min</span> (up to 24h)</p>
       </div>
     </div>
     <div class="couple-strip" id="coupleStrip">
       <p>Want the full read on both charts — every clash, every combination, and your 2027 timing together?</p>
-      <a class="btn" href="https://truesolarsaju.gumroad.com/l/couple-compatibility-saju?utm_source=calculator&amp;utm_medium=couple_section&amp;utm_campaign=couple_compat" target="_blank" rel="noopener">Get Our Couple Compatibility Report · $24</a>
-      <p class="tiny">12–16-page English PDF · Both charts True Solar Time corrected · personalized PDF emailed <span class="nw">usually within 10 min</span> (up to 24h)</p>
+      <a class="btn" data-gc="cta_click_couple_24" href="https://truesolarsaju.gumroad.com/l/couple-compatibility-saju/LAUNCH75?utm_source=calculator&amp;utm_medium=couple_cta&amp;utm_campaign=launch75" target="_blank" rel="noopener" aria-label="Couple Compatibility report, was $24, now $6 with launch code LAUNCH75, 12 to 16 page PDF">Get Our Couple Compatibility Report · <s>$24</s> $6</a>
+      <p class="tiny">Launch offer · ends Dec 31 · code LAUNCH75 applied · 12–16-page English PDF · Both charts True Solar Time corrected · personalized PDF emailed <span class="nw">usually within 10 min</span> (up to 24h)</p>
     </div>
     <p class="couple-note">The teaser reads the clock time you enter (noon if blank). The full couple report corrects both charts to true solar time at each birthplace.</p>
   </section>
@@ -2508,7 +2524,7 @@ if (typeof module !== 'undefined') module.exports = { compute:compute, STEMS:STE
     $('cpText').innerHTML = r.text;
     var out = $('coupleOut');
     out.hidden = false;
-    $('coupleStrip').hidden = true;   // the revealed teaser carries its own $24 CTA
+    $('coupleStrip').hidden = true;   // the revealed teaser carries its own couple CTA
     gcEvent('couple_done');
     animateScore(r.score);
     setTimeout(function(){

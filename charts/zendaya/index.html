@@ -52,6 +52,19 @@
     -webkit-font-smoothing:antialiased;overflow-x:hidden;
   }
   a{color:var(--gold-2)}
+
+  /* top announcement strip · Launch offer (ends Dec 31) — temporary */
+  .launch-strip{position:relative;z-index:2;display:block;width:100%;
+    padding:calc(9px + env(safe-area-inset-top)) 16px 9px;text-align:center;text-decoration:none;
+    font-size:12.5px;line-height:1.55;letter-spacing:.015em;color:var(--ink);text-wrap:balance;
+    background:linear-gradient(180deg,rgba(212,175,55,.20),rgba(212,175,55,.07)),#0A101C;
+    border-bottom:1px solid rgba(212,175,55,.4);box-shadow:0 10px 24px rgba(0,0,0,.22)}
+  .launch-strip:hover{background:linear-gradient(180deg,rgba(212,175,55,.27),rgba(212,175,55,.10)),#0A101C}
+  .launch-strip:focus-visible{outline:2px solid var(--gold-2);outline-offset:-2px}
+  .launch-strip s{color:var(--muted-2);text-decoration-thickness:1px;margin:0 1px}
+  .launch-strip b{font-weight:600;color:var(--gold-2)}
+  .launch-strip .ls-sep{color:var(--gold);margin:0 3px}
+
   .wrap{max-width:720px;margin:0 auto;padding:22px 18px calc(40px + env(safe-area-inset-bottom))}
   .crumbs{font-size:12px;color:var(--muted-2);margin:0 0 14px}
   .crumbs a{color:var(--muted);text-decoration:none}
@@ -247,6 +260,8 @@
 </script>
 </head>
 <body>
+<a class="launch-strip" data-gc="cta_click_mini_1_launch" data-gc-title="charts · zendaya"
+     href="https://truesolarsaju.gumroad.com/l/2027-saju-mini/FIRST10?utm_source=charts&amp;utm_medium=banner&amp;utm_campaign=launch2026" target="_blank" rel="noopener">2027 Mini Report — <s>$9</s> → <b>$1</b> <span class="nw">launch price <span class="ls-sep" aria-hidden="true">·</span></span> <span class="nw">Ends Dec 31 <span class="ls-sep" aria-hidden="true">·</span></span> <span class="nw">code <b>FIRST10</b></span></a>
 <div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">True Solar Saju</a> › <a href="/charts/">Celebrity Charts</a> › Zendaya</nav>
 
