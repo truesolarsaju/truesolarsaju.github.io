@@ -286,6 +286,28 @@
   .tiny{font-size:10.5px;color:var(--muted-2);margin:14px 0 0;letter-spacing:.03em}
   p.tiny{font-size:10.5px;color:var(--muted-2);margin:14px 0 0;letter-spacing:.03em;max-width:none}
 
+  /* ---------- launch offer banner (FIRST10 · temporary) ---------- */
+  .launch{padding:0;overflow:hidden;border-color:rgba(212,175,55,.42);
+    background:linear-gradient(180deg,rgba(212,175,55,.10),rgba(212,175,55,.03))}
+  .launch-in{display:flex;align-items:center;gap:16px;padding:16px 18px;text-align:left}
+  .launch-txt{flex:1 1 auto;min-width:0}
+  p.launch-k{margin:0 0 5px;font-size:10px;letter-spacing:.24em;text-transform:uppercase;
+    color:var(--gold);font-weight:600;max-width:none}
+  p.launch-price{margin:0;display:flex;align-items:baseline;gap:9px;max-width:none;
+    font-family:var(--display);font-size:24px;line-height:1.05;color:var(--ink)}
+  p.launch-price s{font-size:16px;color:var(--muted-2);text-decoration-thickness:1px}
+  p.launch-price b{font-weight:400;color:var(--gold-2)}
+  p.launch-sub{margin:6px 0 0;font-size:12px;line-height:1.5;color:var(--muted);max-width:36ch}
+  p.launch-sub code{font-family:inherit;font-size:11.5px;letter-spacing:.08em;color:var(--gold-2);
+    border:1px solid rgba(212,175,55,.45);border-radius:6px;padding:1px 6px;white-space:nowrap}
+  .launch-cta{flex:0 0 auto;display:inline-block;width:auto;padding:12px 16px;
+    font-size:13.5px;white-space:nowrap}
+  @media (max-width:560px){
+    .launch-in{flex-direction:column;align-items:stretch;gap:12px;padding:15px 16px}
+    .launch-cta{display:block;width:100%;text-align:center}
+    p.launch-sub{max-width:none}
+  }
+
   /* ---------- conversion: value list, parts, trust ---------- */
   p.cta-eyebrow{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);
     font-weight:600;margin:0 0 9px}
@@ -477,8 +499,8 @@
   @media (max-width:939.98px){
     .sheet:not(.pre){display:flex;flex-direction:column}
     .sheet:not(.pre) .col{display:contents}
-    .ord-input{order:0} .ord-load{order:1} .ord-dm{order:2} .ord-y27{order:3} .ord-tst{order:4}
-    .ord-pil{order:5} .ord-el{order:6} .ord-cta{order:7}
+    .ord-input{order:0} .ord-load{order:1} .ord-dm{order:2} .ord-launch{order:3} .ord-y27{order:4} .ord-tst{order:5}
+    .ord-pil{order:6} .ord-el{order:7} .ord-cta{order:8}
   }
   .res.is-off{display:none !important}
 
@@ -947,6 +969,18 @@
       <button class="share-btn" id="shareBtn" type="button">↗ Share my result</button>
     </div>
     <p class="share-note">The image shows your pillars and Day Master only — no birth date or place.</p>
+  </section>
+
+  <!-- LAUNCH OFFER · FIRST10 — temporary: delete this whole section and the .launch CSS block to retire it -->
+  <section class="card launch res ord-launch" id="secLaunch" aria-label="Launch offer">
+    <div class="launch-in">
+      <div class="launch-txt">
+        <p class="launch-k">Launch offer</p>
+        <p class="launch-price"><s>$9</s><b>$1</b></p>
+        <p class="launch-sub">First 10 buyers · code <code>FIRST10</code> · the 8–10 page 2027 mini report, emailed within a day</p>
+      </div>
+      <a class="btn launch-cta" data-gc="cta_click_mini_1_launch" href="https://truesolarsaju.gumroad.com/l/2027-saju-mini/FIRST10?utm_source=calculator&amp;utm_medium=launch_banner&amp;utm_campaign=first10" target="_blank" rel="noopener">Get the 2027 mini report · $1</a>
+    </div>
   </section>
 
   <!-- 2027 FIRST-MONTH TEASER -->
