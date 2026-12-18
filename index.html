@@ -289,22 +289,20 @@
   /* ---------- launch offer banner (FIRST10 · temporary) ---------- */
   .launch{padding:0;overflow:hidden;border-color:rgba(212,175,55,.42);
     background:linear-gradient(180deg,rgba(212,175,55,.10),rgba(212,175,55,.03))}
-  .launch-in{display:flex;align-items:center;gap:16px;padding:16px 18px;text-align:left}
-  .launch-txt{flex:1 1 auto;min-width:0}
+  .launch-in{padding:16px 18px;text-align:left}
+  .launch-txt{min-width:0}
   p.launch-k{margin:0 0 5px;font-size:10px;letter-spacing:.24em;text-transform:uppercase;
     color:var(--gold);font-weight:600;max-width:none}
   p.launch-price{margin:0;display:flex;align-items:baseline;gap:9px;max-width:none;
     font-family:var(--display);font-size:24px;line-height:1.05;color:var(--ink)}
   p.launch-price s{font-size:16px;color:var(--muted-2);text-decoration-thickness:1px}
   p.launch-price b{font-weight:400;color:var(--gold-2)}
-  p.launch-sub{margin:6px 0 0;font-size:12px;line-height:1.5;color:var(--muted);max-width:36ch}
+  p.launch-sub{margin:6px 0 0;font-size:12px;line-height:1.5;color:var(--muted);max-width:34ch}
   p.launch-sub code{font-family:inherit;font-size:11.5px;letter-spacing:.08em;color:var(--gold-2);
     border:1px solid rgba(212,175,55,.45);border-radius:6px;padding:1px 6px;white-space:nowrap}
-  .launch-cta{flex:0 0 auto;display:inline-block;width:auto;padding:12px 16px;
-    font-size:13.5px;white-space:nowrap}
+  .launch-cta{display:block;width:100%;margin-top:14px;padding:12px 16px;text-align:center;font-size:13.5px}
   @media (max-width:560px){
-    .launch-in{flex-direction:column;align-items:stretch;gap:12px;padding:15px 16px}
-    .launch-cta{display:block;width:100%;text-align:center}
+    .launch-in{padding:15px 16px}
     p.launch-sub{max-width:none}
   }
 
@@ -977,7 +975,7 @@
       <div class="launch-txt">
         <p class="launch-k">Launch offer</p>
         <p class="launch-price"><s>$9</s><b>$1</b></p>
-        <p class="launch-sub">First 10 buyers · code <code>FIRST10</code> · the 8–10 page 2027 mini report, emailed within a day</p>
+        <p class="launch-sub">First 10 buyers · code <code>FIRST10</code> · 8–10 page PDF, emailed within a day</p>
       </div>
       <a class="btn launch-cta" data-gc="cta_click_mini_1_launch" href="https://truesolarsaju.gumroad.com/l/2027-saju-mini/FIRST10?utm_source=calculator&amp;utm_medium=launch_banner&amp;utm_campaign=first10" target="_blank" rel="noopener">Get the 2027 mini report · $1</a>
     </div>
