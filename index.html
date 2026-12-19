@@ -744,6 +744,7 @@
   .proof .verdict b{color:var(--gold-2)}
   @media (min-width:600px){
     .rv-grid{grid-template-columns:1fr 1fr}
+    .rv-grid .rv:last-child:nth-child(3){grid-column:1 / -1}
     .pv-panel{grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:20px}
   }
 
@@ -1635,7 +1636,7 @@
       <h2 id="trustTitle">Proof, in the open</h2>
       <span class="rule"></span>
     </div>
-    <p class="proof-lede">Two verified 5★ reviews, human-made rules, a live solar-time demo, and real sample pages.</p>
+    <p class="proof-lede">Three verified 5★ reviews, human-made rules, a live solar-time demo, and real sample pages.</p>
 
     <!-- proof topic tabs: one block visible at a time, all four kept in full -->
     <div class="tr-tabs" role="tablist" aria-label="Proof topics">
@@ -1660,8 +1661,13 @@
           <blockquote>“Very good and informative”</blockquote>
           <figcaption><b>Buyer #2</b><span>Verified Gumroad review</span></figcaption>
         </figure>
+        <figure class="rv">
+          <div class="rv-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>“The process is very smooth and the result come pretty fast. The instructions is so clear that easy to understand throughout the whole process. I’m very satisfied with the services given.”</blockquote>
+          <figcaption><b>Buyer #3</b><span>Verified Gumroad review</span></figcaption>
+        </figure>
       </div>
-      <p class="rv-note">That is the full review history so far: two reviews on Gumroad, both five stars, both from buyers of the 2027 Mini Report. Both are quoted verbatim — only the quotation marks were added.</p>
+      <p class="rv-note">That is the full review history so far: three reviews on Gumroad, all five stars, all from buyers of the 2027 Mini Report. All three are quoted verbatim — only the quotation marks were added.</p>
     </div>
     </div>
 
