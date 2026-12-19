@@ -1,7 +1,34 @@
 {
   "_readme": "Source data for /charts/. Build with `node tools/build-charts.js` (add --og to redraw the share images), then check with `python3 tools/verify-charts.py`. Pillars are NOT typed by hand for the page: the build computes them with the calculator's CORE engine from index.html and stops if they differ from `expect`. Birth data here is the public record of public figures only.",
-  "published": "2026-12-18",
+  "published": "2026-12-19",
   "people": [
+    {
+      "slug": "anya-taylor-joy",
+      "name": "Anya Taylor-Joy",
+      "episode": "ep11",
+      "type": "event",
+      "birth": { "date": "1996-04-16", "time": "07:39", "place": "Miami, Florida, USA", "lon": -80.1918, "mer": -75, "dst": "us",
+                 "source": "publicly reported date and time (Astro-Databank, Rodden rating B, from an AstroTwins article, not a birth record); clock 7:39 AM EDT, true solar time 06:18" },
+      "expect": { "year": "丙子", "month": "壬辰", "day": "癸未", "hour": "乙卯" },
+      "keyword": "The Sun's Hour",
+      "metaDescription": "Anya Taylor-Joy's Korean Saju (BaZi, Four Pillars) birth chart: a Gui Water Day Master sitting on the Goat, with the reported 7:39 a.m. clock hour that True Solar Time moves to 6:18 a.m. — the Rabbit hour, Yin Wood, her Eating God.",
+      "lede": "Anya Taylor-Joy is a <b>Gui Water</b> Day Master, rain, sitting on <b>未 Goat</b>, born in a <b>壬辰</b> month: Yang Water over the Dragon. Born 16 April 1996, her reported birth time 7:39 a.m. EDT in Miami, Florida, moves to <b>6:18 a.m. true solar time</b>: the <b>乙卯</b> hour, Yin Wood over the Rabbit.",
+      "highlight": ["hour"],
+      "keyChars": ["乙", "卯"],
+      "section": {
+        "label": "Dune: Part Three opening weekend",
+        "date": "2026-12-18",
+        "eventPlace": { "lon": -74.0060, "mer": -75, "dst": "us" },
+        "fact": "On <b>18 December 2026</b> <i>Dune: Part Three</i> opened in US theaters, with Anya Taylor-Joy as Alia Atreides, the emperor's younger sister; previews hit $20 million, the best in the franchise.",
+        "relationTitle": "乙卯 · the sun moves her hour from Yang Fire over the Dragon to Yin Wood over the Rabbit",
+        "relation": "In Saju the hour pillar is read from the sun, not the clock. Miami sits west of its time zone's meridian and 16 April is daylight saving time, so the reported 7:39 a.m. clock time runs about 81 minutes ahead of the sun: <b>06:18 true solar time</b>. On the clock the hour would be <b>丙辰</b> (Yang Fire over the Dragon); true solar time gives <b>乙卯</b> (Yin Wood over the <b>卯 Rabbit</b>). For a 癸 Water Day Master, 乙 Yin Wood is the <b>Eating God</b> (食神): what you make and enjoy making — craft, taste, steady expression. The hour pillar is also the seat of the next generation, and in <i>Dune: Part Three</i> she plays the emperor's younger sister Alia, the role critics called the standout of the opening weekend."
+      },
+      "summary": [
+        "<b>Day Master Gui Water (癸):</b> rain. Quiet, penetrating, and able to reach places force never would.",
+        "<b>Key star:</b> Eating God (乙卯 · 食神) in the hour pillar — what you make and enjoy making: craft, taste, steady expression.",
+        "<b>Reported birth time:</b> 7:39 a.m. EDT in Miami (Astro-Databank, Rodden B, not a birth record). True Solar Time 6:18 a.m. turns the clock's 丙辰 hour into 乙卯."
+      ]
+    },
     {
       "slug": "timothee-chalamet",
       "name": "Timothée Chalamet",

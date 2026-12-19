@@ -1306,7 +1306,7 @@
     <p class="share-note">The image shows your pillars and Day Master only — no birth date or place.</p>
   </section>
 
-  <!-- CELEBRITY MATCH — CELEB_MATCH (MATCH block above) scores the same chart against the 10 /charts/ files -->
+  <!-- CELEBRITY MATCH — CELEB_MATCH (MATCH block above) scores the same chart against the 11 /charts/ files -->
   <section class="card res ord-match match-card" id="secMatch" aria-labelledby="matchTitle" hidden>
     <div class="sec-head">
       <span class="sec-num" aria-hidden="true">✦</span>
@@ -1341,7 +1341,7 @@
       <a class="btn mo-btn" data-gc="cta_click_mini_1_match" href="https://truesolarsaju.gumroad.com/l/2027-saju-mini/FIRST10?utm_source=calculator&amp;utm_medium=match_card&amp;utm_campaign=first10" target="_blank" rel="noopener">2027 Mini Report · <s>$9</s> $1</a>
       <p class="tiny">Launch offer · ends Dec 31 · code <b>FIRST10</b> applied · 8–10-page English PDF · emailed <span class="nw">usually within 10 min</span> (up to 24h)</p>
     </div>
-    <p class="match-pool">Matched against our current 10 verified celebrity chart files — new charts are added every week.</p>
+    <p class="match-pool">Matched against our current 11 verified celebrity chart files — new charts are added every week.</p>
     <p class="match-fine">Entertainment and pattern comparison only, from public birth charts. Not affiliated with, endorsed by, or a prediction about the person named.</p>
   </section>
 
@@ -1450,7 +1450,7 @@
       <a class="tool tool-match" href="#calculator">
         <span class="tool-top"><span class="tool-ic" aria-hidden="true">≈</span><span class="tool-k">New · free with your reading</span><span class="tool-badge">Share card</span></span>
         <span class="tool-n">Celebrity Match Card</span>
-        <span class="tool-d">Run the free calculator and see which of 10 verified public charts your pattern most resembles — then save the card and share it.</span>
+        <span class="tool-d">Run the free calculator and see which of 11 verified public charts your pattern most resembles — then save the card and share it.</span>
         <span class="match-preview" aria-hidden="true">
           <span class="mp-seal">乙</span><span class="mp-eq">≈</span><span class="mp-seal them">壬</span>
           <span class="mp-say"><em>Example</em>Your chart pattern matches <b>Timothée Chalamet</b> — a wide ocean that stays steady under the pressure star.</span>
@@ -1470,10 +1470,11 @@
         <span class="tool-go">Take the test <span aria-hidden="true">→</span></span>
       </a>
       <article class="tool tool-charts">
-        <span class="tool-top"><span class="tool-ic" aria-hidden="true">☉</span><span class="tool-k">Free · 10 charts</span></span>
+        <span class="tool-top"><span class="tool-ic" aria-hidden="true">☉</span><span class="tool-k">Free · 11 charts</span></span>
         <span class="tool-n">Celebrity Saju Charts</span>
         <span class="tool-d">Public figures' four pillars, computed with the same true-solar engine — one standout star per chart.</span>
         <ul class="chart-chips" aria-label="Celebrity birth charts">
+          <li><a href="/charts/anya-taylor-joy/"><b>Anya Taylor-Joy</b><span>Gui Water</span></a></li>
           <li><a href="/charts/timothee-chalamet/"><b>Timothée Chalamet</b><span>Ren Water</span></a></li>
           <li><a href="/charts/ateez-san/"><b>ATEEZ San</b><span>Gui Water</span></a></li>
           <li><a href="/charts/jung-kook/"><b>Jung Kook</b><span>Bing Fire</span></a></li>
@@ -1485,7 +1486,7 @@
           <li><a href="/charts/elizabeth-holmes/"><b>Elizabeth Holmes</b><span>Ding Fire</span></a></li>
           <li><a href="/charts/cristiano-ronaldo/"><b>Cristiano Ronaldo</b><span>Yi Wood</span></a></li>
         </ul>
-        <a class="tool-go" href="/charts/">See all 10 charts <span aria-hidden="true">→</span></a>
+        <a class="tool-go" href="/charts/">See all 11 charts <span aria-hidden="true">→</span></a>
       </article>
     </div>
   </section>
@@ -2271,10 +2272,12 @@ var CELEB_MATCH = (function(){
   var FEEDS = [1,2,3,4,0];                   // element cycle: Wood→Fire→Earth→Metal→Water→Wood
   var TRINE_ELEM = ['Water','Metal','Fire','Wood'];   // branch % 4 (子辰申 · 丑巳酉 · 寅午戌 · 卯未亥)
 
-  /* The 10 chart files live at /charts/<slug>/ (source of truth: tools/charts-data.json).
+  /* The 11 chart files live at /charts/<slug>/ (source of truth: tools/charts-data.json).
      pillars = year, month, day; hour only where the birth time is publicly recorded.
      keyChars = the standout characters from the chart page. */
   var CELEBS = [
+    { slug:'anya-taylor-joy', name:'Anya Taylor-Joy', pillars:['丙子','壬辰','癸未','乙卯'], keyChars:['乙','卯'],
+      pattern:'The Dawn Craft', trait:'quiet rain at dawn that turns what it touches into something made by hand' },
     { slug:'timothee-chalamet', name:'Timothée Chalamet', pillars:['乙亥','戊子','壬辰','辛亥'], keyChars:['戊','子'],
       pattern:'The Ocean Under Pressure', trait:'a wide ocean that stays steady under the pressure star' },
     { slug:'ateez-san', name:'ATEEZ San', pillars:['己卯','辛未','癸亥'], keyChars:['辛'],
