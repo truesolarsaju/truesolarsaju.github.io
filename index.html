@@ -755,6 +755,177 @@
     .rv-grid{grid-template-columns:1fr 1fr}
     .pv-panel{grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:20px}
   }
+
+  /* ============================================================
+     HOMEPAGE RESTRUCTURE (2026-12-19): sticky top nav · free tools hub ·
+     pricing section · trust tabs
+     ============================================================ */
+  html{scroll-behavior:smooth}
+  @supports (overflow:clip){ body{overflow-x:clip} }   /* keeps position:sticky working on Safari */
+  :root{ --nav-h:52px }
+
+  /* ---------- sticky top nav ---------- */
+  .topnav{position:sticky;top:0;z-index:35;
+    background:rgba(9,14,25,.84);
+    -webkit-backdrop-filter:blur(14px) saturate(1.25);backdrop-filter:blur(14px) saturate(1.25);
+    border-bottom:1px solid rgba(212,175,55,.28);
+    box-shadow:0 10px 26px rgba(0,0,0,.24)}
+  .topnav-in{max-width:1010px;margin:0 auto;padding:0 18px;height:var(--nav-h);
+    display:flex;align-items:center;gap:14px}
+  .tn-brand{display:flex;align-items:center;gap:8px;flex:none;text-decoration:none;
+    color:var(--gold);font-size:10.5px;letter-spacing:.22em;font-weight:600;text-transform:uppercase;white-space:nowrap}
+  .tn-brand .tn-mark{font-size:15px;line-height:1}
+  .tn-links{display:flex;align-items:center;gap:4px;flex:1 1 auto;justify-content:center;min-width:0}
+  .tn-links a{text-decoration:none;color:var(--muted);font-size:12.5px;letter-spacing:.02em;
+    padding:8px 11px;border-radius:999px;white-space:nowrap;transition:color .15s ease,background .15s ease}
+  .tn-links a:hover,.tn-links a:focus-visible{color:var(--gold-2);background:rgba(212,175,55,.09)}
+  .tn-cta{flex:none;display:inline-flex;align-items:center;gap:5px;text-decoration:none;
+    padding:8px 13px;border-radius:999px;font-size:12.5px;font-weight:600;letter-spacing:.01em;
+    color:#0B1220;background:linear-gradient(180deg,#E6C973,#C9A02F);white-space:nowrap;
+    box-shadow:0 4px 14px rgba(212,175,55,.26), inset 0 1px 0 rgba(255,255,255,.5)}
+  .tn-cta:hover{filter:brightness(1.05)}
+  .tn-cta s{opacity:.55;font-weight:500;font-size:.9em}
+  .tn-cta .tn-arrow{font-size:11px;opacity:.7}
+  @media (max-width:720px){
+    :root{ --nav-h:46px }
+    .tn-brand{display:none}
+    .topnav-in{padding:0 10px;gap:6px}
+    .tn-links{gap:1px;justify-content:flex-start}
+    .tn-links a{font-size:11.5px;padding:7px 7px;letter-spacing:0}
+    .tn-cta{padding:7px 10px;font-size:11.5px;gap:3px}
+  }
+  @media (max-width:359px){
+    .tn-links a{padding:7px 5px;font-size:11px}
+    .tn-cta{padding:7px 8px;font-size:11px}
+  }
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
+  #calculator,#tools,#couple,#pricing,#trust{scroll-margin-top:calc(var(--nav-h) + 12px)}
+
+  /* ---------- free tools hub ---------- */
+  .tools,.pricing{max-width:960px;margin-left:auto;margin-right:auto}
+  .tools-lede,.pricing-lede{margin:-6px 0 16px;color:var(--muted);font-size:14px;line-height:1.62}
+  .tool-grid{display:grid;grid-template-columns:1fr;gap:12px}
+  @media (min-width:640px){ .tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  .tool{position:relative;display:flex;flex-direction:column;min-width:0;text-decoration:none;color:inherit;
+    border:1px solid rgba(212,175,55,.24);border-radius:15px;padding:16px 15px 15px;
+    background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.015));
+    transition:border-color .2s ease,background .2s ease,transform .2s ease}
+  a.tool:hover{border-color:rgba(212,175,55,.62);background:rgba(212,175,55,.075);transform:translateY(-1px)}
+  .tool-charts{grid-column:1 / -1}
+  .tool-top{display:flex;align-items:center;gap:9px;margin:0 0 11px}
+  .tool-ic{flex:none;width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+    border:1px solid rgba(212,175,55,.5);color:var(--gold-2);font-size:14px;line-height:1;
+    background:radial-gradient(circle at 50% 40%, rgba(212,175,55,.18), transparent 70%)}
+  .tool-k{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  .tool-n{display:block;font-family:var(--display);font-size:21px;line-height:1.2;color:var(--ink);margin:0 0 6px}
+  .tool-d{display:block;font-size:13px;line-height:1.55;color:var(--muted);margin:0 0 14px}
+  .tool-go{display:inline-flex;align-items:center;gap:5px;margin-top:auto;align-self:flex-start;
+    font-size:12.5px;font-weight:600;letter-spacing:.02em;color:var(--gold-2);text-decoration:none}
+  a.tool .tool-go{padding-bottom:2px;border-bottom:1px solid rgba(212,175,55,.45)}
+  a.tool:hover .tool-go{color:var(--gold)}
+  .tool-charts .tool-go{padding-bottom:2px;border-bottom:1px solid rgba(212,175,55,.45)}
+  .chart-chips{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chart-chips li{min-width:0}
+  .chart-chips a{display:inline-flex;align-items:baseline;gap:5px;text-decoration:none;white-space:nowrap;
+    border:1px solid rgba(255,255,255,.13);border-radius:999px;padding:5px 10px;background:rgba(10,16,28,.4);
+    color:var(--ink);font-size:11.5px;line-height:1.3;transition:border-color .15s ease,background .15s ease}
+  .chart-chips a:hover{border-color:rgba(212,175,55,.6);background:rgba(212,175,55,.09)}
+  .chart-chips b{font-weight:600;font-size:11.5px;color:var(--ink)}
+  .chart-chips span{font-size:10px;letter-spacing:.02em;color:var(--muted-2)}
+  @media (prefers-reduced-motion:reduce){ a.tool{transition:none} a.tool:hover{transform:none} }
+
+  /* ---------- pricing ---------- */
+  .pricing-offer{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:-4px 0 16px;padding:10px 12px;
+    border:1px solid rgba(212,175,55,.32);border-radius:12px;background:rgba(212,175,55,.06);
+    font-size:12px;line-height:1.5;color:var(--muted);max-width:none}
+  .pricing-offer .po-k{flex:none;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  .pricing-offer .po-t{min-width:0}
+  .pricing-offer code,.plan-code{font-family:var(--sans);font-size:10.5px;letter-spacing:.08em;font-weight:600;
+    color:var(--gold-2);border:1px solid rgba(212,175,55,.45);border-radius:6px;padding:1px 6px;white-space:nowrap;background:rgba(10,16,28,.35)}
+  .price-grid{display:grid;grid-template-columns:1fr;gap:12px;margin:0 0 2px}
+  @media (min-width:760px){ .price-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch} }
+  .plan{position:relative;display:flex;flex-direction:column;min-width:0;
+    border:1px solid rgba(212,175,55,.22);border-radius:16px;padding:16px 15px 15px;
+    background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.012))}
+  .plan-hero{border-color:rgba(212,175,55,.62);
+    background:radial-gradient(120% 90% at 50% 0%, rgba(212,175,55,.18), transparent 62%),
+      linear-gradient(180deg,rgba(212,175,55,.08),rgba(255,255,255,.015));
+    box-shadow:0 14px 34px rgba(0,0,0,.32)}
+  .plan-flag{align-self:flex-start;margin:0 0 10px;padding:4px 10px;border-radius:999px;
+    font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;font-weight:600;color:#0B1220;
+    background:linear-gradient(180deg,#E6C973,#C9A02F);box-shadow:0 4px 12px rgba(212,175,55,.24)}
+  .plan-k{align-self:flex-start;margin:0 0 10px;padding:4px 0;font-size:9.5px;letter-spacing:.16em;
+    text-transform:uppercase;font-weight:600;color:var(--muted-2)}
+  .plan-n{font-family:var(--display);font-weight:400;font-size:clamp(19px,5vw,22px);line-height:1.22;margin:0 0 6px;color:var(--ink)}
+  .plan-d{font-size:12.5px;line-height:1.55;color:var(--muted);margin:0 0 13px}
+  .plan-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 7px;margin:0 0 4px;
+    font-family:var(--display);line-height:1}
+  .plan-price s{font-size:16px;color:var(--muted-2);text-decoration-thickness:1px}
+  .plan-arr{font-size:15px;color:var(--gold)}
+  .plan-price b{font-weight:400;font-size:34px;color:var(--gold-2);letter-spacing:-.01em}
+  .plan-hero .plan-price b{font-size:40px}
+  .plan-code{margin-left:auto;align-self:center}
+  .plan-meta{margin:0 0 10px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-2)}
+  .plan-feats{list-style:none;margin:0 0 16px;padding:11px 0 0;border-top:1px solid rgba(255,255,255,.08);
+    display:flex;flex-direction:column;gap:7px}
+  .plan-feats li{position:relative;padding-left:15px;font-size:12.5px;line-height:1.5;color:var(--muted)}
+  .plan-feats li::before{content:"✓";position:absolute;left:0;top:0;color:var(--gold);font-size:10px;line-height:1.9}
+  .plan-btn{width:100%;margin-top:auto;text-align:center;font-size:13px;padding:12px 12px}
+  .btn-sec{display:block;text-decoration:none;border-radius:12px;font-weight:600;letter-spacing:.02em;line-height:1.35;
+    color:var(--gold-2);border:1px solid rgba(212,175,55,.55);background:rgba(212,175,55,.06)}
+  .btn-sec:hover{background:rgba(212,175,55,.13);border-color:var(--gold)}
+  .btn-sec s{font-size:.85em;color:var(--muted-2);text-decoration-thickness:1px;margin-right:2px}
+  .plan-btn s{font-size:.85em;color:var(--muted-2);text-decoration-thickness:1px;margin:0 1px}
+  .plan-note{margin:9px 0 0;font-size:10px;letter-spacing:.03em;color:var(--muted-2);line-height:1.5}
+  .pricing .sample-link{margin-top:16px}
+  .pricing .trust{margin-top:12px}
+
+  /* ---------- trust section: topic tabs (reviews · AI rules · live demo · sample pages) ---------- */
+  .tr-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:18px 0 0}
+  @media (min-width:640px){ .tr-tabs{grid-template-columns:repeat(4,minmax(0,1fr))} }
+  .tr-tab{display:flex;align-items:center;gap:9px;min-width:0;min-height:52px;padding:9px 11px;text-align:left;cursor:pointer;
+    font-family:var(--sans);color:var(--muted);background:rgba(255,255,255,.03);
+    border:1px solid rgba(255,255,255,.12);border-radius:12px;
+    transition:border-color .15s ease,background .15s ease,color .15s ease}
+  .tr-tab:hover{border-color:rgba(212,175,55,.45);color:var(--ink)}
+  .tr-tab[aria-selected="true"]{color:var(--ink);border-color:rgba(212,175,55,.65);
+    background:linear-gradient(180deg,rgba(212,175,55,.17),rgba(212,175,55,.05));
+    box-shadow:inset 0 0 0 1px rgba(212,175,55,.16)}
+  .tr-n{flex:none;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;
+    border-radius:50%;border:1px solid var(--line);color:var(--gold);font-family:var(--display);font-size:12px;
+    letter-spacing:.04em;font-variant-numeric:lining-nums}
+  .tr-tab[aria-selected="true"] .tr-n{background:var(--gold);border-color:var(--gold);color:#0B1220}
+  .tr-t{display:flex;flex-direction:column;min-width:0;line-height:1.2}
+  .tr-l{font-size:12.5px;font-weight:600;letter-spacing:.01em;color:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tr-x{font-size:10px;color:var(--muted-2);letter-spacing:.02em;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tr-tab[aria-selected="true"] .tr-x{color:var(--gold)}
+  .tr-panel{margin:0;padding:0}
+  .tr-panel:focus-visible{outline:2px solid var(--gold-2);outline-offset:4px;border-radius:8px}
+  .tr-panel .proof-block{margin-top:16px;padding-top:0;border-top:0}
+  @media (max-width:400px){ .tr-x{display:none} .tr-tab{min-height:48px} }
+  @media (max-width:479px){
+    .chart-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+    .chart-chips a{width:100%;justify-content:space-between;padding:4px 9px}
+    .chart-chips span{display:none}
+    .chart-chips b{overflow:hidden;text-overflow:ellipsis;font-size:11px}
+    .tool{padding:12px 13px 12px}
+    .tool-n{font-size:18px;margin-bottom:4px}
+    .tool-d{font-size:12px;margin-bottom:10px}
+    .tool-top{margin-bottom:8px}
+    .tools-lede,.pricing-lede{font-size:13px;margin-bottom:12px}
+    .price-grid{gap:10px}
+    .plan{padding:12px 13px 12px}
+    .plan-hero .plan-price b{font-size:34px}
+    .plan-price b{font-size:29px}
+    .plan-n{font-size:18.5px}
+    .plan-d{display:none}
+    .plan-feats{gap:5px;margin-bottom:12px;padding-top:9px}
+    .plan-note{font-size:9.5px;margin-top:7px}
+    .pricing-offer{padding:8px 10px;font-size:11.5px}
+    .proof-lede{font-size:13px}
+    .rv{padding:12px 13px 12px}
+    .rv blockquote{font-size:15.5px;margin:8px 0 10px}
+  }
 </style>
 <script type="application/ld+json">
 {
@@ -866,6 +1037,20 @@
 <!-- TOP ANNOUNCEMENT STRIP · Launch offer (ends Dec 31) — temporary: delete this link and the .launch-strip CSS block to retire it -->
 <a class="launch-strip" data-gc="cta_click_mini_1_topstrip" href="https://truesolarsaju.gumroad.com/l/2027-saju-mini/FIRST10?utm_source=calculator&amp;utm_medium=top_strip&amp;utm_campaign=first10" target="_blank" rel="noopener"><span class="ls-k nw">Launch offer (ends Dec 31):</span> <span class="nw">2027 Mini Report <s>$9</s> → <b>$1</b> <span class="ls-sep" aria-hidden="true">·</span></span> <span class="nw">Full &amp; Couple 75% off</span></a>
 
+<!-- STICKY TOP NAV — Calculator · Free Tools · Pricing · Proof + $1 CTA -->
+<nav class="topnav" id="topnav" aria-label="Main">
+  <div class="topnav-in">
+    <a class="tn-brand" href="#calculator" aria-label="True Solar Saju — calculator"><span class="tn-mark" aria-hidden="true">☉</span><span>True Solar Saju</span></a>
+    <div class="tn-links">
+      <a href="#calculator">Calculator</a>
+      <a href="#tools">Free Tools</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#trust">Proof</a>
+    </div>
+    <a class="tn-cta" data-gc="cta_click_mini_1_nav" href="https://truesolarsaju.gumroad.com/l/2027-saju-mini/FIRST10?utm_source=calculator&amp;utm_medium=top_nav&amp;utm_campaign=first10" target="_blank" rel="noopener">$1 Report <span class="tn-arrow" aria-hidden="true">→</span></a>
+  </div>
+</nav>
+
 <svg class="stars" aria-hidden="true" width="100%" height="100%" preserveAspectRatio="none">
   <g fill="#E9D29A">
     <circle cx="8%" cy="12%" r="0.8" opacity=".5"/><circle cx="23%" cy="6%" r="1.1" opacity=".35"/>
@@ -915,7 +1100,7 @@
   <div class="col">
 
   <!-- INPUT -->
-  <section class="card ord-input" aria-label="Birth details">
+  <section class="card ord-input" id="calculator" aria-label="Birth details">
     <div class="sec-head">
       <span class="sec-num">✦</span>
       <h2>Your birth data</h2>
@@ -1171,181 +1356,45 @@
   </div>
   </div>
 
-  <!-- PROOF — verified reviews · AI disclosure · live True Solar Time demo · real free-sample pages -->
-  <section class="card proof" id="trust" aria-labelledby="trustTitle">
+  <!-- FREE TOOLS HUB — couple chemistry · wealth test · celebrity charts (phase-2 celebrity match card joins this grid) -->
+  <section class="card tools" id="tools" aria-labelledby="toolsTitle">
     <div class="sec-head">
-      <span class="sec-num" aria-hidden="true">★</span>
-      <h2 id="trustTitle">Proof, in the open</h2>
+      <span class="sec-num" aria-hidden="true">✧</span>
+      <h2 id="toolsTitle">Free Tools</h2>
       <span class="rule"></span>
     </div>
-    <p class="proof-lede">We're a new one-person studio, so there are no walls of testimonials yet. Here is what actually exists today: two verified five-star reviews from Gumroad buyers, how the writing is actually made, a live True Solar Time demo running on the same engine as the calculator above, and real pages from the free 21-page sample report.</p>
-
-    <!-- 01 · verified reviews -->
-    <div class="proof-block">
-      <p class="sub-k">01 · Verified reviews</p>
-      <div class="rv-grid">
-        <figure class="rv">
-          <div class="rv-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
-          <blockquote>“I was genuinely impressed by how detailed and accurate the reading was. I didn’t expect to receive this much information for such a reasonable price. The interpretation was clear, insightful, and surprisingly relevant to my personal situation. Everything was beautifully organized in a well-designed PDF that was easy to follow. Definitely worth it, and I’m very happy with my purchase!”</blockquote>
-          <figcaption><b>Buyer #1</b><span>Verified Gumroad review</span></figcaption>
-        </figure>
-        <figure class="rv">
-          <div class="rv-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
-          <blockquote>“Very good and informative”</blockquote>
-          <figcaption><b>Buyer #2</b><span>Verified Gumroad review</span></figcaption>
-        </figure>
-      </div>
-      <p class="rv-note">That is the full review history so far: two reviews on Gumroad, both five stars, both from buyers of the 2027 Mini Report. Both are quoted verbatim — only the quotation marks were added.</p>
-    </div>
-
-    <!-- 02 · AI disclosure and the human-made rules -->
-    <div class="proof-block">
-      <p class="sub-k">02 · How the writing is made</p>
-      <h3 class="sub-h">Yes, AI writes it. The rules are human-made.</h3>
-      <p class="sub-p">The rules, the prompt, the structure and the quality checks are designed by a person — the prose is drafted inside them with AI writing tools, and we say so plainly. The difference is not how long a report is; it is what governs the text.</p>
-      <div class="ai-wrap">
-        <table class="ai-table" aria-label="Uncontrolled AI report compared with the True Solar Saju report">
-          <thead>
-            <tr>
-              <td class="at-corner" aria-hidden="true"></td>
-              <th scope="col">Uncontrolled AI report<span>40–70 pages · no rules</span></th>
-              <th scope="col" class="at-us">True Solar Saju report<span>~20 pages · human-designed control</span></th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">What governs the text</th>
-              <td data-col="Uncontrolled AI report · 40–70 pages">Whatever the model generates next — no rules, no checklist</td>
-              <td data-col="True Solar Saju report · ~20 pages" class="at-us">Rules, prompt, structure and quality checks designed by a human</td>
-            </tr>
-            <tr>
-              <th scope="row">What you actually read</th>
-              <td data-col="Uncontrolled AI report · 40–70 pages">Long, but the same lines repeat for every person</td>
-              <td data-col="True Solar Saju report · ~20 pages" class="at-us">Your True Solar Time chart, your question, the months you are reading about</td>
-            </tr>
-            <tr>
-              <th scope="row">Before it is sent to you</th>
-              <td data-col="Uncontrolled AI report · 40–70 pages">No defined check</td>
-              <td data-col="True Solar Saju report · ~20 pages" class="at-us">Held back unless the quality checks pass against the computed chart</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="ai-note">How it is written: charts, pillars and timings are computed in code; the written reading is drafted with AI writing tools under the studio's direction and checked against the computed chart before it is sent. For entertainment and reflection only — not medical, legal, financial or psychological advice.</p>
-    </div>
-
-    <!-- 03 · live true solar time demo (calls the CORE compute() used by the calculator) -->
-    <div class="proof-block">
-      <p class="sub-k">03 · The correction, live</p>
-      <h3 class="sub-h">See the sun move the hour pillar</h3>
-      <p class="sub-p">Your clock follows a time zone's standard meridian, not the sun at your birthplace. The calculator corrects for the difference at 4 minutes per degree — plus −60 minutes when daylight saving was in effect. Change the city, date or time and watch the hour pillar move; this demo runs the same engine as the calculator above.</p>
-      <div class="demo">
-        <div class="demo-form">
-          <div class="fields">
-            <div class="field full">
-              <label class="lbl" for="tsCity">Birth city</label>
-              <select id="tsCity"></select>
-            </div>
-            <div class="field">
-              <label class="lbl" for="tsDate">Date</label>
-              <input type="date" id="tsDate" min="1900-01-01" max="2100-12-31" value="1995-05-14">
-            </div>
-            <div class="field">
-              <label class="lbl" for="tsTime">Clock time</label>
-              <input type="time" id="tsTime" value="07:12">
-            </div>
-          </div>
-          <p class="demo-hint">Default: Seoul at 07:12 — the sun runs about 32 minutes behind the clock, so the hour moves from 辰 (Dragon) to 卯 (Rabbit).</p>
-        </div>
-        <div class="demo-out" aria-live="polite">
-          <div class="tst-top">
-            <div class="tst-time demo-time" id="tsTst">06:40</div>
-            <div class="shift-badge" id="tsShift">−32 min</div>
-          </div>
-          <p class="demo-day" id="tsDay" hidden></p>
-          <div class="breakdown" id="tsBreak"></div>
-          <div class="demo-pillars">
-            <div class="dp-col">
-              <span class="k">Clock-hour pillar</span>
-              <span class="v" id="tsClockHour">庚辰</span>
-              <span class="s" id="tsClockBranch">辰 · Dragon</span>
-            </div>
-            <span class="dp-arrow" aria-hidden="true">→</span>
-            <div class="dp-col sun">
-              <span class="k">True-solar hour pillar</span>
-              <span class="v" id="tsSunHour">己卯</span>
-              <span class="s" id="tsSunBranch">卯 · Rabbit</span>
-            </div>
-          </div>
-          <div class="verdict" id="tsVerdict">Clock time points to the <b>庚辰</b> hour (辰 Dragon); true solar time lands in the <b>己卯</b> hour (卯 Rabbit) — a different hour pillar.</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 04 · real pages from the free 21-page sample -->
-    <div class="proof-block">
-      <p class="sub-k">04 · Inside the free 21-page sample</p>
-      <h3 class="sub-h">Read it before you buy anything</h3>
-      <p class="sub-p">Every tab below is a real page from the free sample PDF on Gumroad — a complete example reading for a sample chart (Avery Lin, Toronto). Every page carries the SAMPLE watermark.</p>
-      <div class="pv-head">
-        <div class="pv-tabs" role="tablist" aria-label="Free sample pages">
-          <button type="button" class="pv-tab" role="tab" id="pvTab0" aria-controls="pvPanel0" aria-selected="true">Cover</button>
-          <button type="button" class="pv-tab" role="tab" id="pvTab1" aria-controls="pvPanel1" aria-selected="false" tabindex="-1">Four Pillars</button>
-          <button type="button" class="pv-tab" role="tab" id="pvTab2" aria-controls="pvPanel2" aria-selected="false" tabindex="-1">2027 at a glance</button>
-          <button type="button" class="pv-tab" role="tab" id="pvTab3" aria-controls="pvPanel3" aria-selected="false" tabindex="-1">Monthly roadmap</button>
-          <button type="button" class="pv-tab" role="tab" id="pvTab4" aria-controls="pvPanel4" aria-selected="false" tabindex="-1">30-day checklist</button>
-        </div>
-        <button type="button" class="pv-notes-btn" id="pvNotesBtn" aria-pressed="false">Page notes</button>
-      </div>
-      <div class="pv-panels">
-        <figure class="pv-panel" id="pvPanel0" role="tabpanel" aria-labelledby="pvTab0">
-          <div class="pv-img"><img src="/trust/sample-cover.webp" width="900" height="1274" loading="lazy" decoding="async" alt="Free sample page 1: cover of the Personalized Saju Strategy Report, prepared for Avery Lin"></div>
-          <figcaption class="pv-side">
-            <p class="pv-k">Page 1 of 21</p>
-            <h4>Cover</h4>
-            <p class="pv-d">A complete 21-page example report for a fictional sample chart — Avery Lin of Toronto — covering Dec 2026 to Nov 2027.</p>
-            <p class="pv-ann" hidden><b>Note:</b> the sample chart is invented, not a customer's birth data.</p>
-          </figcaption>
-        </figure>
-        <figure class="pv-panel" id="pvPanel1" role="tabpanel" aria-labelledby="pvTab1" hidden>
-          <div class="pv-img"><img src="/trust/sample-four-pillars.webp" width="900" height="1274" loading="lazy" decoding="async" alt="Free sample page 2: Your Four Pillars chart with Day Master Jia Wood and the True Solar Time correction bar"></div>
-          <figcaption class="pv-side">
-            <p class="pv-k">Page 2 of 21</p>
-            <h4>Your Four Pillars</h4>
-            <p class="pv-d">The natal chart and five-element balance — with the True Solar Time bar: clock 10:40 became 09:22 (−78 min at Toronto, with daylight saving).</p>
-            <p class="pv-ann" hidden><b>Note:</b> this is the same longitude and daylight-saving correction the calculator above applies to your own chart.</p>
-          </figcaption>
-        </figure>
-        <figure class="pv-panel" id="pvPanel2" role="tabpanel" aria-labelledby="pvTab2" hidden>
-          <div class="pv-img"><img src="/trust/sample-year-timing.webp" width="900" height="1274" loading="lazy" decoding="async" alt="Free sample page 3: Strategy and Timing — your year at a glance with twelve month pillars in four quarters"></div>
-          <figcaption class="pv-side">
-            <p class="pv-k">Page 3 of 21</p>
-            <h4>2027 at a glance</h4>
-            <p class="pv-d">The year ahead in four quarters: all twelve month pillars from Dec 2026 to Nov 2027, with the 10-year luck cycle behind them.</p>
-            <p class="pv-ann" hidden><b>Note:</b> each month starts at its solar term, not on the 1st of the month.</p>
-          </figcaption>
-        </figure>
-        <figure class="pv-panel" id="pvPanel3" role="tabpanel" aria-labelledby="pvTab3" hidden>
-          <div class="pv-img"><img src="/trust/sample-monthly-roadmap.webp" width="900" height="1274" loading="lazy" decoding="async" alt="Free sample page 13: 12-Month Timing Roadmap with a theme and tactical actions for each month"></div>
-          <figcaption class="pv-side">
-            <p class="pv-k">Page 13 of 21</p>
-            <h4>12-month timing roadmap</h4>
-            <p class="pv-d">One block per month: its pillar, its theme, a career-and-wealth action, a relationship note and a tactical move.</p>
-            <p class="pv-ann" hidden><b>Note:</b> the same 12 months as the p.3 summary — with the action behind each one.</p>
-          </figcaption>
-        </figure>
-        <figure class="pv-panel" id="pvPanel4" role="tabpanel" aria-labelledby="pvTab4" hidden>
-          <div class="pv-img"><img src="/trust/sample-30-day-checklist.webp" width="900" height="1274" loading="lazy" decoding="async" alt="Free sample page 21: 30-Day Execution Checklist with dated steps from day 1 to day 30"></div>
-          <figcaption class="pv-side">
-            <p class="pv-k">Page 21 of 21</p>
-            <h4>30-day execution checklist</h4>
-            <p class="pv-d">The report closes with dated steps from day 1 to day 30, sized to fit a normal working week.</p>
-            <p class="pv-ann" hidden><b>Note:</b> the last page of the sample — work it in order.</p>
-          </figcaption>
-        </figure>
-      </div>
-      <p class="pv-cta"><a data-gc="cta_click_sample_21" href="https://truesolarsaju.gumroad.com/l/true-solar-saju-preview?utm_source=calculator&amp;utm_medium=trust&amp;utm_campaign=sample" target="_blank" rel="noopener">Read the full 21-page free sample on Gumroad&nbsp;→</a></p>
-      <p class="pv-fine">Free PDF · 21 pages · fictional sample chart (Avery Lin, Toronto)</p>
+    <p class="tools-lede">Three free readings to try before you buy — none of it leaves your browser.</p>
+    <div class="tool-grid">
+      <a class="tool tool-couple" href="#couple">
+        <span class="tool-top"><span class="tool-ic" aria-hidden="true">♡</span><span class="tool-k">Free · for two</span></span>
+        <span class="tool-n">Couple Compatibility</span>
+        <span class="tool-d">Two birth dates, two Day Masters — your spark index, compatibility archetype and spouse-palace bonds.</span>
+        <span class="tool-go">Check your chemistry <span aria-hidden="true">↓</span></span>
+      </a>
+      <a class="tool tool-wealth" href="/wealth-test/">
+        <span class="tool-top"><span class="tool-ic" aria-hidden="true">✦</span><span class="tool-k">Free · 10 seconds</span></span>
+        <span class="tool-n">Wealth Archetype Test</span>
+        <span class="tool-d">Which wealth type your Day Master is, how your chart holds money, and your 2027 peak month.</span>
+        <span class="tool-go">Take the test <span aria-hidden="true">→</span></span>
+      </a>
+      <article class="tool tool-charts">
+        <span class="tool-top"><span class="tool-ic" aria-hidden="true">☉</span><span class="tool-k">Free · 10 charts</span></span>
+        <span class="tool-n">Celebrity Saju Charts</span>
+        <span class="tool-d">Public figures' four pillars, computed with the same true-solar engine — one standout star per chart.</span>
+        <ul class="chart-chips" aria-label="Celebrity birth charts">
+          <li><a href="/charts/timothee-chalamet/"><b>Timothée Chalamet</b><span>Ren Water</span></a></li>
+          <li><a href="/charts/ateez-san/"><b>ATEEZ San</b><span>Gui Water</span></a></li>
+          <li><a href="/charts/jung-kook/"><b>Jung Kook</b><span>Bing Fire</span></a></li>
+          <li><a href="/charts/zendaya/"><b>Zendaya</b><span>Xin Metal</span></a></li>
+          <li><a href="/charts/kai-cenat/"><b>Kai Cenat</b><span>Gui Water</span></a></li>
+          <li><a href="/charts/taylor-swift/"><b>Taylor Swift</b><span>Ding Fire</span></a></li>
+          <li><a href="/charts/sam-altman/"><b>Sam Altman</b><span>Xin Metal</span></a></li>
+          <li><a href="/charts/elon-musk/"><b>Elon Musk</b><span>Jia Wood</span></a></li>
+          <li><a href="/charts/elizabeth-holmes/"><b>Elizabeth Holmes</b><span>Ding Fire</span></a></li>
+          <li><a href="/charts/cristiano-ronaldo/"><b>Cristiano Ronaldo</b><span>Yi Wood</span></a></li>
+        </ul>
+        <a class="tool-go" href="/charts/">See all 10 charts <span aria-hidden="true">→</span></a>
+      </article>
     </div>
   </section>
 
@@ -1431,6 +1480,265 @@
       <p class="tiny">Launch offer · ends Dec 31 · code LAUNCH75 applied · 12–16-page English PDF · Both charts True Solar Time corrected · personalized PDF emailed <span class="nw">usually within 10 min</span> (up to 24h)</p>
     </div>
     <p class="couple-note">The teaser reads the clock time you enter (noon if blank). The full couple report corrects both charts to true solar time at each birthplace.</p>
+  </section>
+
+  <!-- PRICING — three reports compared at a glance (launch offer ends Dec 31; Gumroad codes applied in the links) -->
+  <section class="card pricing" id="pricing" aria-labelledby="pricingTitle">
+    <div class="sec-head">
+      <span class="sec-num" aria-hidden="true">$</span>
+      <h2 id="pricingTitle">Reports &amp; Pricing</h2>
+      <span class="rule"></span>
+    </div>
+    <p class="pricing-lede">Three English PDF reports on your True Solar Time chart — same engine as the calculator above, emailed to you.</p>
+    <p class="pricing-offer"><span class="po-k">Launch offer · ends Dec 31</span><span class="po-t">Codes already applied in every button: <code>FIRST10</code> for the 2027 Mini, <code>LAUNCH75</code> for Full &amp; Couple.</span></p>
+    <div class="price-grid">
+      <article class="plan plan-hero" aria-labelledby="planMini">
+        <p class="plan-flag">Start here · Most popular</p>
+        <h3 class="plan-n" id="planMini">2027 Red Goat Year Mini</h3>
+        <p class="plan-d">2027 is weeks away. Read your Red Goat year month by month.</p>
+        <p class="plan-price"><s>$9</s><span class="plan-arr" aria-hidden="true">→</span><b>$1</b><span class="plan-code">FIRST10</span></p>
+        <p class="plan-meta">8–10 pages · English PDF</p>
+        <ul class="plan-feats">
+          <li>All 12 months of 2027, month by month</li>
+          <li>Best move + one caution for each month</li>
+          <li>PDF emailed usually within 10 min (up to 24h)</li>
+        </ul>
+        <a class="btn plan-btn" data-gc="cta_click_mini_9" href="https://truesolarsaju.gumroad.com/l/2027-saju-mini/FIRST10?utm_source=calculator&amp;utm_medium=pricing&amp;utm_campaign=first10" target="_blank" rel="noopener" aria-label="2027 Red Goat Year Mini Report, was $9, now $1 with launch code FIRST10, 8 to 10 page PDF">Get the 2027 Mini Report · <s>$9</s> $1</a>
+        <p class="plan-note">Code FIRST10 applied · ends Dec 31</p>
+      </article>
+      <article class="plan" aria-labelledby="planFull">
+        <p class="plan-k">For the whole chart</p>
+        <h3 class="plan-n" id="planFull">Full Saju Strategy Report</h3>
+        <p class="plan-d">The complete reading — temperament, timing, your question, a 12-month roadmap.</p>
+        <p class="plan-price"><s>$19</s><span class="plan-arr" aria-hidden="true">→</span><b>$4.75</b><span class="plan-code">LAUNCH75</span></p>
+        <p class="plan-meta">15–23 pages · 6 parts · English PDF</p>
+        <ul class="plan-feats">
+          <li>Four Pillars, Day Master &amp; 10-year luck cycle</li>
+          <li>Your question answered + 12-month roadmap</li>
+          <li>Wealth, career, love + 30-day action plan</li>
+        </ul>
+        <a class="btn-sec plan-btn" data-gc="cta_click_full_19" href="https://truesolarsaju.gumroad.com/l/true-solar-saju/LAUNCH75?utm_source=calculator&amp;utm_medium=pricing&amp;utm_campaign=launch75" target="_blank" rel="noopener" aria-label="Full Personalized Saju Strategy Report, was $19, now $4.75 with launch code LAUNCH75, 15 to 23 page PDF">Get the Full Report · <s>$19</s> $4.75</a>
+        <p class="plan-note">Code LAUNCH75 applied · ends Dec 31</p>
+      </article>
+      <article class="plan" aria-labelledby="planCouple">
+        <p class="plan-k">For two charts</p>
+        <h3 class="plan-n" id="planCouple">Couple Compatibility Report</h3>
+        <p class="plan-d">Both full charts side by side — every clash and combination.</p>
+        <p class="plan-price"><s>$24</s><span class="plan-arr" aria-hidden="true">→</span><b>$6</b><span class="plan-code">LAUNCH75</span></p>
+        <p class="plan-meta">12–16 pages · English PDF</p>
+        <ul class="plan-feats">
+          <li>Every cross-pillar clash &amp; combination</li>
+          <li>How each sees the other (Ten Gods view)</li>
+          <li>2027 months on your spouse palaces</li>
+        </ul>
+        <a class="btn-sec plan-btn" data-gc="cta_click_couple_24" href="https://truesolarsaju.gumroad.com/l/couple-compatibility-saju/LAUNCH75?utm_source=calculator&amp;utm_medium=pricing&amp;utm_campaign=launch75" target="_blank" rel="noopener" aria-label="Couple Compatibility report, was $24, now $6 with launch code LAUNCH75, 12 to 16 page PDF">Get the Couple Report · <s>$24</s> $6</a>
+        <p class="plan-note">Code LAUNCH75 applied · ends Dec 31</p>
+      </article>
+    </div>
+    <p class="sample-link"><a data-gc="cta_click_sample_21" href="https://truesolarsaju.gumroad.com/l/true-solar-saju-preview?utm_source=calculator&amp;utm_medium=pricing&amp;utm_campaign=sample" target="_blank" rel="noopener">Not ready to buy? Read the free 21-page sample first →</a></p>
+    <p class="trust"><span>True Solar Time corrected</span><span class="dot"></span><span>English PDF</span><span class="dot"></span><span>No sign-up</span></p>
+  </section>
+
+  <!-- PROOF — verified reviews · AI disclosure · live True Solar Time demo · real free-sample pages (tabbed to keep the page short) -->
+  <section class="card proof" id="trust" aria-labelledby="trustTitle">
+    <div class="sec-head">
+      <span class="sec-num" aria-hidden="true">★</span>
+      <h2 id="trustTitle">Proof, in the open</h2>
+      <span class="rule"></span>
+    </div>
+    <p class="proof-lede">We're a new one-person studio, so there are no walls of testimonials yet. Here is what actually exists today: two verified five-star reviews from Gumroad buyers, how the writing is actually made, a live True Solar Time demo running on the same engine as the calculator above, and real pages from the free 21-page sample report.</p>
+
+    <!-- proof topic tabs: one block visible at a time, all four kept in full -->
+    <div class="tr-tabs" role="tablist" aria-label="Proof topics">
+      <button type="button" class="tr-tab" role="tab" id="trTab0" aria-controls="trPanel0" aria-selected="true" tabindex="0">
+        <span class="tr-n" aria-hidden="true">01</span><span class="tr-t"><span class="tr-l">Reviews</span><span class="tr-x">2 five-star buyers</span></span>
+      </button>
+      <button type="button" class="tr-tab" role="tab" id="trTab1" aria-controls="trPanel1" aria-selected="false" tabindex="-1">
+        <span class="tr-n" aria-hidden="true">02</span><span class="tr-t"><span class="tr-l">AI rules</span><span class="tr-x">How it is written</span></span>
+      </button>
+      <button type="button" class="tr-tab" role="tab" id="trTab2" aria-controls="trPanel2" aria-selected="false" tabindex="-1">
+        <span class="tr-n" aria-hidden="true">03</span><span class="tr-t"><span class="tr-l">Live demo</span><span class="tr-x">True solar time</span></span>
+      </button>
+      <button type="button" class="tr-tab" role="tab" id="trTab3" aria-controls="trPanel3" aria-selected="false" tabindex="-1">
+        <span class="tr-n" aria-hidden="true">04</span><span class="tr-t"><span class="tr-l">Sample pages</span><span class="tr-x">21 free pages</span></span>
+      </button>
+    </div>
+
+    <div class="tr-panel" id="trPanel0" role="tabpanel" aria-labelledby="trTab0" tabindex="0">
+    <!-- 01 · verified reviews -->
+    <div class="proof-block">
+      <p class="sub-k">01 · Verified reviews</p>
+      <div class="rv-grid">
+        <figure class="rv">
+          <div class="rv-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>“I was genuinely impressed by how detailed and accurate the reading was. I didn’t expect to receive this much information for such a reasonable price. The interpretation was clear, insightful, and surprisingly relevant to my personal situation. Everything was beautifully organized in a well-designed PDF that was easy to follow. Definitely worth it, and I’m very happy with my purchase!”</blockquote>
+          <figcaption><b>Buyer #1</b><span>Verified Gumroad review</span></figcaption>
+        </figure>
+        <figure class="rv">
+          <div class="rv-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>“Very good and informative”</blockquote>
+          <figcaption><b>Buyer #2</b><span>Verified Gumroad review</span></figcaption>
+        </figure>
+      </div>
+      <p class="rv-note">That is the full review history so far: two reviews on Gumroad, both five stars, both from buyers of the 2027 Mini Report. Both are quoted verbatim — only the quotation marks were added.</p>
+    </div>
+    </div>
+
+    <div class="tr-panel" id="trPanel1" role="tabpanel" aria-labelledby="trTab1" tabindex="0" hidden>
+    <!-- 02 · AI disclosure and the human-made rules -->
+    <div class="proof-block">
+      <p class="sub-k">02 · How the writing is made</p>
+      <h3 class="sub-h">Yes, AI writes it. The rules are human-made.</h3>
+      <p class="sub-p">The rules, the prompt, the structure and the quality checks are designed by a person — the prose is drafted inside them with AI writing tools, and we say so plainly. The difference is not how long a report is; it is what governs the text.</p>
+      <div class="ai-wrap">
+        <table class="ai-table" aria-label="Uncontrolled AI report compared with the True Solar Saju report">
+          <thead>
+            <tr>
+              <td class="at-corner" aria-hidden="true"></td>
+              <th scope="col">Uncontrolled AI report<span>40–70 pages · no rules</span></th>
+              <th scope="col" class="at-us">True Solar Saju report<span>~20 pages · human-designed control</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">What governs the text</th>
+              <td data-col="Uncontrolled AI report · 40–70 pages">Whatever the model generates next — no rules, no checklist</td>
+              <td data-col="True Solar Saju report · ~20 pages" class="at-us">Rules, prompt, structure and quality checks designed by a human</td>
+            </tr>
+            <tr>
+              <th scope="row">What you actually read</th>
+              <td data-col="Uncontrolled AI report · 40–70 pages">Long, but the same lines repeat for every person</td>
+              <td data-col="True Solar Saju report · ~20 pages" class="at-us">Your True Solar Time chart, your question, the months you are reading about</td>
+            </tr>
+            <tr>
+              <th scope="row">Before it is sent to you</th>
+              <td data-col="Uncontrolled AI report · 40–70 pages">No defined check</td>
+              <td data-col="True Solar Saju report · ~20 pages" class="at-us">Held back unless the quality checks pass against the computed chart</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="ai-note">How it is written: charts, pillars and timings are computed in code; the written reading is drafted with AI writing tools under the studio's direction and checked against the computed chart before it is sent. For entertainment and reflection only — not medical, legal, financial or psychological advice.</p>
+    </div>
+    </div>
+
+    <div class="tr-panel" id="trPanel2" role="tabpanel" aria-labelledby="trTab2" tabindex="0" hidden>
+    <!-- 03 · live true solar time demo (calls the CORE compute() used by the calculator) -->
+    <div class="proof-block">
+      <p class="sub-k">03 · The correction, live</p>
+      <h3 class="sub-h">See the sun move the hour pillar</h3>
+      <p class="sub-p">Your clock follows a time zone's standard meridian, not the sun at your birthplace. The calculator corrects for the difference at 4 minutes per degree — plus −60 minutes when daylight saving was in effect. Change the city, date or time and watch the hour pillar move; this demo runs the same engine as the calculator above.</p>
+      <div class="demo">
+        <div class="demo-form">
+          <div class="fields">
+            <div class="field full">
+              <label class="lbl" for="tsCity">Birth city</label>
+              <select id="tsCity"></select>
+            </div>
+            <div class="field">
+              <label class="lbl" for="tsDate">Date</label>
+              <input type="date" id="tsDate" min="1900-01-01" max="2100-12-31" value="1995-05-14">
+            </div>
+            <div class="field">
+              <label class="lbl" for="tsTime">Clock time</label>
+              <input type="time" id="tsTime" value="07:12">
+            </div>
+          </div>
+          <p class="demo-hint">Default: Seoul at 07:12 — the sun runs about 32 minutes behind the clock, so the hour moves from 辰 (Dragon) to 卯 (Rabbit).</p>
+        </div>
+        <div class="demo-out" aria-live="polite">
+          <div class="tst-top">
+            <div class="tst-time demo-time" id="tsTst">06:40</div>
+            <div class="shift-badge" id="tsShift">−32 min</div>
+          </div>
+          <p class="demo-day" id="tsDay" hidden></p>
+          <div class="breakdown" id="tsBreak"></div>
+          <div class="demo-pillars">
+            <div class="dp-col">
+              <span class="k">Clock-hour pillar</span>
+              <span class="v" id="tsClockHour">庚辰</span>
+              <span class="s" id="tsClockBranch">辰 · Dragon</span>
+            </div>
+            <span class="dp-arrow" aria-hidden="true">→</span>
+            <div class="dp-col sun">
+              <span class="k">True-solar hour pillar</span>
+              <span class="v" id="tsSunHour">己卯</span>
+              <span class="s" id="tsSunBranch">卯 · Rabbit</span>
+            </div>
+          </div>
+          <div class="verdict" id="tsVerdict">Clock time points to the <b>庚辰</b> hour (辰 Dragon); true solar time lands in the <b>己卯</b> hour (卯 Rabbit) — a different hour pillar.</div>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <div class="tr-panel" id="trPanel3" role="tabpanel" aria-labelledby="trTab3" tabindex="0" hidden>
+    <!-- 04 · real pages from the free 21-page sample -->
+    <div class="proof-block">
+      <p class="sub-k">04 · Inside the free 21-page sample</p>
+      <h3 class="sub-h">Read it before you buy anything</h3>
+      <p class="sub-p">Every tab below is a real page from the free sample PDF on Gumroad — a complete example reading for a sample chart (Avery Lin, Toronto). Every page carries the SAMPLE watermark.</p>
+      <div class="pv-head">
+        <div class="pv-tabs" role="tablist" aria-label="Free sample pages">
+          <button type="button" class="pv-tab" role="tab" id="pvTab0" aria-controls="pvPanel0" aria-selected="true">Cover</button>
+          <button type="button" class="pv-tab" role="tab" id="pvTab1" aria-controls="pvPanel1" aria-selected="false" tabindex="-1">Four Pillars</button>
+          <button type="button" class="pv-tab" role="tab" id="pvTab2" aria-controls="pvPanel2" aria-selected="false" tabindex="-1">2027 at a glance</button>
+          <button type="button" class="pv-tab" role="tab" id="pvTab3" aria-controls="pvPanel3" aria-selected="false" tabindex="-1">Monthly roadmap</button>
+          <button type="button" class="pv-tab" role="tab" id="pvTab4" aria-controls="pvPanel4" aria-selected="false" tabindex="-1">30-day checklist</button>
+        </div>
+        <button type="button" class="pv-notes-btn" id="pvNotesBtn" aria-pressed="false">Page notes</button>
+      </div>
+      <div class="pv-panels">
+        <figure class="pv-panel" id="pvPanel0" role="tabpanel" aria-labelledby="pvTab0">
+          <div class="pv-img"><img src="/trust/sample-cover.webp" width="900" height="1274" loading="lazy" decoding="async" alt="Free sample page 1: cover of the Personalized Saju Strategy Report, prepared for Avery Lin"></div>
+          <figcaption class="pv-side">
+            <p class="pv-k">Page 1 of 21</p>
+            <h4>Cover</h4>
+            <p class="pv-d">A complete 21-page example report for a fictional sample chart — Avery Lin of Toronto — covering Dec 2026 to Nov 2027.</p>
+            <p class="pv-ann" hidden><b>Note:</b> the sample chart is invented, not a customer's birth data.</p>
+          </figcaption>
+        </figure>
+        <figure class="pv-panel" id="pvPanel1" role="tabpanel" aria-labelledby="pvTab1" hidden>
+          <div class="pv-img"><img src="/trust/sample-four-pillars.webp" width="900" height="1274" loading="lazy" decoding="async" alt="Free sample page 2: Your Four Pillars chart with Day Master Jia Wood and the True Solar Time correction bar"></div>
+          <figcaption class="pv-side">
+            <p class="pv-k">Page 2 of 21</p>
+            <h4>Your Four Pillars</h4>
+            <p class="pv-d">The natal chart and five-element balance — with the True Solar Time bar: clock 10:40 became 09:22 (−78 min at Toronto, with daylight saving).</p>
+            <p class="pv-ann" hidden><b>Note:</b> this is the same longitude and daylight-saving correction the calculator above applies to your own chart.</p>
+          </figcaption>
+        </figure>
+        <figure class="pv-panel" id="pvPanel2" role="tabpanel" aria-labelledby="pvTab2" hidden>
+          <div class="pv-img"><img src="/trust/sample-year-timing.webp" width="900" height="1274" loading="lazy" decoding="async" alt="Free sample page 3: Strategy and Timing — your year at a glance with twelve month pillars in four quarters"></div>
+          <figcaption class="pv-side">
+            <p class="pv-k">Page 3 of 21</p>
+            <h4>2027 at a glance</h4>
+            <p class="pv-d">The year ahead in four quarters: all twelve month pillars from Dec 2026 to Nov 2027, with the 10-year luck cycle behind them.</p>
+            <p class="pv-ann" hidden><b>Note:</b> each month starts at its solar term, not on the 1st of the month.</p>
+          </figcaption>
+        </figure>
+        <figure class="pv-panel" id="pvPanel3" role="tabpanel" aria-labelledby="pvTab3" hidden>
+          <div class="pv-img"><img src="/trust/sample-monthly-roadmap.webp" width="900" height="1274" loading="lazy" decoding="async" alt="Free sample page 13: 12-Month Timing Roadmap with a theme and tactical actions for each month"></div>
+          <figcaption class="pv-side">
+            <p class="pv-k">Page 13 of 21</p>
+            <h4>12-month timing roadmap</h4>
+            <p class="pv-d">One block per month: its pillar, its theme, a career-and-wealth action, a relationship note and a tactical move.</p>
+            <p class="pv-ann" hidden><b>Note:</b> the same 12 months as the p.3 summary — with the action behind each one.</p>
+          </figcaption>
+        </figure>
+        <figure class="pv-panel" id="pvPanel4" role="tabpanel" aria-labelledby="pvTab4" hidden>
+          <div class="pv-img"><img src="/trust/sample-30-day-checklist.webp" width="900" height="1274" loading="lazy" decoding="async" alt="Free sample page 21: 30-Day Execution Checklist with dated steps from day 1 to day 30"></div>
+          <figcaption class="pv-side">
+            <p class="pv-k">Page 21 of 21</p>
+            <h4>30-day execution checklist</h4>
+            <p class="pv-d">The report closes with dated steps from day 1 to day 30, sized to fit a normal working week.</p>
+            <p class="pv-ann" hidden><b>Note:</b> the last page of the sample — work it in order.</p>
+          </figcaption>
+        </figure>
+      </div>
+      <p class="pv-cta"><a data-gc="cta_click_sample_21" href="https://truesolarsaju.gumroad.com/l/true-solar-saju-preview?utm_source=calculator&amp;utm_medium=trust&amp;utm_campaign=sample" target="_blank" rel="noopener">Read the full 21-page free sample on Gumroad&nbsp;→</a></p>
+      <p class="pv-fine">Free PDF · 21 pages · fictional sample chart (Avery Lin, Toronto)</p>
+    </div>
+    </div>
   </section>
 
   <section class="card" aria-label="Method">
@@ -2592,7 +2900,7 @@ if (typeof module !== 'undefined') module.exports = { compute:compute, STEMS:STE
   }
   if (sticky && 'IntersectionObserver' in window){
     var watchRes = ['secDm', 'secY27', 'secTst'].map($).concat([].slice.call(document.querySelectorAll('.ord-pil, .ord-el')));
-    var watchBlock = [$('secCta'), $('couple'), $('y27Cta')];
+    var watchBlock = [$('secCta'), $('couple'), $('y27Cta'), $('pricing')];
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(en){
         var kind = watchBlock.indexOf(en.target) >= 0 ? 'block' : 'res';
@@ -2931,6 +3239,32 @@ if (typeof module !== 'undefined') module.exports = { compute:compute, STEMS:STE
       [].slice.call(document.querySelectorAll('.pv-ann')).forEach(function(el){ el.hidden = !on; });
     });
   }
+
+  /* ---- trust topic tabs: Reviews / AI rules / Live demo / Sample pages ---- */
+  var trTabs = [].slice.call(document.querySelectorAll('.tr-tab'));
+  var trPanels = [].slice.call(document.querySelectorAll('.tr-panel'));
+  function selectTr(i){
+    trTabs.forEach(function(t, k){
+      var on = (k === i);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      if (trPanels[k]) trPanels[k].hidden = !on;
+    });
+  }
+  trTabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ selectTr(i); });
+    t.addEventListener('keydown', function(e){
+      var n = null;
+      if (e.key === 'ArrowRight') n = (i + 1) % trTabs.length;
+      else if (e.key === 'ArrowLeft') n = (i - 1 + trTabs.length) % trTabs.length;
+      else if (e.key === 'Home') n = 0;
+      else if (e.key === 'End') n = trTabs.length - 1;
+      if (n === null) return;
+      e.preventDefault();
+      selectTr(n); trTabs[n].focus();
+    });
+  });
+  if (trTabs.length) selectTr(0);
 
   /* warm the hidden sample pages after the page settles, so tab clicks are instant */
   var preload = function(){
