@@ -3078,6 +3078,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = CELEB_MATC
     var link = $('matchChartLink');
     link.href = '/charts/' + p.slug + '/';
     link.textContent = 'See ' + p.name + '\u2019s full chart \u2192';
+    var poolEl = document.querySelector('.match-pool');
+    if (poolEl) poolEl.textContent = 'Matched against our current ' + CELEB_MATCH.people.length + ' verified celebrity chart files — new charts are added every week.';
     clearTimeout(matchShareTimer);
     matchShareTimer = setTimeout(function(){ buildMatchImage().catch(function(){}); }, 450);
   }
@@ -3183,7 +3185,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = CELEB_MATC
     /* honest pool line + disclaimer */
     x.textAlign = 'center';
     x.fillStyle = '#A9B4C8'; x.font = '400 19px ' + SANS;
-    wrapLines(x, 'Matched against our current 10 verified celebrity chart files — new charts are added every week.', W - 200)
+    wrapLines(x, 'Matched against our current ' + CELEB_MATCH.people.length + ' verified celebrity chart files — new charts are added every week.', W - 200)
       .slice(0, 2).forEach(function(l, i){ x.fillText(l, W / 2, 1092 + i * 26); });
     x.fillStyle = '#7F8AA0'; x.font = '400 15.5px ' + SANS;
     wrapLines(x, 'Entertainment and pattern comparison only, from public birth charts. Not affiliated with, endorsed by, or a prediction about the person named.', W - 180)
