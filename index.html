@@ -38,7 +38,7 @@
     --navy:#0D1526; --navy-2:#131F38; --navy-3:#0A101C;
     --gold:#D4AF37; --gold-2:#E9D29A; --gold-3:#B08D25;
     --line:rgba(212,175,55,.22); --line-soft:rgba(212,175,55,.12);
-    --ink:#EDF1F8; --muted:#95A2B9; --muted-2:#8A97AE;
+    --ink:#F2ECDD; --muted:#B3AFC6; --muted-2:#9894AF;
     --wood:#3F9C5E; --fire:#C8402F; --earth:#BE8C15; --metal:#66788F; --water:#2E6FD0;
     --display:'Bodoni Moda', 'Hahmlet', Georgia, serif;
     --cjk:'Hahmlet', 'Bodoni Moda', serif;
@@ -56,7 +56,7 @@
     color:var(--ink);
     font-family:var(--sans);
     font-size:16px;
-    line-height:1.62;
+    line-height:1.66;
     -webkit-font-smoothing:antialiased;
     overflow-x:hidden;
   }
@@ -87,8 +87,8 @@
     background:linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.012));
     border:1px solid var(--line);
     border-radius:18px;
-    padding:20px 18px;
-    margin:0 0 18px;
+    padding:24px 20px;
+    margin:0 0 20px;
   }
   .card::before{
     content:"";position:absolute;left:16px;right:16px;top:0;height:1px;
@@ -242,7 +242,7 @@
   .fact{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
     border:1px solid rgba(255,255,255,.13);border-radius:6px;padding:5px 9px;color:var(--muted)}
   .fact b{color:var(--ink);font-weight:600}
-  .insight{margin:0;font-size:15px;line-height:1.72;color:#DFE6F2}
+  .insight{margin:0;font-size:15px;line-height:1.72;color:#E9E3D4}
   .insight::first-letter{
     font-family:var(--display);font-size:2.1em;float:left;line-height:.86;
     padding:4px 8px 0 0;color:var(--gold-2)
@@ -283,8 +283,8 @@
     display:inline-block;margin-top:14px;text-decoration:none;font-size:13px;
     color:var(--gold-2);border-bottom:1px solid rgba(212,175,55,.45);padding-bottom:2px
   }
-  .tiny{font-size:10.5px;color:var(--muted-2);margin:14px 0 0;letter-spacing:.03em}
-  p.tiny{font-size:10.5px;color:var(--muted-2);margin:14px 0 0;letter-spacing:.03em;max-width:none}
+  .tiny{font-size:11px;color:var(--muted-2);margin:14px 0 0;letter-spacing:.03em}
+  p.tiny{font-size:11px;color:var(--muted-2);margin:14px 0 0;letter-spacing:.03em;max-width:none}
 
   /* ---------- top announcement strip · Launch offer (ends Dec 31) — temporary ---------- */
   .launch-strip{position:relative;z-index:2;display:block;width:100%;
@@ -340,7 +340,7 @@
     padding:8px 9px;background:rgba(10,16,28,.42)}
   .parts-list .pnum{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;
     color:var(--gold);margin-bottom:3px}
-  .parts-list .pname{display:block;font-size:10.5px;line-height:1.36;color:#D5DDEC}
+  .parts-list .pname{display:block;font-size:11px;line-height:1.4;color:#DFD9C9}
   p.trust{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;
     margin:14px 0 0;font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted-2)}
   p.trust .dot{width:3px;height:3px;border-radius:50%;background:rgba(212,175,55,.6);display:inline-block}
@@ -470,7 +470,7 @@
   details summary::-webkit-details-marker{display:none}
   details summary::after{content:" +";color:var(--gold)}
   details[open] summary::after{content:" –"}
-  details .body{font-size:12.5px;color:var(--muted);line-height:1.7;margin-top:10px}
+  details .body{font-size:13px;color:var(--muted);line-height:1.7;margin-top:10px}
   details .body b{color:var(--ink);font-weight:600}
   footer{text-align:center;color:var(--muted-2);font-size:11px;letter-spacing:.06em;margin-top:6px}
   footer .mark{font-family:var(--display);letter-spacing:.2em;color:var(--gold);font-size:11px}
@@ -495,6 +495,7 @@
   .col{min-width:0}
   @media (min-width:760px){
     .wrap{padding-top:40px}
+    .card{padding:28px 26px}
     .dial{max-width:330px}
     .insight{font-size:15.5px}
   }
@@ -584,7 +585,7 @@
   /* ---------- couple chemistry teaser ---------- */
   .couple,.guide{max-width:760px;margin-left:auto;margin-right:auto}
   .couple{scroll-margin-top:14px}
-  .couple-lede{margin:-4px 0 16px;color:var(--muted);font-size:14px}
+  .couple-lede{margin:-4px 0 16px;color:var(--muted);font-size:14.5px}
   .couple-inputs{display:grid;grid-template-columns:1fr;gap:12px;margin:0 0 16px}
   .person{margin:0;min-width:0;border:1px solid rgba(255,255,255,.1);border-radius:13px;
     padding:12px 12px 13px;background:rgba(10,16,28,.35)}
@@ -627,7 +628,7 @@
     border-radius:999px;padding:4px 10px;color:var(--muted)}
   .chem-tags span.hot{border-color:rgba(200,64,47,.6);color:#E39A8E}
   .chem-tags span.glue{border-color:rgba(212,175,55,.55);color:var(--gold-2)}
-  .chem-text{margin:12px 0 0;font-size:14.5px;line-height:1.7;color:#DFE6F2}
+  .chem-text{margin:12px 0 0;font-size:14.5px;line-height:1.7;color:#E9E3D4}
   .chem-text b{color:var(--gold-2);font-weight:600}
   .couple-cta{margin:20px 0 0;padding:18px 16px;border:1px solid rgba(212,175,55,.38);border-radius:14px;
     text-align:center;background:radial-gradient(120% 140% at 50% 0%, rgba(212,175,55,.14), transparent 62%),
@@ -653,7 +654,7 @@
 
   /* ---------- guide & faq ---------- */
   .guide-steps{margin:0 0 6px;padding:0 0 0 20px;display:flex;flex-direction:column;gap:9px}
-  .guide-steps li{font-size:13.5px;line-height:1.6;color:var(--muted)}
+  .guide-steps li{font-size:14px;line-height:1.65;color:var(--muted)}
   .guide-steps li::marker{color:var(--gold);font-family:var(--display)}
   .guide-steps b{color:var(--ink);font-weight:600}
   .faq-h{font-family:var(--display);font-weight:400;font-size:19px;margin:20px 0 6px}
@@ -662,15 +663,15 @@
     line-height:1.4;display:flex;gap:10px;justify-content:space-between;align-items:flex-start}
   .faq details summary::after{content:"+";color:var(--gold);font-size:18px;line-height:1;flex:none}
   .faq details[open] summary::after{content:"–"}
-  .faq details .body p{margin:0;font-size:13.5px}
+  .faq details .body p{margin:0;font-size:14px}
 
   /* ---------- proof section: verified reviews · AI disclosure · live true solar time demo · free-sample pages ---------- */
   .proof{max-width:760px;margin-left:auto;margin-right:auto}
-  .proof-lede{margin:-4px 0 0;color:var(--muted);font-size:14px;line-height:1.62}
+  .proof-lede{margin:-4px 0 0;color:var(--muted);font-size:14px;line-height:1.66}
   .proof-block{margin:22px 0 0;padding:18px 0 0;border-top:1px solid rgba(212,175,55,.2)}
-  .sub-k{margin:0 0 10px;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600}
-  .sub-h{font-family:var(--display);font-weight:400;font-size:clamp(19px,5vw,23px);line-height:1.22;margin:0 0 8px}
-  .sub-p{margin:0 0 14px;color:var(--muted);font-size:13.5px;line-height:1.62}
+  .sub-k{margin:0 0 10px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  .sub-h{font-family:var(--display);font-weight:400;font-size:clamp(20px,5.2vw,24px);line-height:1.22;margin:0 0 8px}
+  .sub-p{margin:0 0 14px;color:var(--muted);font-size:14px;line-height:1.68}
 
   /* 01 · reviews */
   .rv-grid{display:grid;grid-template-columns:1fr;gap:10px}
@@ -679,41 +680,31 @@
   .rv blockquote{margin:10px 0 12px;font-family:var(--display);font-style:italic;font-size:17px;line-height:1.45;color:var(--ink)}
   .rv figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 9px;font-size:10.5px;color:var(--gold-2);letter-spacing:.05em}
   .rv figcaption b{font-family:var(--sans);font-weight:600;color:var(--ink);font-size:12.5px;letter-spacing:.02em}
-  .rv-note{margin:10px 0 0;font-size:11.5px;line-height:1.55;color:var(--muted-2)}
+  .rv-note{margin:10px 0 0;font-size:12px;line-height:1.6;color:var(--muted-2)}
 
-  /* 02 · AI disclosure comparison table */
-  .ai-wrap{margin:14px 0 0;border-radius:13px;border:1px solid rgba(255,255,255,.1);background:rgba(10,16,28,.4);overflow:hidden}
-  .ai-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12.5px;line-height:1.5}
-  .ai-table th,.ai-table td{padding:11px 12px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
-  .ai-table thead th{font-family:var(--sans);font-weight:600;font-size:11.5px;letter-spacing:.02em;color:var(--ink);border-bottom:1px solid rgba(212,175,55,.28);background:rgba(255,255,255,.03)}
-  .ai-table thead th span{display:block;margin-top:2px;font-weight:400;font-size:10.5px;letter-spacing:.03em;color:var(--muted-2)}
-  .ai-table thead th.at-us{color:var(--gold-2);background:rgba(212,175,55,.09)}
-  .ai-table thead th.at-us span{color:var(--gold)}
-  .ai-table thead .at-corner{width:24%}
-  .ai-table tbody th{font-weight:600;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-2);width:24%;border-bottom:1px solid rgba(255,255,255,.07)}
-  .ai-table tbody td{color:var(--muted);border-bottom:1px solid rgba(255,255,255,.07)}
-  .ai-table tbody td.at-us{color:var(--ink);background:rgba(212,175,55,.06)}
-  .ai-table tbody tr:last-child th,.ai-table tbody tr:last-child td{border-bottom:0}
-  .ai-note{margin:11px 0 0;font-size:11.5px;line-height:1.55;color:var(--muted-2)}
-  @media (max-width:599.98px){
-    .ai-wrap{border:0;border-radius:0;background:transparent;overflow:visible}
-    .ai-table,.ai-table tbody,.ai-table tr,.ai-table th,.ai-table td{display:block;width:100%}
-    .ai-table thead{display:none}
-    .ai-table tbody tr{margin:0 0 10px;padding:11px 12px 2px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(10,16,28,.45)}
-    .ai-table tbody tr:last-child{margin-bottom:0}
-    .ai-table tbody th{width:auto;padding:0 0 8px;border-bottom:1px solid rgba(255,255,255,.09);color:var(--gold);font-size:10px;letter-spacing:.14em}
-    .ai-table tbody td{width:auto;padding:9px 0 10px;border-bottom:1px solid rgba(255,255,255,.07);background:none}
-    .ai-table tbody tr td:last-child{border-bottom:0}
-    .ai-table tbody td.at-us{background:none;padding-left:10px;border-left:2px solid var(--gold)}
-    .ai-table tbody td::before{content:attr(data-col);display:block;margin-bottom:2px;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2)}
-    .ai-table tbody td.at-us::before{color:var(--gold)}
-  }
+  /* 02 · AI disclosure — left/right comparison cards (was a stacked table on mobile) */
+  .versus{display:grid;grid-template-columns:1fr;gap:12px;margin:14px 0 0}
+  @media (min-width:620px){ .versus{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px} }
+  .vcol{border-radius:14px;padding:16px 16px 15px;border:1px solid rgba(255,255,255,.12);background:rgba(10,16,28,.45)}
+  .vcol.ours{border-color:rgba(212,175,55,.6);background:linear-gradient(180deg,rgba(212,175,55,.09),rgba(10,16,28,.35))}
+  .vcol h4{margin:0 0 12px;font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.01em;color:var(--muted)}
+  .vcol.ours h4{color:var(--ink)}
+  .vcol h4 span{display:block;font-family:var(--display);font-weight:400;font-size:24px;line-height:1.15;letter-spacing:.01em;margin-top:3px;color:var(--muted-2)}
+  .vcol.ours h4 span{color:var(--gold-2)}
+  .vcol ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .vcol li{position:relative;padding-left:17px;font-size:13px;line-height:1.55;color:var(--muted)}
+  .vcol li b{display:block;margin-bottom:1px;font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2)}
+  .vcol li::before{content:"—";position:absolute;left:0;top:0;color:var(--muted-2);font-size:12px;line-height:1.7}
+  .vcol.ours li{color:var(--ink)}
+  .vcol.ours li::before{content:"✓";color:var(--gold);font-weight:700}
+  .vcol.ours li b{color:var(--gold)}
+  .ai-note{margin:12px 0 0;font-size:12px;line-height:1.62;color:var(--muted)}
   /* 03 · live true solar time demo */
   .demo{display:grid;grid-template-columns:1fr;gap:14px}
   @media (min-width:620px){ .demo{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:18px;align-items:start} }
   .demo-form{min-width:0}
   .demo-form .fields{gap:10px}
-  .demo-hint{margin:10px 0 0;font-size:11px;line-height:1.5;color:var(--muted-2)}
+  .demo-hint{margin:10px 0 0;font-size:11.5px;line-height:1.55;color:var(--muted-2)}
   .demo-out{min-width:0;padding:15px 14px 14px;border-radius:14px;border:1px solid rgba(212,175,55,.25);background:linear-gradient(180deg,rgba(212,175,55,.07),rgba(10,16,28,.35))}
   .demo-out .tst-time{font-size:clamp(38px,9.5vw,50px)}
   .demo-day{margin:4px 0 0;font-size:11px;line-height:1.45;color:var(--muted-2)}
@@ -732,7 +723,7 @@
   /* 04 · free-sample page preview */
   .pv-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:0 0 12px}
   .pv-tabs{display:flex;flex-wrap:wrap;gap:6px}
-  .pv-tab{font-family:var(--sans);font-size:11.5px;letter-spacing:.02em;color:var(--muted);cursor:pointer;padding:7px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:transparent}
+  .pv-tab{font-family:var(--sans);font-size:12px;letter-spacing:.02em;color:var(--muted);cursor:pointer;padding:7px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:transparent}
   .pv-tab:hover{color:var(--gold-2);border-color:rgba(212,175,55,.4)}
   .pv-tab[aria-selected="true"]{color:var(--gold-2);border-color:rgba(212,175,55,.6);background:rgba(212,175,55,.1)}
   .pv-notes-btn{font-family:var(--sans);font-size:11px;letter-spacing:.03em;color:var(--muted);cursor:pointer;padding:6px 11px;border-radius:999px;border:1px dashed rgba(255,255,255,.22);background:transparent}
@@ -743,13 +734,13 @@
   .pv-side{min-width:0;padding-top:2px}
   .pv-k{margin:0;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600}
   .pv-side h4{font-family:var(--display);font-weight:400;font-size:20px;line-height:1.25;margin:4px 0 8px}
-  .pv-d{margin:0;font-size:13px;line-height:1.6;color:var(--muted)}
+  .pv-d{margin:0;font-size:13.5px;line-height:1.62;color:var(--muted)}
   .pv-ann{margin:10px 0 0;padding:8px 10px;border-left:2px solid var(--gold);background:linear-gradient(90deg,rgba(212,175,55,.09),transparent 70%);font-size:12px;line-height:1.55;color:var(--muted)}
   .pv-ann b{color:var(--gold-2);font-weight:600}
   .pv-cta{margin:16px 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.08);font-size:13px}
   .pv-cta a{color:var(--gold-2);font-weight:600;text-decoration:underline;text-decoration-color:rgba(233,210,154,.45);text-underline-offset:3px}
   .pv-cta a:hover{text-decoration-color:var(--gold-2)}
-  .pv-fine{margin:5px 0 0;font-size:11px;color:var(--muted-2)}
+  .pv-fine{margin:5px 0 0;font-size:11.5px;color:var(--muted-2)}
   .proof .verdict b{color:var(--gold-2)}
   @media (min-width:600px){
     .rv-grid{grid-template-columns:1fr 1fr}
@@ -803,11 +794,11 @@
 
   /* ---------- free tools hub ---------- */
   .tools,.pricing{max-width:960px;margin-left:auto;margin-right:auto}
-  .tools-lede,.pricing-lede{margin:-6px 0 16px;color:var(--muted);font-size:14px;line-height:1.62}
+  .tools-lede,.pricing-lede{margin:-6px 0 16px;color:var(--muted);font-size:14.5px;line-height:1.66}
   .tool-grid{display:grid;grid-template-columns:1fr;gap:12px}
   @media (min-width:640px){ .tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
   .tool{position:relative;display:flex;flex-direction:column;min-width:0;text-decoration:none;color:inherit;
-    border:1px solid rgba(212,175,55,.24);border-radius:15px;padding:16px 15px 15px;
+    border:1px solid rgba(212,175,55,.24);border-radius:15px;padding:18px 17px 16px;
     background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.015));
     transition:border-color .2s ease,background .2s ease,transform .2s ease}
   a.tool:hover{border-color:rgba(212,175,55,.62);background:rgba(212,175,55,.075);transform:translateY(-1px)}
@@ -817,8 +808,8 @@
     border:1px solid rgba(212,175,55,.5);color:var(--gold-2);font-size:14px;line-height:1;
     background:radial-gradient(circle at 50% 40%, rgba(212,175,55,.18), transparent 70%)}
   .tool-k{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600}
-  .tool-n{display:block;font-family:var(--display);font-size:21px;line-height:1.2;color:var(--ink);margin:0 0 6px}
-  .tool-d{display:block;font-size:13px;line-height:1.55;color:var(--muted);margin:0 0 14px}
+  .tool-n{display:block;font-family:var(--display);font-size:22px;line-height:1.2;color:var(--ink);margin:0 0 6px}
+  .tool-d{display:block;font-size:13.5px;line-height:1.6;color:var(--muted);margin:0 0 15px}
   .tool-go{display:inline-flex;align-items:center;gap:5px;margin-top:auto;align-self:flex-start;
     font-size:12.5px;font-weight:600;letter-spacing:.02em;color:var(--gold-2);text-decoration:none}
   a.tool .tool-go{padding-bottom:2px;border-bottom:1px solid rgba(212,175,55,.45)}
@@ -828,103 +819,88 @@
   .chart-chips li{min-width:0}
   .chart-chips a{display:inline-flex;align-items:baseline;gap:5px;text-decoration:none;white-space:nowrap;
     border:1px solid rgba(255,255,255,.13);border-radius:999px;padding:5px 10px;background:rgba(10,16,28,.4);
-    color:var(--ink);font-size:11.5px;line-height:1.3;transition:border-color .15s ease,background .15s ease}
+    color:var(--ink);font-size:12px;line-height:1.3;transition:border-color .15s ease,background .15s ease}
   .chart-chips a:hover{border-color:rgba(212,175,55,.6);background:rgba(212,175,55,.09)}
-  .chart-chips b{font-weight:600;font-size:11.5px;color:var(--ink)}
-  .chart-chips span{font-size:10px;letter-spacing:.02em;color:var(--muted-2)}
+  .chart-chips b{font-weight:600;font-size:12px;color:var(--ink)}
+  .chart-chips span{font-size:10.5px;letter-spacing:.02em;color:var(--muted-2)}
   @media (prefers-reduced-motion:reduce){ a.tool{transition:none} a.tool:hover{transform:none} }
 
   /* ---------- pricing ---------- */
-  .pricing-offer{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:-4px 0 16px;padding:10px 12px;
-    border:1px solid rgba(212,175,55,.32);border-radius:12px;background:rgba(212,175,55,.06);
-    font-size:12px;line-height:1.5;color:var(--muted);max-width:none}
-  .pricing-offer .po-k{flex:none;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600}
-  .pricing-offer .po-t{min-width:0}
-  .pricing-offer code,.plan-code{font-family:var(--sans);font-size:10.5px;letter-spacing:.08em;font-weight:600;
-    color:var(--gold-2);border:1px solid rgba(212,175,55,.45);border-radius:6px;padding:1px 6px;white-space:nowrap;background:rgba(10,16,28,.35)}
-  .price-grid{display:grid;grid-template-columns:1fr;gap:12px;margin:0 0 2px}
-  @media (min-width:760px){ .price-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch} }
+  .price-grid{display:grid;grid-template-columns:1fr;gap:14px;margin:0 0 2px}
+  @media (min-width:760px){ .price-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:16px} }
   .plan{position:relative;display:flex;flex-direction:column;min-width:0;
-    border:1px solid rgba(212,175,55,.22);border-radius:16px;padding:16px 15px 15px;
-    background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.012))}
+    border:1px solid rgba(212,175,55,.22);border-radius:18px;padding:20px 18px 18px;
+    background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.014))}
   .plan-hero{border-color:rgba(212,175,55,.62);
     background:radial-gradient(120% 90% at 50% 0%, rgba(212,175,55,.18), transparent 62%),
       linear-gradient(180deg,rgba(212,175,55,.08),rgba(255,255,255,.015));
     box-shadow:0 14px 34px rgba(0,0,0,.32)}
-  .plan-flag{align-self:flex-start;margin:0 0 10px;padding:4px 10px;border-radius:999px;
-    font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;font-weight:600;color:#0B1220;
+  .plan-flag{align-self:flex-start;margin:0 0 12px;padding:4px 11px;border-radius:999px;
+    font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-weight:600;color:#0B1220;
     background:linear-gradient(180deg,#E6C973,#C9A02F);box-shadow:0 4px 12px rgba(212,175,55,.24)}
-  .plan-k{align-self:flex-start;margin:0 0 10px;padding:4px 0;font-size:9.5px;letter-spacing:.16em;
+  .plan-k{align-self:flex-start;margin:0 0 12px;padding:4px 0;font-size:10px;letter-spacing:.16em;
     text-transform:uppercase;font-weight:600;color:var(--muted-2)}
-  .plan-n{font-family:var(--display);font-weight:400;font-size:clamp(19px,5vw,22px);line-height:1.22;margin:0 0 6px;color:var(--ink)}
-  .plan-d{font-size:12.5px;line-height:1.55;color:var(--muted);margin:0 0 13px}
-  .plan-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 7px;margin:0 0 4px;
+  .plan-n{font-family:var(--display);font-weight:400;font-size:clamp(21px,5.2vw,23px);line-height:1.22;margin:0 0 7px;color:var(--ink)}
+  .plan-d{font-size:13.5px;line-height:1.6;color:var(--muted);margin:0 0 16px}
+  .plan-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 9px;margin:0 0 5px;
     font-family:var(--display);line-height:1}
-  .plan-price s{font-size:16px;color:var(--muted-2);text-decoration-thickness:1px}
-  .plan-arr{font-size:15px;color:var(--gold)}
-  .plan-price b{font-weight:400;font-size:34px;color:var(--gold-2);letter-spacing:-.01em}
-  .plan-hero .plan-price b{font-size:40px}
-  .plan-code{margin-left:auto;align-self:center}
-  .plan-meta{margin:0 0 10px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-2)}
-  .plan-feats{list-style:none;margin:0 0 16px;padding:11px 0 0;border-top:1px solid rgba(255,255,255,.08);
-    display:flex;flex-direction:column;gap:7px}
-  .plan-feats li{position:relative;padding-left:15px;font-size:12.5px;line-height:1.5;color:var(--muted)}
-  .plan-feats li::before{content:"✓";position:absolute;left:0;top:0;color:var(--gold);font-size:10px;line-height:1.9}
-  .plan-btn{width:100%;margin-top:auto;text-align:center;font-size:13px;padding:12px 12px}
+  .plan-price b{font-weight:400;font-size:38px;color:var(--gold-2);letter-spacing:-.01em}
+  .plan-hero .plan-price b{font-size:44px}
+  .plan-price s{font-size:18px;color:var(--muted-2);text-decoration-thickness:1px}
+  .plan-off{font-family:var(--sans);align-self:center;margin-left:auto;font-size:10.5px;font-weight:700;letter-spacing:.08em;
+    color:#F08A76;background:rgba(200,64,47,.18);border:1px solid rgba(200,64,47,.35);border-radius:999px;padding:3px 9px;white-space:nowrap}
+  .plan-meta{margin:0 0 14px;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-2)}
+  .plan-feats{list-style:none;margin:0 0 18px;padding:14px 0 0;border-top:1px solid rgba(255,255,255,.09);
+    display:flex;flex-direction:column;gap:8px}
+  .plan-feats li{position:relative;padding-left:17px;font-size:13.5px;line-height:1.55;color:var(--muted)}
+  .plan-feats li::before{content:"✓";position:absolute;left:0;top:0;color:var(--gold);font-size:12px;line-height:1.75}
+  .plan-btn{width:100%;margin-top:auto;text-align:center;font-size:14px;padding:13px 12px;border-radius:12px}
   .btn-sec{display:block;text-decoration:none;border-radius:12px;font-weight:600;letter-spacing:.02em;line-height:1.35;
     color:var(--gold-2);border:1px solid rgba(212,175,55,.55);background:rgba(212,175,55,.06)}
   .btn-sec:hover{background:rgba(212,175,55,.13);border-color:var(--gold)}
-  .btn-sec s{font-size:.85em;color:var(--muted-2);text-decoration-thickness:1px;margin-right:2px}
-  .plan-btn s{font-size:.85em;color:var(--muted-2);text-decoration-thickness:1px;margin:0 1px}
-  .plan-note{margin:9px 0 0;font-size:10px;letter-spacing:.03em;color:var(--muted-2);line-height:1.5}
-  .pricing .sample-link{margin-top:16px}
-  .pricing .trust-line{margin:12px 0 0;text-align:center;font-size:9.5px;letter-spacing:.025em;text-transform:uppercase;color:var(--muted-2);line-height:1.6;text-wrap:balance}
+  .pricing .sample-link{margin-top:18px}
+  .pricing .trust-line{margin:12px 0 0;text-align:center;font-size:10.5px;letter-spacing:.025em;text-transform:uppercase;color:var(--muted-2);line-height:1.6;text-wrap:balance}
 
   /* ---------- trust section: topic tabs (reviews · AI rules · live demo · sample pages) ---------- */
   .tr-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:18px 0 0}
-  @media (min-width:640px){ .tr-tabs{grid-template-columns:repeat(4,minmax(0,1fr))} }
-  .tr-tab{display:flex;align-items:center;gap:9px;min-width:0;min-height:52px;padding:9px 11px;text-align:left;cursor:pointer;
-    font-family:var(--sans);color:var(--muted);background:rgba(255,255,255,.03);
-    border:1px solid rgba(255,255,255,.12);border-radius:12px;
-    transition:border-color .15s ease,background .15s ease,color .15s ease}
-  .tr-tab:hover{border-color:rgba(212,175,55,.45);color:var(--ink)}
-  .tr-tab[aria-selected="true"]{color:var(--ink);border-color:rgba(212,175,55,.65);
-    background:linear-gradient(180deg,rgba(212,175,55,.17),rgba(212,175,55,.05));
-    box-shadow:inset 0 0 0 1px rgba(212,175,55,.16)}
-  .tr-n{flex:none;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;
-    border-radius:50%;border:1px solid var(--line);color:var(--gold);font-family:var(--display);font-size:12px;
-    letter-spacing:.04em;font-variant-numeric:lining-nums}
-  .tr-tab[aria-selected="true"] .tr-n{background:var(--gold);border-color:var(--gold);color:#0B1220}
-  .tr-t{display:flex;flex-direction:column;min-width:0;line-height:1.2}
-  .tr-l{font-size:12.5px;font-weight:600;letter-spacing:.01em;color:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .tr-x{font-size:10px;color:var(--muted-2);letter-spacing:.02em;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .tr-tab[aria-selected="true"] .tr-x{color:var(--gold)}
+  @media (min-width:640px){ .tr-tabs{display:flex;flex-wrap:wrap;gap:9px} }
+  .tr-tab{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:46px;padding:9px 16px;
+    text-align:center;cursor:pointer;font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.01em;
+    color:var(--muted);background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.14);border-radius:999px;
+    transition:border-color .15s ease,background .15s ease,color .15s ease,box-shadow .15s ease}
+  .tr-tab:hover{border-color:rgba(212,175,55,.55);color:var(--ink)}
+  .tr-tab[aria-selected="true"]{color:#0B1220;border-color:var(--gold);
+    background:linear-gradient(180deg,#E9D29A,#D4AF37);box-shadow:0 4px 14px rgba(212,175,55,.22)}
+  .tr-n{flex:none;font-family:var(--display);font-size:13px;font-weight:600;letter-spacing:.05em;
+    font-variant-numeric:lining-nums;color:var(--gold)}
+  .tr-tab[aria-selected="true"] .tr-n{color:#1A1405}
+  .tr-l{font-size:13px;font-weight:600;letter-spacing:.01em;color:inherit;white-space:nowrap}
   .tr-panel{margin:0;padding:0}
   .tr-panel:focus-visible{outline:2px solid var(--gold-2);outline-offset:4px;border-radius:8px}
   .tr-panel .proof-block{margin-top:16px;padding-top:0;border-top:0}
-  @media (max-width:400px){ .tr-x{display:none} .tr-tab{min-height:48px} }
+  @media (max-width:400px){ .tr-tab{padding:9px 10px;min-height:46px;gap:6px} }
   @media (max-width:479px){
     .chart-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
     .chart-chips a{width:100%;justify-content:space-between;padding:4px 9px}
     .chart-chips span{display:none}
     .chart-chips b{overflow:hidden;text-overflow:ellipsis;font-size:11px}
-    .tool{padding:12px 13px 12px}
-    .tool-n{font-size:18px;margin-bottom:4px}
-    .tool-d{font-size:12px;margin-bottom:10px}
-    .tool-top{margin-bottom:8px}
-    .tools-lede,.pricing-lede{font-size:13px;margin-bottom:12px}
-    .price-grid{gap:10px}
-    .plan{padding:12px 13px 12px}
-    .plan-hero .plan-price b{font-size:34px}
-    .plan-price b{font-size:29px}
-    .plan-n{font-size:18.5px}
-    .plan-d{display:none}
-    .plan-feats{gap:5px;margin-bottom:12px;padding-top:9px}
-    .plan-note{font-size:9.5px;margin-top:7px}
-    .pricing-offer{padding:8px 10px;font-size:11.5px}
-    .proof-lede{font-size:13px}
-    .rv{padding:12px 13px 12px}
-    .rv blockquote{font-size:15.5px;margin:8px 0 10px}
+    .tool{padding:14px 14px 13px}
+    .tool-n{font-size:19px;margin-bottom:4px}
+    .tool-d{font-size:12.5px;margin-bottom:11px}
+    .tool-top{margin-bottom:9px}
+    .tools-lede,.pricing-lede{font-size:13.5px;margin-bottom:12px}
+    .price-grid{gap:12px}
+    .plan{padding:16px 15px 15px}
+    .plan-hero .plan-price b{font-size:40px}
+    .plan-price b{font-size:34px}
+    .plan-price s{font-size:16px}
+    .plan-n{font-size:20px}
+    .plan-d{font-size:13px;margin-bottom:13px}
+    .plan-meta{font-size:11px}
+    .plan-feats{gap:6px;margin-bottom:14px;padding-top:11px}
+    .proof-lede{font-size:13.5px}
+    .rv{padding:14px 14px 13px}
+    .rv blockquote{font-size:16px;margin:9px 0 11px}
   }
 </style>
 <script type="application/ld+json">
@@ -1489,50 +1465,46 @@
       <h2 id="pricingTitle">Reports &amp; Pricing</h2>
       <span class="rule"></span>
     </div>
-    <p class="pricing-lede">Three English PDF reports on your True Solar Time chart — same engine as the calculator above, emailed to you.</p>
-    <p class="pricing-offer"><span class="po-k">Launch offer · ends Dec 31</span><span class="po-t">Codes already applied in every button: <code>FIRST10</code> for the 2027 Mini, <code>LAUNCH75</code> for Full &amp; Couple.</span></p>
+    <p class="pricing-lede">Three English PDF reports on your True Solar Time chart — same engine as the calculator above, PDF emailed <span class="nw">usually within 10 min</span> (up to 24h). Launch offer ends Dec 31; codes apply automatically in every button.</p>
     <div class="price-grid">
       <article class="plan plan-hero" aria-labelledby="planMini">
         <p class="plan-flag">Start here · Most popular</p>
         <h3 class="plan-n" id="planMini">2027 Red Goat Year Mini</h3>
         <p class="plan-d">2027 is weeks away. Read your Red Goat year month by month.</p>
-        <p class="plan-price"><s>$9</s><span class="plan-arr" aria-hidden="true">→</span><b>$1</b><span class="plan-code">FIRST10</span></p>
+        <p class="plan-price"><b>$1</b><s>$9</s><span class="plan-off">89% OFF</span></p>
         <p class="plan-meta">8–10 pages · English PDF</p>
         <ul class="plan-feats">
           <li>All 12 months of 2027, month by month</li>
           <li>Best move + one caution for each month</li>
           <li>PDF emailed usually within 10 min (up to 24h)</li>
         </ul>
-        <a class="btn plan-btn" data-gc="cta_click_mini_9" href="https://truesolarsaju.gumroad.com/l/2027-saju-mini/FIRST10?utm_source=calculator&amp;utm_medium=pricing&amp;utm_campaign=first10" target="_blank" rel="noopener" aria-label="2027 Red Goat Year Mini Report, was $9, now $1 with launch code FIRST10, 8 to 10 page PDF">Get the 2027 Mini Report · <s>$9</s> $1</a>
-        <p class="plan-note">Code FIRST10 applied · ends Dec 31</p>
+        <a class="btn plan-btn" data-gc="cta_click_mini_9" href="https://truesolarsaju.gumroad.com/l/2027-saju-mini/FIRST10?utm_source=calculator&amp;utm_medium=pricing&amp;utm_campaign=first10" target="_blank" rel="noopener" aria-label="2027 Red Goat Year Mini Report, was $9, now $1 with launch code FIRST10, 8 to 10 page PDF">Get 2027 Mini · $1</a>
       </article>
       <article class="plan" aria-labelledby="planFull">
         <p class="plan-k">For the whole chart</p>
         <h3 class="plan-n" id="planFull">Full Saju Strategy Report</h3>
         <p class="plan-d">The complete reading — temperament, timing, your question, a 12-month roadmap.</p>
-        <p class="plan-price"><s>$19</s><span class="plan-arr" aria-hidden="true">→</span><b>$4.75</b><span class="plan-code">LAUNCH75</span></p>
+        <p class="plan-price"><b>$4.75</b><s>$19</s><span class="plan-off">75% OFF</span></p>
         <p class="plan-meta">15–23 pages · 6 parts · English PDF</p>
         <ul class="plan-feats">
           <li>Four Pillars, Day Master &amp; 10-year luck cycle</li>
           <li>Your question answered + 12-month roadmap</li>
           <li>Wealth, career, love + 30-day action plan</li>
         </ul>
-        <a class="btn-sec plan-btn" data-gc="cta_click_full_19" href="https://truesolarsaju.gumroad.com/l/true-solar-saju/LAUNCH75?utm_source=calculator&amp;utm_medium=pricing&amp;utm_campaign=launch75" target="_blank" rel="noopener" aria-label="Full Personalized Saju Strategy Report, was $19, now $4.75 with launch code LAUNCH75, 15 to 23 page PDF">Get the Full Report · <s>$19</s> $4.75</a>
-        <p class="plan-note">Code LAUNCH75 applied · ends Dec 31</p>
+        <a class="btn-sec plan-btn" data-gc="cta_click_full_19" href="https://truesolarsaju.gumroad.com/l/true-solar-saju/LAUNCH75?utm_source=calculator&amp;utm_medium=pricing&amp;utm_campaign=launch75" target="_blank" rel="noopener" aria-label="Full Personalized Saju Strategy Report, was $19, now $4.75 with launch code LAUNCH75, 15 to 23 page PDF">Get the Full Report · $4.75</a>
       </article>
       <article class="plan" aria-labelledby="planCouple">
         <p class="plan-k">For two charts</p>
         <h3 class="plan-n" id="planCouple">Couple Compatibility Report</h3>
         <p class="plan-d">Both full charts side by side — every clash and combination.</p>
-        <p class="plan-price"><s>$24</s><span class="plan-arr" aria-hidden="true">→</span><b>$6</b><span class="plan-code">LAUNCH75</span></p>
+        <p class="plan-price"><b>$6</b><s>$24</s><span class="plan-off">75% OFF</span></p>
         <p class="plan-meta">12–16 pages · English PDF</p>
         <ul class="plan-feats">
           <li>Every cross-pillar clash &amp; combination</li>
           <li>How each sees the other (Ten Gods view)</li>
           <li>2027 months on your spouse palaces</li>
         </ul>
-        <a class="btn-sec plan-btn" data-gc="cta_click_couple_24" href="https://truesolarsaju.gumroad.com/l/couple-compatibility-saju/LAUNCH75?utm_source=calculator&amp;utm_medium=pricing&amp;utm_campaign=launch75" target="_blank" rel="noopener" aria-label="Couple Compatibility report, was $24, now $6 with launch code LAUNCH75, 12 to 16 page PDF">Get the Couple Report · <s>$24</s> $6</a>
-        <p class="plan-note">Code LAUNCH75 applied · ends Dec 31</p>
+        <a class="btn-sec plan-btn" data-gc="cta_click_couple_24" href="https://truesolarsaju.gumroad.com/l/couple-compatibility-saju/LAUNCH75?utm_source=calculator&amp;utm_medium=pricing&amp;utm_campaign=launch75" target="_blank" rel="noopener" aria-label="Couple Compatibility report, was $24, now $6 with launch code LAUNCH75, 12 to 16 page PDF">Get the Couple Report · $6</a>
       </article>
     </div>
     <p class="sample-link"><a data-gc="cta_click_sample_21" href="https://truesolarsaju.gumroad.com/l/true-solar-saju-preview?utm_source=calculator&amp;utm_medium=pricing&amp;utm_campaign=sample" target="_blank" rel="noopener">Not ready to buy? Read the free 21-page sample first →</a></p>
@@ -1546,22 +1518,14 @@
       <h2 id="trustTitle">Proof, in the open</h2>
       <span class="rule"></span>
     </div>
-    <p class="proof-lede">We're a new one-person studio, so there are no walls of testimonials yet. Here is what actually exists today: two verified five-star reviews from Gumroad buyers, how the writing is actually made, a live True Solar Time demo running on the same engine as the calculator above, and real pages from the free 21-page sample report.</p>
+    <p class="proof-lede">Two verified 5★ reviews, human-made rules, a live solar-time demo, and real sample pages.</p>
 
     <!-- proof topic tabs: one block visible at a time, all four kept in full -->
     <div class="tr-tabs" role="tablist" aria-label="Proof topics">
-      <button type="button" class="tr-tab" role="tab" id="trTab0" aria-controls="trPanel0" aria-selected="true" tabindex="0">
-        <span class="tr-n" aria-hidden="true">01</span><span class="tr-t"><span class="tr-l">Reviews</span><span class="tr-x">2 five-star buyers</span></span>
-      </button>
-      <button type="button" class="tr-tab" role="tab" id="trTab1" aria-controls="trPanel1" aria-selected="false" tabindex="-1">
-        <span class="tr-n" aria-hidden="true">02</span><span class="tr-t"><span class="tr-l">AI rules</span><span class="tr-x">How it is written</span></span>
-      </button>
-      <button type="button" class="tr-tab" role="tab" id="trTab2" aria-controls="trPanel2" aria-selected="false" tabindex="-1">
-        <span class="tr-n" aria-hidden="true">03</span><span class="tr-t"><span class="tr-l">Live demo</span><span class="tr-x">True solar time</span></span>
-      </button>
-      <button type="button" class="tr-tab" role="tab" id="trTab3" aria-controls="trPanel3" aria-selected="false" tabindex="-1">
-        <span class="tr-n" aria-hidden="true">04</span><span class="tr-t"><span class="tr-l">Sample pages</span><span class="tr-x">21 free pages</span></span>
-      </button>
+      <button type="button" class="tr-tab" role="tab" id="trTab0" aria-controls="trPanel0" aria-selected="true" tabindex="0"><span class="tr-n" aria-hidden="true">01</span><span class="tr-l">Reviews</span></button>
+      <button type="button" class="tr-tab" role="tab" id="trTab1" aria-controls="trPanel1" aria-selected="false" tabindex="-1"><span class="tr-n" aria-hidden="true">02</span><span class="tr-l">AI rules</span></button>
+      <button type="button" class="tr-tab" role="tab" id="trTab2" aria-controls="trPanel2" aria-selected="false" tabindex="-1"><span class="tr-n" aria-hidden="true">03</span><span class="tr-l">Live demo</span></button>
+      <button type="button" class="tr-tab" role="tab" id="trTab3" aria-controls="trPanel3" aria-selected="false" tabindex="-1"><span class="tr-n" aria-hidden="true">04</span><span class="tr-l">Sample pages</span></button>
     </div>
 
     <div class="tr-panel" id="trPanel0" role="tabpanel" aria-labelledby="trTab0" tabindex="0">
@@ -1590,33 +1554,23 @@
       <p class="sub-k">02 · How the writing is made</p>
       <h3 class="sub-h">Yes, AI writes it. The rules are human-made.</h3>
       <p class="sub-p">The rules, the prompt, the structure and the quality checks are designed by a person — the prose is drafted inside them with AI writing tools, and we say so plainly. The difference is not how long a report is; it is what governs the text.</p>
-      <div class="ai-wrap">
-        <table class="ai-table" aria-label="Uncontrolled AI report compared with the True Solar Saju report">
-          <thead>
-            <tr>
-              <td class="at-corner" aria-hidden="true"></td>
-              <th scope="col">Uncontrolled AI report<span>40–70 pages · no rules</span></th>
-              <th scope="col" class="at-us">True Solar Saju report<span>~20 pages · human-designed control</span></th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">What governs the text</th>
-              <td data-col="Uncontrolled AI report · 40–70 pages">Whatever the model generates next — no rules, no checklist</td>
-              <td data-col="True Solar Saju report · ~20 pages" class="at-us">Rules, prompt, structure and quality checks designed by a human</td>
-            </tr>
-            <tr>
-              <th scope="row">What you actually read</th>
-              <td data-col="Uncontrolled AI report · 40–70 pages">Long, but the same lines repeat for every person</td>
-              <td data-col="True Solar Saju report · ~20 pages" class="at-us">Your True Solar Time chart, your question, the months you are reading about</td>
-            </tr>
-            <tr>
-              <th scope="row">Before it is sent to you</th>
-              <td data-col="Uncontrolled AI report · 40–70 pages">No defined check</td>
-              <td data-col="True Solar Saju report · ~20 pages" class="at-us">Held back unless the quality checks pass against the computed chart</td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="versus" role="group" aria-label="Uncontrolled AI report compared with the True Solar Saju report">
+        <div class="vcol">
+          <h4>Uncontrolled AI report<span>40–70 pages</span></h4>
+          <ul>
+            <li><b>What governs the text</b> Whatever the model generates next — no rules, no checklist</li>
+            <li><b>What you actually read</b> Long, but the same lines repeat for every person</li>
+            <li><b>Before it is sent</b> No defined check</li>
+          </ul>
+        </div>
+        <div class="vcol ours">
+          <h4>True Solar Saju<span>~20 pages · controlled</span></h4>
+          <ul>
+            <li><b>What governs the text</b> Rules, prompt, structure and quality checks designed by a human</li>
+            <li><b>What you actually read</b> Your True Solar Time chart, your question, the months you are reading about</li>
+            <li><b>Before it is sent</b> Held back unless the quality checks pass against the computed chart</li>
+          </ul>
+        </div>
       </div>
       <p class="ai-note">How it is written: charts, pillars and timings are computed in code; the written reading is drafted with AI writing tools under the studio's direction and checked against the computed chart before it is sent. For entertainment and reflection only — not medical, legal, financial or psychological advice.</p>
     </div>
