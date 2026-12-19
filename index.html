@@ -512,8 +512,8 @@
   @media (max-width:939.98px){
     .sheet:not(.pre){display:flex;flex-direction:column}
     .sheet:not(.pre) .col{display:contents}
-    .ord-input{order:0} .ord-load{order:1} .ord-dm{order:2} .ord-launch{order:3} .ord-y27{order:4} .ord-tst{order:5}
-    .ord-pil{order:6} .ord-el{order:7} .ord-cta{order:8}
+    .ord-input{order:0} .ord-load{order:1} .ord-dm{order:2} .ord-match{order:3} .ord-launch{order:4} .ord-y27{order:5} .ord-tst{order:6}
+    .ord-pil{order:7} .ord-el{order:8} .ord-cta{order:9}
   }
   .res.is-off{display:none !important}
 
@@ -803,6 +803,21 @@
     transition:border-color .2s ease,background .2s ease,transform .2s ease}
   a.tool:hover{border-color:rgba(212,175,55,.62);background:rgba(212,175,55,.075);transform:translateY(-1px)}
   .tool-charts{grid-column:1 / -1}
+  .tool-match{grid-column:1 / -1;border-color:rgba(212,175,55,.5);
+    background:radial-gradient(120% 130% at 10% 0%, rgba(212,175,55,.16), transparent 58%),
+      linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.015))}
+  .tool-badge{display:inline-flex;align-items:center;margin-left:auto;font-size:8.5px;letter-spacing:.13em;text-transform:uppercase;
+    color:#0B1220;background:linear-gradient(180deg,#E6C973,#C9A02F);border-radius:999px;padding:3px 8px;font-weight:700;white-space:nowrap}
+  .match-preview{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:10px 12px;border-radius:12px;
+    border:1px solid rgba(212,175,55,.22);background:rgba(10,16,28,.45);min-width:0}
+  .mp-seal{flex:none;width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+    font-family:var(--cjk);font-size:17px;line-height:1;color:var(--gold-2);
+    border:1px solid rgba(233,210,154,.5);background:rgba(212,175,55,.06)}
+  .mp-seal.them{color:#F6E7BE;background:rgba(212,175,55,.14);border-color:rgba(233,210,154,.8)}
+  .mp-eq{flex:none;font-family:var(--display);font-size:18px;color:var(--gold)}
+  .mp-say{min-width:0;font-size:12px;line-height:1.5;color:var(--muted)}
+  .mp-say em{display:block;font-style:normal;font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600;margin:0 0 2px}
+  .mp-say b{color:var(--gold-2);font-weight:600}
   .tool-top{display:flex;align-items:center;gap:9px;margin:0 0 11px}
   .tool-ic{flex:none;width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
     border:1px solid rgba(212,175,55,.5);color:var(--gold-2);font-size:14px;line-height:1;
@@ -902,6 +917,58 @@
     .rv{padding:14px 14px 13px}
     .rv blockquote{font-size:16px;margin:9px 0 11px}
   }
+
+  /* ============================================================
+     CELEBRITY MATCH CARD (phase 2) — result card, #tools card, share image
+     ============================================================ */
+  .match-card{overflow:hidden;
+    background:radial-gradient(120% 90% at 50% 0%, rgba(212,175,55,.14), transparent 62%),
+      linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.014))}
+  .match-duo{display:flex;align-items:flex-start;justify-content:center;gap:12px;margin:2px 0 14px}
+  .match-side{flex:1 1 0;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;max-width:190px}
+  .match-seal{width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-family:var(--cjk);font-size:35px;line-height:1;color:var(--gold-2);
+    background:rgba(212,175,55,.06);border:1.5px solid rgba(233,210,154,.55);
+    box-shadow:0 0 0 6px rgba(212,175,55,.05)}
+  .match-seal.them{color:#F6E7BE;background:rgba(212,175,55,.14);border-color:rgba(233,210,154,.85)}
+  .match-side .who{font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted-2);font-weight:600;text-align:center}
+  .match-side .nm{font-size:11.5px;color:var(--muted);text-align:center;line-height:1.35;max-width:100%}
+  .match-link{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--gold);padding-top:18px}
+  .match-link .eq{font-family:var(--display);font-size:26px;line-height:1}
+  .match-link .k{font-size:8px;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
+  .match-verdict{margin:0 0 8px;text-align:center;font-family:var(--display);font-size:clamp(18px,4.4vw,22px);line-height:1.36;color:var(--ink)}
+  .match-verdict b{font-weight:400;color:var(--gold-2)}
+  .match-pattern{margin:0 0 12px;text-align:center;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  .match-meter{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+  .match-meter .k{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2);font-weight:600;white-space:nowrap}
+  .match-meter .track{flex:1;height:5px;border-radius:4px;background:rgba(255,255,255,.09);overflow:hidden}
+  .match-meter .track i{display:block;height:100%;width:0;border-radius:4px;
+    background:linear-gradient(90deg,rgba(212,175,55,.45),var(--gold-2));transition:width .8s cubic-bezier(.2,.8,.2,1)}
+  .match-meter .v{font-family:var(--display);font-size:15px;color:var(--gold-2);white-space:nowrap}
+  .match-meter .v b{font-weight:400}
+  .match-why{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0 0 14px}
+  .match-why span{font-size:11.5px;line-height:1.35;padding:4px 10px;border-radius:999px;
+    border:1px solid rgba(212,175,55,.3);background:rgba(212,175,55,.06);color:var(--gold-2)}
+  .match-chart-line{margin:10px 0 0;text-align:center;font-size:12px}
+  .match-chart-line a{color:var(--gold-2);text-decoration:none;border-bottom:1px solid rgba(212,175,55,.4);padding-bottom:1px}
+  .match-chart-line a:hover{border-bottom-color:var(--gold-2)}
+  .match-offer{margin:16px 0 0;padding:14px 14px 13px;border-radius:14px;text-align:center;
+    border:1px solid rgba(212,175,55,.3);background:linear-gradient(180deg,rgba(212,175,55,.10),rgba(255,255,255,.015))}
+  .match-offer .mo-k{margin:0 0 3px;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  .match-offer .mo-h{margin:0 0 11px;font-family:var(--display);font-size:17px;line-height:1.3;color:var(--ink)}
+  .match-offer .mo-btn{display:block;width:100%;text-align:center;font-size:14px;padding:12px 12px;border-radius:11px}
+  .match-offer .tiny{margin:9px 0 0}
+  .match-pool{margin:14px 0 0;font-size:11.5px;line-height:1.55;color:var(--muted);text-align:center}
+  .match-fine{margin:6px 0 0;font-size:10.5px;line-height:1.55;color:var(--muted-2);text-align:center}
+  @media (max-width:479px){
+    .match-preview{flex-wrap:wrap;row-gap:7px}
+    .mp-say{flex:1 1 100%}
+  }
+  @media (max-width:400px){
+    .match-seal{width:62px;height:62px;font-size:30px}
+    .match-duo{gap:6px}
+  }
+  @media (prefers-reduced-motion:reduce){ .match-meter .track i{transition:none} }
 </style>
 <script type="application/ld+json">
 {
@@ -1239,6 +1306,45 @@
     <p class="share-note">The image shows your pillars and Day Master only — no birth date or place.</p>
   </section>
 
+  <!-- CELEBRITY MATCH — CELEB_MATCH (MATCH block above) scores the same chart against the 10 /charts/ files -->
+  <section class="card res ord-match match-card" id="secMatch" aria-labelledby="matchTitle" hidden>
+    <div class="sec-head">
+      <span class="sec-num" aria-hidden="true">✦</span>
+      <h2 id="matchTitle">Your Celebrity Match</h2>
+      <span class="rule"></span>
+    </div>
+    <div class="match-duo">
+      <div class="match-side">
+        <span class="match-seal" id="matchYouSeal" aria-hidden="true">—</span>
+        <span class="who">You · Day Master</span>
+        <span class="nm" id="matchYouName">—</span>
+      </div>
+      <div class="match-link" aria-hidden="true"><span class="eq">≈</span><span class="k">Match</span></div>
+      <div class="match-side">
+        <span class="match-seal them" id="matchThemSeal" aria-hidden="true">—</span>
+        <span class="who">Their Day Master</span>
+        <span class="nm" id="matchThemName">—</span>
+      </div>
+    </div>
+    <p class="match-verdict" id="matchVerdict">—</p>
+    <p class="match-pattern" id="matchPattern">—</p>
+    <div class="match-meter"><span class="k">Pattern match</span><span class="track" aria-hidden="true"><i id="matchBar"></i></span><span class="v"><b id="matchPct">—</b>%</span></div>
+    <div class="match-why" id="matchWhy" aria-label="Why this chart matches"></div>
+    <div class="share-row">
+      <button class="share-btn" id="matchSaveBtn" type="button">⤓ Save match card</button>
+      <button class="share-btn" id="matchShareBtn" type="button">↗ Share match</button>
+    </div>
+    <p class="match-chart-line"><a id="matchChartLink" data-gc="cta_click_match_chart" href="/charts/">See their full chart →</a></p>
+    <div class="match-offer">
+      <p class="mo-k">2027 · Red Goat Year</p>
+      <p class="mo-h">See what 2027 does to your pattern — and how to use it.</p>
+      <a class="btn mo-btn" data-gc="cta_click_mini_1_match" href="https://truesolarsaju.gumroad.com/l/2027-saju-mini/FIRST10?utm_source=calculator&amp;utm_medium=match_card&amp;utm_campaign=first10" target="_blank" rel="noopener">2027 Mini Report · <s>$9</s> $1</a>
+      <p class="tiny">Launch offer · ends Dec 31 · code <b>FIRST10</b> applied · 8–10-page English PDF · emailed <span class="nw">usually within 10 min</span> (up to 24h)</p>
+    </div>
+    <p class="match-pool">Matched against our current 10 verified celebrity chart files — new charts are added every week.</p>
+    <p class="match-fine">Entertainment and pattern comparison only, from public birth charts. Not affiliated with, endorsed by, or a prediction about the person named.</p>
+  </section>
+
   <!-- LAUNCH OFFER · FIRST10 — temporary: delete this whole section and the .launch CSS block to retire it -->
   <section class="card launch res ord-launch" id="secLaunch" aria-label="Launch offer">
     <div class="launch-in">
@@ -1339,8 +1445,18 @@
       <h2 id="toolsTitle">Free Tools</h2>
       <span class="rule"></span>
     </div>
-    <p class="tools-lede">Three free readings to try before you buy — none of it leaves your browser.</p>
+    <p class="tools-lede">Four free readings to try before you buy — none of it leaves your browser.</p>
     <div class="tool-grid">
+      <a class="tool tool-match" href="#calculator">
+        <span class="tool-top"><span class="tool-ic" aria-hidden="true">≈</span><span class="tool-k">New · free with your reading</span><span class="tool-badge">Share card</span></span>
+        <span class="tool-n">Celebrity Match Card</span>
+        <span class="tool-d">Run the free calculator and see which of 10 verified public charts your pattern most resembles — then save the card and share it.</span>
+        <span class="match-preview" aria-hidden="true">
+          <span class="mp-seal">乙</span><span class="mp-eq">≈</span><span class="mp-seal them">壬</span>
+          <span class="mp-say"><em>Example</em>Your chart pattern matches <b>Timothée Chalamet</b> — a wide ocean that stays steady under the pressure star.</span>
+        </span>
+        <span class="tool-go">Find my match <span aria-hidden="true">↓</span></span>
+      </a>
       <a class="tool tool-couple" href="#couple">
         <span class="tool-top"><span class="tool-ic" aria-hidden="true">♡</span><span class="tool-k">Free · for two</span></span>
         <span class="tool-n">Couple Compatibility</span>
@@ -2133,6 +2249,230 @@ if (typeof module !== 'undefined') module.exports = { compute:compute, STEMS:STE
 
 <script>
 /* ============================================================
+   MATCH — celebrity pattern matching: pure data + functions, no DOM.
+   Pools the public charts on /charts/ (source: tools/charts-data.json) and
+   scores how closely a chart resembles each one — Day Master relation,
+   Five-Element balance, Ten-God structure, key chars / key star, and
+   pillar (stem · branch · trine) overlap. Deterministic; no quota or
+   balancing trick — the closest chart wins on its own merits.
+   tools/test-match.js checks this pool against charts-data.json.
+   ============================================================ */
+var CELEB_MATCH = (function(){
+  var GAN = '甲乙丙丁戊己庚辛壬癸', ZHI = '子丑寅卯辰巳午未申酉戌亥';
+  var ELEM_EN = ['Wood','Fire','Earth','Metal','Water'];
+  var BR_EL = [4,2,0,0,2,1,1,2,3,3,2,4];     // branch → element index (Wood0 Fire1 Earth2 Metal3 Water4)
+  var BR_MAIN = [9,5,0,1,4,2,3,5,6,7,4,8];   // branch → main-qi stem index (子癸 丑己 寅甲 …)
+  var TG = ['companion','rob','eating','hurting','iwealth','dwealth','killings','officer','iresource','dresource'];
+  var TG_NAME = { companion:'Companion', rob:'Rob Wealth', eating:'Eating God', hurting:'Hurting Officer',
+    iwealth:'Indirect Wealth', dwealth:'Direct Wealth', killings:'Seven Killings', officer:'Direct Officer',
+    iresource:'Indirect Resource', dresource:'Direct Resource' };
+  var TG_HAN = { companion:'比肩', rob:'劫財', eating:'食神', hurting:'傷官', iwealth:'偏財', dwealth:'正財',
+    killings:'七殺', officer:'正官', iresource:'偏印', dresource:'正印' };
+  var FEEDS = [1,2,3,4,0];                   // element cycle: Wood→Fire→Earth→Metal→Water→Wood
+  var TRINE_ELEM = ['Water','Metal','Fire','Wood'];   // branch % 4 (子辰申 · 丑巳酉 · 寅午戌 · 卯未亥)
+
+  /* The 10 chart files live at /charts/<slug>/ (source of truth: tools/charts-data.json).
+     pillars = year, month, day; hour only where the birth time is publicly recorded.
+     keyChars = the standout characters from the chart page. */
+  var CELEBS = [
+    { slug:'timothee-chalamet', name:'Timothée Chalamet', pillars:['乙亥','戊子','壬辰','辛亥'], keyChars:['戊','子'],
+      pattern:'The Ocean Under Pressure', trait:'a wide ocean that stays steady under the pressure star' },
+    { slug:'ateez-san', name:'ATEEZ San', pillars:['己卯','辛未','癸亥'], keyChars:['辛'],
+      pattern:'The Private-Work Star', trait:'quiet rain that sharpens in private and lets the work speak' },
+    { slug:'jung-kook', name:'Jung Kook', pillars:['丁丑','戊申','丙午'], keyChars:['午'],
+      pattern:'The Full-Strength Sun', trait:'a full-strength sun that is built to shine for a crowd' },
+    { slug:'zendaya', name:'Zendaya', pillars:['丙子','丙申','辛丑','丙申'], keyChars:['丙'],
+      pattern:'The Jewel in the Spotlight', trait:'a polished jewel that shines brightest when the room is watching' },
+    { slug:'kai-cenat', name:'Kai Cenat', pillars:['辛巳','庚子','癸丑'], keyChars:['子'],
+      pattern:'The Winter Current', trait:'winter rain that moves fast and gathers everyone around it' },
+    { slug:'taylor-swift', name:'Taylor Swift', pillars:['己巳','丙子','丁未'], keyChars:['己','未'],
+      pattern:'The Steady Candle', trait:'a steady candle that turns inner focus into finished work' },
+    { slug:'sam-altman', name:'Sam Altman', pillars:['乙丑','庚辰','辛卯'], keyChars:['卯'],
+      pattern:'The Quiet Blade', trait:'calm, sharp metal with a builder’s hidden edge' },
+    { slug:'elon-musk', name:'Elon Musk', pillars:['辛亥','甲午','甲申'], keyChars:['申'],
+      pattern:'The Tree Under Pressure', trait:'a tall tree that grows straight and does not bend to pressure' },
+    { slug:'elizabeth-holmes', name:'Elizabeth Holmes', pillars:['癸亥','乙丑','丁卯'], keyChars:['癸','亥'],
+      pattern:'The Persuasive Flame', trait:'a persuasive candle that argues its case in a closed room' },
+    { slug:'cristiano-ronaldo', name:'Cristiano Ronaldo', pillars:['乙丑','戊寅','乙亥'], keyChars:['寅'],
+      pattern:'The Climbing Vine', trait:'a climbing vine that turns competition into fuel' }
+  ];
+
+  /* Weights (points). The Day Master is the core of the self; element balance and
+     Ten-God structure are the chart's shape; key chars / key star and pillar
+     overlaps are the finer details. */
+  var W = {
+    dm:22,        // same Day Master stem (same element, other polarity = 72%, generating = 40%, else 10%)
+    el:20,        // cosine similarity of the 5-element surface distribution
+    tg:18,        // cosine similarity of the Ten-God profile (stems + branch main-qi)
+    keyChar:5,    // each standout char of the celebrity's chart present in yours (max 2)
+    keyGod:3,     // each key star category present in yours (max 3)
+    topEl:4,      // same dominant element
+    pillar:4,     // exact stem / branch at the same year·month·day pillar (trine .45, six-harmony .35)
+    hourPillar:2, // same hour stem / branch — only when both charts have a known hour
+    cross:1,      // shared stem / branch in another position (max 3 each)
+    dayBranch:3   // same day branch (same trine group = 30%)
+  };
+
+  function tenGod(dm, other){
+    var ed = Math.floor(dm / 2), eo = Math.floor(other / 2), same = (dm % 2) === (other % 2);
+    switch ((eo - ed + 5) % 5){
+      case 0: return same ? 'companion' : 'rob';
+      case 1: return same ? 'eating' : 'hurting';
+      case 2: return same ? 'iwealth' : 'dwealth';
+      case 3: return same ? 'killings' : 'officer';
+      default: return same ? 'iresource' : 'dresource';
+    }
+  }
+
+  /* chart features from pillar indices: stems[] and branches[] (3 = time unknown, 4 = full) */
+  function build(stems, branches){
+    var n = stems.length, dm = stems[2], counts = [0,0,0,0,0], tg = [], i, tgN = 0;
+    for (i = 0; i < 10; i++) tg.push(0);
+    for (i = 0; i < n; i++){
+      counts[Math.floor(stems[i] / 2)]++;
+      counts[BR_EL[branches[i]]]++;
+    }
+    for (i = 0; i < n; i++){
+      if (i !== 2){ tg[TG.indexOf(tenGod(dm, stems[i]))]++; tgN++; }
+      tg[TG.indexOf(tenGod(dm, BR_MAIN[branches[i]]))]++; tgN++;
+    }
+    var elf = [], tgf = [];
+    for (i = 0; i < 5; i++) elf.push(counts[i] / (2 * n));
+    for (i = 0; i < 10; i++) tgf.push(tg[i] / tgN);
+    var chars = {};
+    for (i = 0; i < n; i++){ chars[GAN.charAt(stems[i])] = 1; chars[ZHI.charAt(branches[i])] = 1; }
+    var strongest = 0;
+    for (i = 1; i < 5; i++) if (counts[i] > counts[strongest]) strongest = i;
+    return { n:n, st:stems.slice(), sb:branches.slice(), dm:dm, counts:counts, elf:elf, tgf:tgf, chars:chars, strongest:strongest };
+  }
+
+  function parsePillars(arr){
+    var st = [], sb = [], i;
+    for (i = 0; i < arr.length; i++){
+      st.push(GAN.indexOf(arr[i].charAt(0)));
+      sb.push(ZHI.indexOf(arr[i].charAt(1)));
+    }
+    return build(st, sb);
+  }
+
+  var PEOPLE = CELEBS.map(function(p, idx){
+    var f = parsePillars(p.pillars);
+    f.idx = idx; f.slug = p.slug; f.name = p.name; f.pattern = p.pattern; f.trait = p.trait;
+    f.pillars = p.pillars.join(' ');
+    f.keyChars = p.keyChars.slice();
+    f.keyGods = [];
+    for (var i = 0; i < p.keyChars.length; i++){
+      var ch = p.keyChars[i], si = GAN.indexOf(ch), g;
+      if (si >= 0) g = tenGod(f.dm, si);
+      else g = tenGod(f.dm, BR_MAIN[ZHI.indexOf(ch)]);
+      if (f.keyGods.indexOf(g) < 0) f.keyGods.push(g);
+    }
+    return f;
+  });
+
+  function cos(a, b){
+    var d = 0, aa = 0, bb = 0, i;
+    for (i = 0; i < a.length; i++){ d += a[i] * b[i]; aa += a[i] * a[i]; bb += b[i] * b[i]; }
+    return (aa && bb) ? d / Math.sqrt(aa * bb) : 0;
+  }
+  function dmSim(ua, ca){
+    if (ua === ca) return 1;
+    var ue = Math.floor(ua / 2), ce = Math.floor(ca / 2);
+    if (ue === ce) return 0.72;
+    if (FEEDS[ue] === ce || FEEDS[ce] === ue) return 0.40;
+    return 0.10;
+  }
+  function has(hay, x){ for (var i = 0; i < hay.length; i++) if (hay[i] === x) return true; return false; }
+
+  function scoreOne(u, c){
+    var s = W.dm * dmSim(u.dm, c.dm) + W.el * cos(u.elf, c.elf) + W.tg * cos(u.tgf, c.tgf);
+    var i, kh = 0, kg = 0, sharedS = 0, sharedB = 0, samePosS = 0, samePosB = 0;
+    for (i = 0; i < c.keyChars.length; i++) if (u.chars[c.keyChars[i]]) kh++;
+    s += W.keyChar * Math.min(kh, 2);
+    for (i = 0; i < c.keyGods.length; i++) if (u.tgf[TG.indexOf(c.keyGods[i])] > 0) kg++;
+    s += W.keyGod * Math.min(kg, 3);
+    if (u.strongest === c.strongest) s += W.topEl;
+    for (i = 0; i < 3; i++){
+      if (u.st[i] === c.st[i]){ s += W.pillar; samePosS++; }
+      if (u.sb[i] === c.sb[i]){ s += W.pillar; samePosB++; }
+      else if (u.sb[i] % 4 === c.sb[i] % 4) s += W.pillar * 0.45;
+      else if ((u.sb[i] + c.sb[i]) % 12 === 1) s += W.pillar * 0.35;
+    }
+    if (u.n === 4 && c.n === 4){
+      if (u.st[3] === c.st[3]) s += W.hourPillar;
+      if (u.sb[3] === c.sb[3]) s += W.hourPillar;
+    }
+    /* shared stems / branches anywhere else in the chart */
+    sharedS = 0; for (i = 0; i < c.n; i++) if (has(u.st, c.st[i])) sharedS++;
+    s += Math.min(3, Math.max(0, sharedS - samePosS)) * W.cross;
+    sharedB = 0; for (i = 0; i < c.n; i++) if (has(u.sb, c.sb[i])) sharedB++;
+    s += Math.min(3, Math.max(0, sharedB - samePosB)) * W.cross;
+    if (u.sb[2] === c.sb[2]) s += W.dayBranch;
+    else if (u.sb[2] % 4 === c.sb[2] % 4) s += W.dayBranch * 0.30;
+    return s;
+  }
+
+  /* plain-language reasons why this chart was matched (most meaningful first, max 4) */
+  function why(u, c){
+    var out = [], i, ch, si, bi, g;
+    if (u.dm === c.dm) out.push('Same Day Master: ' + STEMS[u.dm].en + ' ' + STEMS[u.dm].elem + ' ' + STEMS[u.dm].han);
+    else if (Math.floor(u.dm / 2) === Math.floor(c.dm / 2)) out.push('Both ' + ELEM_EN[Math.floor(u.dm / 2)] + ' Day Masters');
+    for (i = 0; i < c.keyChars.length; i++){
+      ch = c.keyChars[i];
+      if (u.chars[ch]){
+        si = GAN.indexOf(ch);
+        if (si >= 0) out.push('Shares their ' + ch + ' ' + STEMS[si].en + ' ' + STEMS[si].elem + ' stem');
+        else { bi = ZHI.indexOf(ch); out.push('Shares their ' + ch + ' ' + BRANCHES[bi].animal + ' branch'); }
+      }
+    }
+    for (i = 0; i < c.keyGods.length; i++){
+      g = c.keyGods[i];
+      if (u.tgf[TG.indexOf(g)] > 0) out.push('Also carries the ' + TG_NAME[g] + ' ' + TG_HAN[g] + ' star');
+    }
+    if (u.strongest === c.strongest) out.push(ELEM_EN[u.strongest] + '-dominant chart, like theirs');
+    if (u.sb[2] === c.sb[2]) out.push('Same day branch: ' + ZHI.charAt(c.sb[2]) + ' ' + BRANCHES[c.sb[2]].animal);
+    else if (u.sb[2] % 4 === c.sb[2] % 4) out.push('Day branches in the same ' + TRINE_ELEM[c.sb[2] % 4] + ' trine');
+    for (i = 0; i < 3 && out.length < 5; i++){
+      if (u.st[i] === c.st[i] && u.sb[i] === c.sb[i])
+        out.push('Same ' + ['year','month','day'][i] + ' pillar: ' + GAN.charAt(u.st[i]) + ZHI.charAt(u.sb[i]));
+    }
+    /* de-duplicate, keep the 4 most meaningful */
+    var seen = {}, uniq = [];
+    for (i = 0; i < out.length; i++){ if (!seen[out[i]]){ seen[out[i]] = 1; uniq.push(out[i]); } }
+    return uniq.slice(0, 4);
+  }
+
+  function pctOf(score){ return Math.max(62, Math.min(98, Math.round(60 + (score - 30) * 0.85))); }
+
+  function matchPillars(stems, branches){
+    var u = build(stems, branches);
+    var best = -1, bestScore = -Infinity, second = -Infinity, i, sc;
+    for (i = 0; i < PEOPLE.length; i++){
+      sc = scoreOne(u, PEOPLE[i]);
+      if (sc > bestScore){ second = bestScore; bestScore = sc; best = i; }
+      else if (sc > second) second = sc;
+    }
+    var p = PEOPLE[best];
+    return { person: p, index: best, score: Math.round(bestScore * 10) / 10,
+             margin: Math.round((bestScore - second) * 10) / 10, pct: pctOf(bestScore),
+             reasons: why(u, p), chart: u };
+  }
+
+  function matchChart(res, unknown){
+    var stems = [res.year.stem, res.month.stem, res.day.stem];
+    var branches = [res.year.branch, res.month.branch, res.day.branch];
+    if (!unknown){ stems.push(res.hour.stem); branches.push(res.hour.branch); }
+    return matchPillars(stems, branches);
+  }
+
+  return { people: PEOPLE, matchChart: matchChart, matchPillars: matchPillars, tenGod: tenGod,
+           weights: W, tg: TG, tgName: TG_NAME, tgHan: TG_HAN, GAN: GAN, ZHI: ZHI };
+})();
+if (typeof module !== 'undefined' && module.exports) module.exports = CELEB_MATCH;
+</script>
+
+<script>
+/* ============================================================
    UI
    ============================================================ */
 (function(){
@@ -2464,6 +2804,7 @@ if (typeof module !== 'undefined') module.exports = { compute:compute, STEMS:STE
 
     lastChart = { res:res, st:st, counts:counts, total:total };
     renderY27(res, st);
+    renderMatch(res, st);
     queueShareImage();
   }
 
@@ -2711,7 +3052,202 @@ if (typeof module !== 'undefined') module.exports = { compute:compute, STEMS:STE
     } else copyLink();
   });
 
+  /* ---- celebrity match card: render + save image / share ---- */
+  var lastMatch = null, matchShareCache = null, matchShareTimer = null;
+  var MATCH_SHARE_URL = 'https://truesolarsaju.github.io/?utm_source=share&utm_medium=match_card&utm_campaign=celebrity_match';
+  function matchShareUrl(){ return MATCH_SHARE_URL + (lastMatch ? '&utm_content=' + lastMatch.person.slug : ''); }
+  function fitFont(x, text, maxW, family, size, weight){
+    var s = size; x.font = (weight || 400) + ' ' + s + 'px ' + family;
+    while (s > 24 && x.measureText(text).width > maxW){ s -= 2; x.font = (weight || 400) + ' ' + s + 'px ' + family; }
+    return s;
+  }
+  function renderMatch(res, st){
+    if (typeof CELEB_MATCH === 'undefined' || !CELEB_MATCH) return;
+    var m = CELEB_MATCH.matchChart(res, st.unknown);
+    lastMatch = m; matchShareCache = null;
+    var p = m.person, d = STEMS[res.day.stem], pd = STEMS[p.dm];
+    $('matchYouSeal').textContent = d.han;
+    $('matchYouName').textContent = d.en + ' ' + d.elem + ' (' + d.han + ELEM_HAN[d.elem] + ')';
+    $('matchThemSeal').textContent = pd.han;
+    $('matchThemName').textContent = p.name + ' · ' + pd.en + ' ' + pd.elem;
+    $('matchVerdict').innerHTML = 'Your chart pattern matches <b>' + p.name + '</b> — ' + p.trait + '.';
+    $('matchPattern').textContent = p.pattern;
+    $('matchPct').textContent = m.pct;
+    $('matchBar').style.width = m.pct + '%';
+    $('matchWhy').innerHTML = m.reasons.map(function(r){ return '<span>' + r + '</span>'; }).join('');
+    var link = $('matchChartLink');
+    link.href = '/charts/' + p.slug + '/';
+    link.textContent = 'See ' + p.name + '\u2019s full chart \u2192';
+    clearTimeout(matchShareTimer);
+    matchShareTimer = setTimeout(function(){ buildMatchImage().catch(function(){}); }, 450);
+  }
+  function drawMatchCard(){
+    var m = lastMatch, c = lastChart; if (!m || !c) return null;
+    var W = 1080, H = 1350, P = 72;
+    var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    var x = cv.getContext('2d');
+    var SERIF = '"Bodoni Moda", Georgia, "Noto Serif CJK KR", "Songti SC", serif';
+    var SANS = '"TSS Sans Latin", system-ui, -apple-system, "Segoe UI", sans-serif';
+    var CJK = '"Noto Serif CJK KR", "Noto Serif CJK SC", "Songti SC", "SimSun", serif';
+    var p = m.person, udm = STEMS[c.res.day.stem], cdm = STEMS[p.dm];
+    x.fillStyle = '#0D1526'; x.fillRect(0, 0, W, H);
+    var g1 = x.createRadialGradient(W / 2, -60, 40, W / 2, -60, 760);
+    g1.addColorStop(0, 'rgba(212,175,55,.22)'); g1.addColorStop(1, 'rgba(212,175,55,0)');
+    x.fillStyle = g1; x.fillRect(0, 0, W, H);
+    var g2 = x.createRadialGradient(W + 40, H + 40, 40, W + 40, H + 40, 700);
+    g2.addColorStop(0, 'rgba(46,111,208,.18)'); g2.addColorStop(1, 'rgba(46,111,208,0)');
+    x.fillStyle = g2; x.fillRect(0, 0, W, H);
+    rrect(x, 28, 28, W - 56, H - 56, 34); x.strokeStyle = 'rgba(212,175,55,.45)'; x.lineWidth = 2; x.stroke();
+    x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+    /* header */
+    spaced(x, 6); x.fillStyle = '#D4AF37'; x.font = '600 22px ' + SANS;
+    x.fillText('TRUE SOLAR SAJU · KOREAN ASTROLOGY', W / 2, 98);
+    spaced(x, 4); x.fillStyle = '#95A2B9'; x.font = '600 20px ' + SANS;
+    x.fillText('MY CELEBRITY MATCH', W / 2, 142); spaced(x, 0);
+    /* the two Day Master seals */
+    function seal(cx, cy, han, strong){
+      x.beginPath(); x.arc(cx, cy, 78, 0, Math.PI * 2);
+      x.fillStyle = strong ? 'rgba(212,175,55,.14)' : 'rgba(212,175,55,.06)'; x.fill();
+      x.strokeStyle = strong ? 'rgba(233,210,154,.9)' : 'rgba(233,210,154,.55)'; x.lineWidth = 3; x.stroke();
+      x.beginPath(); x.arc(cx, cy, 67, 0, Math.PI * 2); x.strokeStyle = 'rgba(212,175,55,.3)'; x.lineWidth = 1.5; x.stroke();
+      x.fillStyle = '#E9D29A'; x.font = '400 82px ' + CJK; x.textBaseline = 'middle';
+      x.fillText(han, cx, cy + 4); x.textBaseline = 'alphabetic';
+    }
+    seal(330, 262, udm.han, false); seal(750, 262, cdm.han, true);
+    x.fillStyle = '#D4AF37'; x.font = '400 64px ' + SERIF; x.fillText('≈', 540, 266);
+    spaced(x, 4); x.fillStyle = '#95A2B9'; x.font = '600 15px ' + SANS; x.fillText('MATCH', 540, 306); spaced(x, 0);
+    spaced(x, 3); x.fillStyle = '#8A97AE'; x.font = '600 16px ' + SANS;
+    x.fillText('YOUR DAY MASTER', 330, 366); x.fillText('THEIR DAY MASTER', 750, 366); spaced(x, 0);
+    x.fillStyle = '#EDF1F8'; x.font = '400 22px ' + SANS;
+    x.fillText(udm.en + ' ' + udm.elem + ' (' + udm.han + ELEM_HAN[udm.elem] + ')', 330, 398);
+    x.fillText(cdm.en + ' ' + cdm.elem + ' (' + cdm.han + ELEM_HAN[cdm.elem] + ')', 750, 398);
+    /* celebrity name — shrinks to fit the frame */
+    x.fillStyle = '#F6E7BE';
+    var nmSize = fitFont(x, p.name, 920, SERIF, 70, 400);
+    x.font = '400 ' + nmSize + 'px ' + SERIF;
+    x.fillText(p.name, W / 2, 480);
+    /* pattern title */
+    spaced(x, 5); x.fillStyle = '#D4AF37'; x.font = '600 21px ' + SANS;
+    x.fillText(p.pattern.toUpperCase(), W / 2, 524); spaced(x, 0);
+    /* verdict sentence (max 2 lines) */
+    var sentence = 'Your chart pattern matches ' + p.name + ' — ' + p.trait + '.';
+    var vSize = 29, vLines;
+    do { x.font = '400 ' + vSize + 'px ' + SANS; vLines = wrapLines(x, sentence, W - 2 * P - 40); vSize -= 2; } while (vLines.length > 2 && vSize > 20);
+    x.fillStyle = '#EDF1F8';
+    vLines.slice(0, 2).forEach(function(l, i){ x.fillText(l, W / 2, 578 + i * 40); });
+    /* divider */
+    x.strokeStyle = 'rgba(212,175,55,.3)'; x.lineWidth = 1.5;
+    x.beginPath(); x.moveTo(150, 676); x.lineTo(W - 150, 676); x.stroke();
+    /* reasons */
+    x.textAlign = 'left';
+    spaced(x, 4); x.fillStyle = '#D4AF37'; x.font = '600 17px ' + SANS;
+    x.fillText('WHY THIS MATCH', 150, 716); spaced(x, 0);
+    x.font = '400 23px ' + SANS;
+    m.reasons.slice(0, 3).forEach(function(r, i){
+      x.fillStyle = '#D4AF37'; x.fillText('◆', 150, 756 + i * 38);
+      x.fillStyle = '#EDF1F8'; x.fillText(r, 182, 756 + i * 38);
+    });
+    /* user's four pillars */
+    spaced(x, 4); x.fillStyle = '#D4AF37'; x.font = '600 17px ' + SANS;
+    x.fillText('YOUR PILLARS', 150, 892); spaced(x, 0);
+    var cols = [
+      { role:'HOUR', s:c.st.unknown ? null : c.res.hour.stem, b:c.st.unknown ? null : c.res.hour.branch },
+      { role:'DAY · SELF', s:c.res.day.stem, b:c.res.day.branch, self:true },
+      { role:'MONTH', s:c.res.month.stem, b:c.res.month.branch },
+      { role:'YEAR', s:c.res.year.stem, b:c.res.year.branch }
+    ];
+    var cw = 166, gap = 14, ch = 64, x0 = (W - (cw * 4 + gap * 3)) / 2, y0 = 916;
+    x.textAlign = 'center';
+    cols.forEach(function(col, i){
+      var cx = x0 + i * (cw + gap);
+      spaced(x, 2); x.font = '600 12px ' + SANS; x.fillStyle = col.self ? '#D4AF37' : '#8A97AE';
+      x.fillText(col.role, cx + cw / 2, 910); spaced(x, 0);
+      [['s', STEMS], ['b', BRANCHES]].forEach(function(pair, k){
+        var cy = y0 + k * (ch + 8), idx = col[pair[0]];
+        rrect(x, cx, cy, cw, ch, 12);
+        if (idx === null){
+          x.fillStyle = 'rgba(255,255,255,.04)'; x.fill();
+          x.setLineDash([6, 5]); x.strokeStyle = 'rgba(255,255,255,.3)'; x.lineWidth = 1.5; x.stroke(); x.setLineDash([]);
+          x.fillStyle = '#95A2B9'; x.font = '400 34px ' + SERIF; x.fillText('?', cx + cw / 2, cy + 44);
+          return;
+        }
+        var item = pair[1][idx];
+        x.fillStyle = EL_HEX[item.elem]; x.fill();
+        if (k === 1){ x.fillStyle = 'rgba(0,0,0,.16)'; x.fill(); }
+        if (col.self && k === 0){ x.strokeStyle = '#E9D29A'; x.lineWidth = 3; x.stroke(); }
+        x.fillStyle = '#FFFFFF'; x.font = '400 34px ' + CJK; x.fillText(item.han, cx + cw / 2, cy + 36);
+        spaced(x, 1); x.font = '600 10.5px ' + SANS; x.fillStyle = 'rgba(255,255,255,.9)';
+        x.fillText((item.en + ' · ' + item.elem).toUpperCase(), cx + cw / 2, cy + 54); spaced(x, 0);
+      });
+    });
+    /* honest pool line + disclaimer */
+    x.textAlign = 'center';
+    x.fillStyle = '#A9B4C8'; x.font = '400 19px ' + SANS;
+    wrapLines(x, 'Matched against our current 10 verified celebrity chart files — new charts are added every week.', W - 200)
+      .slice(0, 2).forEach(function(l, i){ x.fillText(l, W / 2, 1092 + i * 26); });
+    x.fillStyle = '#7F8AA0'; x.font = '400 15.5px ' + SANS;
+    wrapLines(x, 'Entertainment and pattern comparison only, from public birth charts. Not affiliated with, endorsed by, or a prediction about the person named.', W - 180)
+      .slice(0, 2).forEach(function(l, i){ x.fillText(l, W / 2, 1152 + i * 22); });
+    /* footer */
+    x.fillStyle = '#E9D29A'; x.font = '400 30px ' + SERIF;
+    x.fillText('Find your match → truesolarsaju.github.io', W / 2, 1282);
+    return cv;
+  }
+  function buildMatchImage(){
+    var ready = (document.fonts && document.fonts.load)
+      ? Promise.all(['400 60px "Bodoni Moda"', '600 20px "TSS Sans Latin"'].map(function(f){ return document.fonts.load(f); })).catch(function(){})
+      : Promise.resolve();
+    return ready.then(function(){
+      var cv = drawMatchCard();
+      if (!cv) throw new Error('no match');
+      return new Promise(function(resolve, reject){
+        cv.toBlob(function(blob){
+          if (!blob) return reject(new Error('toBlob failed'));
+          var name = 'saju-match-' + lastMatch.person.slug + '.jpg';
+          var file = null;
+          try { file = new File([blob], name, { type:'image/jpeg' }); } catch(e){}
+          matchShareCache = { blob:blob, file:file, name:name };
+          resolve(matchShareCache);
+        }, 'image/jpeg', 0.92);
+      });
+    });
+  }
+  $('matchSaveBtn').addEventListener('click', function(){
+    if (!lastMatch) return;
+    var btn = this; btn.disabled = true; gcEvent('match_card_save');
+    (matchShareCache ? Promise.resolve(matchShareCache) : buildMatchImage()).then(function(img){
+      var url = URL.createObjectURL(img.blob);
+      var a = document.createElement('a'); a.href = url; a.download = img.name;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+      toast('Match card saved');
+    }).catch(function(){ toast('Could not create the image — try again'); })
+      .then(function(){ btn.disabled = false; });
+  });
+  $('matchShareBtn').addEventListener('click', function(){
+    if (!lastMatch) return;
+    gcEvent('cta_click_match_share');
+    var p = lastMatch.person;
+    var text = 'My Korean saju chart pattern matches ' + p.name + ' — ' + p.trait + '. Find yours:';
+    var url = matchShareUrl();
+    function copyLink(){
+      var full = text + ' ' + url;
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(full).then(function(){ toast('Link copied — paste it anywhere'); },
+                                                 function(){ toast(url); });
+      } else toast(url);
+    }
+    function ignoreAbort(e){ if (!e || e.name !== 'AbortError') copyLink(); }
+    var file = matchShareCache && matchShareCache.file;
+    if (file && navigator.canShare && navigator.canShare({ files:[file] })){
+      navigator.share({ files:[file], title:'My Saju Celebrity Match', text:text + ' ' + url }).catch(ignoreAbort);
+    } else if (navigator.share){
+      navigator.share({ title:'My Saju Celebrity Match', text:text, url:url }).catch(ignoreAbort);
+    } else copyLink();
+  });
+
   /* ---- events ---- */
+
   ['birthDate', 'birthTime', 'city', 'lon', 'utcOff'].forEach(function(id){
     $(id).addEventListener('change', function(){ render(); });
     $(id).addEventListener('input', function(){ render(); });
@@ -2818,6 +3354,7 @@ if (typeof module !== 'undefined') module.exports = { compute:compute, STEMS:STE
       if (sheet) sheet.classList.remove('pre');
       var cards = document.querySelectorAll('.res');
       for (var i = 0; i < cards.length; i++) cards[i].hidden = false;
+      if (lastMatch) gcEvent('match_card_view');
       setTimeout(function(){
         var list = document.querySelectorAll('.res');
         for (var j = 0; j < list.length; j++){
