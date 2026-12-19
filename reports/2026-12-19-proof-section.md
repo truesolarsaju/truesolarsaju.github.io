@@ -14,8 +14,8 @@ Commits: `84613d0` (section + images), `55d27f1` (mobile page descriptors in tab
 **Real-data replacements (Muse mockup → live)**
 
 1. **Honest copy / reviews** — the “0 reviews” draft premise is gone (no “0 reviews” text on the page). New copy: *“We're a new one-person studio, so there are no walls of testimonials yet… two verified five-star reviews from Gumroad buyers…”*. Both reviews are verbatim, 5★:
-   - Doğa — “It was a better review than I expected. I'll try again soon it surprised me.” — Verified Gumroad review
-   - Kay Cho — “Very good and informative” — Verified Gumroad review
+   - Buyer #1 — “It was a better review than I expected. I'll try again soon it surprised me.” — Verified Gumroad review
+   - Buyer #2 — “Very good and informative” — Verified Gumroad review
 
    Note under the cards: *“That is the full review history so far: two reviews on Gumroad, both five stars, both from buyers of the 2027 Mini Report. Their wording is unchanged — only the quotation marks were added.”* No discount copy is tied to reviews (the section contains no prices/discounts at all).
 2. **Correction formula** — the demo calls the page's own CORE `compute()` (plus `dstActive()` on the selected city's DST rule), so its numbers always equal the calculator. Default Seoul 1995-05-14 07:12 → **06:40, −32 min, longitude −32.1′**, clock hour pillar **庚辰 (辰 Dragon)** → true-solar hour pillar **己卯 (卯 Rabbit)**. The breakdown mirrors the result card (Clock / DST / Longitude / True solar) and the verdict mirrors the result wording (incl. the “stayed inside the same block” case).
