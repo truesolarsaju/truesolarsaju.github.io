@@ -663,6 +663,98 @@
   .faq details summary::after{content:"+";color:var(--gold);font-size:18px;line-height:1;flex:none}
   .faq details[open] summary::after{content:"–"}
   .faq details .body p{margin:0;font-size:13.5px}
+
+  /* ---------- proof section: verified reviews · AI disclosure · live true solar time demo · free-sample pages ---------- */
+  .proof{max-width:760px;margin-left:auto;margin-right:auto}
+  .proof-lede{margin:-4px 0 0;color:var(--muted);font-size:14px;line-height:1.62}
+  .proof-block{margin:22px 0 0;padding:18px 0 0;border-top:1px solid rgba(212,175,55,.2)}
+  .sub-k{margin:0 0 10px;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  .sub-h{font-family:var(--display);font-weight:400;font-size:clamp(19px,5vw,23px);line-height:1.22;margin:0 0 8px}
+  .sub-p{margin:0 0 14px;color:var(--muted);font-size:13.5px;line-height:1.62}
+
+  /* 01 · reviews */
+  .rv-grid{display:grid;grid-template-columns:1fr;gap:10px}
+  .rv{margin:0;min-width:0;padding:14px 15px 13px;border-radius:13px;background:rgba(10,16,28,.45);border:1px solid rgba(255,255,255,.1)}
+  .rv-stars{color:var(--gold);font-size:15px;line-height:1;letter-spacing:.14em}
+  .rv blockquote{margin:10px 0 12px;font-family:var(--display);font-style:italic;font-size:17px;line-height:1.45;color:var(--ink)}
+  .rv figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 9px;font-size:10.5px;color:var(--gold-2);letter-spacing:.05em}
+  .rv figcaption b{font-family:var(--sans);font-weight:600;color:var(--ink);font-size:12.5px;letter-spacing:.02em}
+  .rv-note{margin:10px 0 0;font-size:11.5px;line-height:1.55;color:var(--muted-2)}
+
+  /* 02 · AI disclosure comparison table */
+  .ai-wrap{margin:14px 0 0;border-radius:13px;border:1px solid rgba(255,255,255,.1);background:rgba(10,16,28,.4);overflow:hidden}
+  .ai-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12.5px;line-height:1.5}
+  .ai-table th,.ai-table td{padding:11px 12px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+  .ai-table thead th{font-family:var(--sans);font-weight:600;font-size:11.5px;letter-spacing:.02em;color:var(--ink);border-bottom:1px solid rgba(212,175,55,.28);background:rgba(255,255,255,.03)}
+  .ai-table thead th span{display:block;margin-top:2px;font-weight:400;font-size:10.5px;letter-spacing:.03em;color:var(--muted-2)}
+  .ai-table thead th.at-us{color:var(--gold-2);background:rgba(212,175,55,.09)}
+  .ai-table thead th.at-us span{color:var(--gold)}
+  .ai-table thead .at-corner{width:24%}
+  .ai-table tbody th{font-weight:600;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-2);width:24%;border-bottom:1px solid rgba(255,255,255,.07)}
+  .ai-table tbody td{color:var(--muted);border-bottom:1px solid rgba(255,255,255,.07)}
+  .ai-table tbody td.at-us{color:var(--ink);background:rgba(212,175,55,.06)}
+  .ai-table tbody tr:last-child th,.ai-table tbody tr:last-child td{border-bottom:0}
+  .ai-note{margin:11px 0 0;font-size:11.5px;line-height:1.55;color:var(--muted-2)}
+  @media (max-width:599.98px){
+    .ai-wrap{border:0;border-radius:0;background:transparent;overflow:visible}
+    .ai-table,.ai-table tbody,.ai-table tr,.ai-table th,.ai-table td{display:block;width:100%}
+    .ai-table thead{display:none}
+    .ai-table tbody tr{margin:0 0 10px;padding:11px 12px 2px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(10,16,28,.45)}
+    .ai-table tbody tr:last-child{margin-bottom:0}
+    .ai-table tbody th{width:auto;padding:0 0 8px;border-bottom:1px solid rgba(255,255,255,.09);color:var(--gold);font-size:10px;letter-spacing:.14em}
+    .ai-table tbody td{width:auto;padding:9px 0 10px;border-bottom:1px solid rgba(255,255,255,.07);background:none}
+    .ai-table tbody tr td:last-child{border-bottom:0}
+    .ai-table tbody td.at-us{background:none;padding-left:10px;border-left:2px solid var(--gold)}
+    .ai-table tbody td::before{content:attr(data-col);display:block;margin-bottom:2px;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2)}
+    .ai-table tbody td.at-us::before{color:var(--gold)}
+  }
+  /* 03 · live true solar time demo */
+  .demo{display:grid;grid-template-columns:1fr;gap:14px}
+  @media (min-width:620px){ .demo{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:18px;align-items:start} }
+  .demo-form{min-width:0}
+  .demo-form .fields{gap:10px}
+  .demo-hint{margin:10px 0 0;font-size:11px;line-height:1.5;color:var(--muted-2)}
+  .demo-out{min-width:0;padding:15px 14px 14px;border-radius:14px;border:1px solid rgba(212,175,55,.25);background:linear-gradient(180deg,rgba(212,175,55,.07),rgba(10,16,28,.35))}
+  .demo-out .tst-time{font-size:clamp(38px,9.5vw,50px)}
+  .demo-day{margin:4px 0 0;font-size:11px;line-height:1.45;color:var(--muted-2)}
+  .demo-out .breakdown{margin:12px 0 0}
+  .demo-out .bd{padding:8px 4px}
+  .demo-out .bd .v{font-size:13.5px}
+  .demo-pillars{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;margin:12px 0 0;padding:10px 11px;border-radius:11px;background:rgba(10,16,28,.45);border:1px solid rgba(255,255,255,.09)}
+  .dp-col{min-width:0;text-align:center}
+  .dp-col .k{display:block;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2)}
+  .dp-col .v{display:block;font-family:var(--cjk);font-size:23px;line-height:1.25;color:var(--ink);margin-top:2px;letter-spacing:.04em}
+  .dp-col.sun .v{color:var(--gold-2)}
+  .dp-col .s{display:block;font-size:10.5px;color:var(--muted);letter-spacing:.03em}
+  .dp-arrow{color:var(--gold);font-size:17px;line-height:1}
+  .demo-out .verdict{margin:12px 0 0;font-size:12.5px;line-height:1.55;padding:9px 0 9px 12px}
+
+  /* 04 · free-sample page preview */
+  .pv-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:0 0 12px}
+  .pv-tabs{display:flex;flex-wrap:wrap;gap:6px}
+  .pv-tab{font-family:var(--sans);font-size:11.5px;letter-spacing:.02em;color:var(--muted);cursor:pointer;padding:7px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:transparent}
+  .pv-tab:hover{color:var(--gold-2);border-color:rgba(212,175,55,.4)}
+  .pv-tab[aria-selected="true"]{color:var(--gold-2);border-color:rgba(212,175,55,.6);background:rgba(212,175,55,.1)}
+  .pv-notes-btn{font-family:var(--sans);font-size:11px;letter-spacing:.03em;color:var(--muted);cursor:pointer;padding:6px 11px;border-radius:999px;border:1px dashed rgba(255,255,255,.22);background:transparent}
+  .pv-notes-btn[aria-pressed="true"]{color:var(--gold-2);border-color:rgba(212,175,55,.55);border-style:solid;background:rgba(212,175,55,.08)}
+  .pv-panel{display:grid;grid-template-columns:1fr;gap:14px;margin:0;align-items:start}
+  .pv-img{border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.14);background:#0a1220;box-shadow:0 14px 34px rgba(0,0,0,.35);max-width:300px;margin:0 auto;width:100%}
+  .pv-img img{display:block;width:100%;height:auto}
+  .pv-side{min-width:0;padding-top:2px}
+  .pv-k{margin:0;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  .pv-side h4{font-family:var(--display);font-weight:400;font-size:20px;line-height:1.25;margin:4px 0 8px}
+  .pv-d{margin:0;font-size:13px;line-height:1.6;color:var(--muted)}
+  .pv-ann{margin:10px 0 0;padding:8px 10px;border-left:2px solid var(--gold);background:linear-gradient(90deg,rgba(212,175,55,.09),transparent 70%);font-size:12px;line-height:1.55;color:var(--muted)}
+  .pv-ann b{color:var(--gold-2);font-weight:600}
+  .pv-cta{margin:16px 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.08);font-size:13px}
+  .pv-cta a{color:var(--gold-2);font-weight:600;text-decoration:underline;text-decoration-color:rgba(233,210,154,.45);text-underline-offset:3px}
+  .pv-cta a:hover{text-decoration-color:var(--gold-2)}
+  .pv-fine{margin:5px 0 0;font-size:11px;color:var(--muted-2)}
+  .proof .verdict b{color:var(--gold-2)}
+  @media (min-width:600px){
+    .rv-grid{grid-template-columns:1fr 1fr}
+    .pv-panel{grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:20px}
+  }
 </style>
 <script type="application/ld+json">
 {
@@ -1078,6 +1170,184 @@
 
   </div>
   </div>
+
+  <!-- PROOF — verified reviews · AI disclosure · live True Solar Time demo · real free-sample pages -->
+  <section class="card proof" id="trust" aria-labelledby="trustTitle">
+    <div class="sec-head">
+      <span class="sec-num" aria-hidden="true">★</span>
+      <h2 id="trustTitle">Proof, in the open</h2>
+      <span class="rule"></span>
+    </div>
+    <p class="proof-lede">We're a new one-person studio, so there are no walls of testimonials yet. Here is what actually exists today: two verified five-star reviews from Gumroad buyers, how the writing is actually made, a live True Solar Time demo running on the same engine as the calculator above, and real pages from the free 21-page sample report.</p>
+
+    <!-- 01 · verified reviews -->
+    <div class="proof-block">
+      <p class="sub-k">01 · Verified reviews</p>
+      <div class="rv-grid">
+        <figure class="rv">
+          <div class="rv-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>“It was a better review than I expected. I'll try again soon it surprised me.”</blockquote>
+          <figcaption><b>Doğa</b><span>Verified Gumroad review</span></figcaption>
+        </figure>
+        <figure class="rv">
+          <div class="rv-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>“Very good and informative”</blockquote>
+          <figcaption><b>Kay Cho</b><span>Verified Gumroad review</span></figcaption>
+        </figure>
+      </div>
+      <p class="rv-note">That is the full review history so far: two reviews on Gumroad, both five stars, both from buyers of the 2027 Mini Report. Their wording is unchanged — only the quotation marks were added.</p>
+    </div>
+
+    <!-- 02 · AI disclosure and the human-made rules -->
+    <div class="proof-block">
+      <p class="sub-k">02 · How the writing is made</p>
+      <h3 class="sub-h">Yes, AI writes it. The rules are human-made.</h3>
+      <p class="sub-p">The rules, the prompt, the structure and the quality checks are designed by a person — the prose is drafted inside them with AI writing tools, and we say so plainly. The difference is not how long a report is; it is what governs the text.</p>
+      <div class="ai-wrap">
+        <table class="ai-table" aria-label="Uncontrolled AI report compared with the True Solar Saju report">
+          <thead>
+            <tr>
+              <td class="at-corner" aria-hidden="true"></td>
+              <th scope="col">Uncontrolled AI report<span>40–70 pages · no rules</span></th>
+              <th scope="col" class="at-us">True Solar Saju report<span>~20 pages · human-designed control</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">What governs the text</th>
+              <td data-col="Uncontrolled AI report">Whatever the model generates next — no rules, no checklist</td>
+              <td data-col="True Solar Saju report" class="at-us">Rules, prompt, structure and quality checks designed by a human</td>
+            </tr>
+            <tr>
+              <th scope="row">What you actually read</th>
+              <td data-col="Uncontrolled AI report">Long, but the same lines repeat for every person</td>
+              <td data-col="True Solar Saju report" class="at-us">Your True Solar Time chart, your question, the months you are reading about</td>
+            </tr>
+            <tr>
+              <th scope="row">Before it is sent to you</th>
+              <td data-col="Uncontrolled AI report">No defined check</td>
+              <td data-col="True Solar Saju report" class="at-us">Held back unless the quality checks pass against the computed chart</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="ai-note">How it is written: charts, pillars and timings are computed in code; the written reading is drafted with AI writing tools under the studio's direction and checked against the computed chart before it is sent. For entertainment and reflection only — not medical, legal, financial or psychological advice.</p>
+    </div>
+
+    <!-- 03 · live true solar time demo (calls the CORE compute() used by the calculator) -->
+    <div class="proof-block">
+      <p class="sub-k">03 · The correction, live</p>
+      <h3 class="sub-h">See the sun move the hour pillar</h3>
+      <p class="sub-p">Your clock follows a time zone's standard meridian, not the sun at your birthplace. The calculator corrects for the difference at 4 minutes per degree — plus −60 minutes when daylight saving was in effect. Change the city, date or time and watch the hour pillar move; this demo runs the same engine as the calculator above.</p>
+      <div class="demo">
+        <div class="demo-form">
+          <div class="fields">
+            <div class="field full">
+              <label class="lbl" for="tsCity">Birth city</label>
+              <select id="tsCity"></select>
+            </div>
+            <div class="field">
+              <label class="lbl" for="tsDate">Date</label>
+              <input type="date" id="tsDate" min="1900-01-01" max="2100-12-31" value="1995-05-14">
+            </div>
+            <div class="field">
+              <label class="lbl" for="tsTime">Clock time</label>
+              <input type="time" id="tsTime" value="07:12">
+            </div>
+          </div>
+          <p class="demo-hint">Default: Seoul at 07:12 — the sun runs about 32 minutes behind the clock, so the hour moves from 辰 (Dragon) to 卯 (Rabbit).</p>
+        </div>
+        <div class="demo-out" aria-live="polite">
+          <div class="tst-top">
+            <div class="tst-time demo-time" id="tsTst">06:40</div>
+            <div class="shift-badge" id="tsShift">−32 min</div>
+          </div>
+          <p class="demo-day" id="tsDay" hidden></p>
+          <div class="breakdown" id="tsBreak"></div>
+          <div class="demo-pillars">
+            <div class="dp-col">
+              <span class="k">Clock-hour pillar</span>
+              <span class="v" id="tsClockHour">庚辰</span>
+              <span class="s" id="tsClockBranch">辰 · Dragon</span>
+            </div>
+            <span class="dp-arrow" aria-hidden="true">→</span>
+            <div class="dp-col sun">
+              <span class="k">True-solar hour pillar</span>
+              <span class="v" id="tsSunHour">己卯</span>
+              <span class="s" id="tsSunBranch">卯 · Rabbit</span>
+            </div>
+          </div>
+          <div class="verdict" id="tsVerdict">Clock time points to the <b>庚辰</b> hour (辰 Dragon); true solar time lands in the <b>己卯</b> hour (卯 Rabbit) — a different hour pillar.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 04 · real pages from the free 21-page sample -->
+    <div class="proof-block">
+      <p class="sub-k">04 · Inside the free 21-page sample</p>
+      <h3 class="sub-h">Read it before you buy anything</h3>
+      <p class="sub-p">Every tab below is a real page from the free sample PDF on Gumroad — a complete example reading for a sample chart (Avery Lin, Toronto). Every page carries the SAMPLE watermark.</p>
+      <div class="pv-head">
+        <div class="pv-tabs" role="tablist" aria-label="Free sample pages">
+          <button type="button" class="pv-tab" role="tab" id="pvTab0" aria-controls="pvPanel0" aria-selected="true">Cover</button>
+          <button type="button" class="pv-tab" role="tab" id="pvTab1" aria-controls="pvPanel1" aria-selected="false" tabindex="-1">Four Pillars</button>
+          <button type="button" class="pv-tab" role="tab" id="pvTab2" aria-controls="pvPanel2" aria-selected="false" tabindex="-1">2027 at a glance</button>
+          <button type="button" class="pv-tab" role="tab" id="pvTab3" aria-controls="pvPanel3" aria-selected="false" tabindex="-1">Monthly roadmap</button>
+          <button type="button" class="pv-tab" role="tab" id="pvTab4" aria-controls="pvPanel4" aria-selected="false" tabindex="-1">30-day checklist</button>
+        </div>
+        <button type="button" class="pv-notes-btn" id="pvNotesBtn" aria-pressed="false">Page notes</button>
+      </div>
+      <div class="pv-panels">
+        <figure class="pv-panel" id="pvPanel0" role="tabpanel" aria-labelledby="pvTab0">
+          <div class="pv-img"><img src="/trust/sample-cover.webp" width="900" height="1274" loading="lazy" decoding="async" alt="Free sample page 1: cover of the Personalized Saju Strategy Report, prepared for Avery Lin"></div>
+          <figcaption class="pv-side">
+            <p class="pv-k">Page 1 of 21</p>
+            <h4>Cover</h4>
+            <p class="pv-d">A complete 21-page example report for a fictional sample chart — Avery Lin of Toronto — covering Dec 2026 to Nov 2027.</p>
+            <p class="pv-ann" hidden><b>Note:</b> the sample chart is invented, not a customer's birth data.</p>
+          </figcaption>
+        </figure>
+        <figure class="pv-panel" id="pvPanel1" role="tabpanel" aria-labelledby="pvTab1" hidden>
+          <div class="pv-img"><img src="/trust/sample-four-pillars.webp" width="900" height="1274" loading="lazy" decoding="async" alt="Free sample page 2: Your Four Pillars chart with Day Master Jia Wood and the True Solar Time correction bar"></div>
+          <figcaption class="pv-side">
+            <p class="pv-k">Page 2 of 21</p>
+            <h4>Your Four Pillars</h4>
+            <p class="pv-d">The natal chart and five-element balance — with the True Solar Time bar: clock 10:40 became 09:22 (−78 min at Toronto, with daylight saving).</p>
+            <p class="pv-ann" hidden><b>Note:</b> this is the same longitude and daylight-saving correction the calculator above applies to your own chart.</p>
+          </figcaption>
+        </figure>
+        <figure class="pv-panel" id="pvPanel2" role="tabpanel" aria-labelledby="pvTab2" hidden>
+          <div class="pv-img"><img src="/trust/sample-year-timing.webp" width="900" height="1274" loading="lazy" decoding="async" alt="Free sample page 3: Strategy and Timing — your year at a glance with twelve month pillars in four quarters"></div>
+          <figcaption class="pv-side">
+            <p class="pv-k">Page 3 of 21</p>
+            <h4>2027 at a glance</h4>
+            <p class="pv-d">The year ahead in four quarters: all twelve month pillars from Dec 2026 to Nov 2027, with the 10-year luck cycle behind them.</p>
+            <p class="pv-ann" hidden><b>Note:</b> each month starts at its solar term, not on the 1st of the month.</p>
+          </figcaption>
+        </figure>
+        <figure class="pv-panel" id="pvPanel3" role="tabpanel" aria-labelledby="pvTab3" hidden>
+          <div class="pv-img"><img src="/trust/sample-monthly-roadmap.webp" width="900" height="1274" loading="lazy" decoding="async" alt="Free sample page 13: 12-Month Timing Roadmap with a theme and tactical actions for each month"></div>
+          <figcaption class="pv-side">
+            <p class="pv-k">Page 13 of 21</p>
+            <h4>12-month timing roadmap</h4>
+            <p class="pv-d">One block per month: its pillar, its theme, a career-and-wealth action, a relationship note and a tactical move.</p>
+            <p class="pv-ann" hidden><b>Note:</b> the same 12 months as the p.3 summary — with the action behind each one.</p>
+          </figcaption>
+        </figure>
+        <figure class="pv-panel" id="pvPanel4" role="tabpanel" aria-labelledby="pvTab4" hidden>
+          <div class="pv-img"><img src="/trust/sample-30-day-checklist.webp" width="900" height="1274" loading="lazy" decoding="async" alt="Free sample page 21: 30-Day Execution Checklist with dated steps from day 1 to day 30"></div>
+          <figcaption class="pv-side">
+            <p class="pv-k">Page 21 of 21</p>
+            <h4>30-day execution checklist</h4>
+            <p class="pv-d">The report closes with dated steps from day 1 to day 30, sized to fit a normal working week.</p>
+            <p class="pv-ann" hidden><b>Note:</b> the last page of the sample — work it in order.</p>
+          </figcaption>
+        </figure>
+      </div>
+      <p class="pv-cta"><a data-gc="cta_click_sample_21" href="https://truesolarsaju.gumroad.com/l/true-solar-saju-preview?utm_source=calculator&amp;utm_medium=trust&amp;utm_campaign=sample" target="_blank" rel="noopener">Read the full 21-page free sample on Gumroad →</a></p>
+      <p class="pv-fine">Free PDF · 21 pages · fictional sample chart (Avery Lin, Toronto)</p>
+    </div>
+  </section>
 
   <!-- COUPLE CHEMISTRY TEASER -->
   <section class="card couple" id="couple" aria-labelledby="coupleTitle">
@@ -2540,6 +2810,137 @@ if (typeof module !== 'undefined') module.exports = { compute:compute, STEMS:STE
     run();
   });
 
+})();
+</script>
+<script>
+/* ============================================================
+   PROOF SECTION — the True Solar Time demo calls the CORE compute()
+   above, so its numbers always match the calculator; the sample
+   preview tabs switch between real pages of the free sample PDF.
+   ============================================================ */
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* ---- live True Solar Time demo ---- */
+  var citySel = $('tsCity'), dateIn = $('tsDate'), timeIn = $('tsTime');
+  if (citySel && dateIn && timeIn){
+    var groups = {};
+    CITIES.forEach(function(c){
+      if (!groups[c.g]){
+        var og = document.createElement('optgroup');
+        og.label = c.g;
+        citySel.appendChild(og); groups[c.g] = og;
+      }
+      var op = document.createElement('option');
+      op.value = c.key; op.textContent = c.name;
+      groups[c.g].appendChild(op);
+    });
+    citySel.value = 'seoul';
+
+    var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    function cityByKey(key){
+      for (var i = 0; i < CITIES.length; i++) if (CITIES[i].key === key) return CITIES[i];
+      return CITIES[0];
+    }
+    function renderTS(){
+      var c = cityByKey(citySel.value);
+      var dp = (dateIn.value || '1995-05-14').split('-').map(Number);
+      var tp = (timeIn.value || '07:12').split(':').map(Number);
+      if (dp.length !== 3 || isNaN(dp[0]) || isNaN(dp[1]) || isNaN(dp[2]) || tp.length < 2 || isNaN(tp[0])) return;
+      var y = dp[0], m = dp[1], d = dp[2], hh = tp[0], mm = tp[1] || 0;
+      var dst = dstActive(c.dst, y, m, d);
+      var res = compute({ y:y, m:m, d:d, hh:hh, mm:mm, lon:c.lon, mer:c.mer, dst:dst });
+
+      $('tsTst').innerHTML = res.tstLabel.slice(0, 2) + '<span>:</span>' + res.tstLabel.slice(3);
+      var shiftAbs = Math.abs(Math.round(res.shift));
+      $('tsShift').textContent = shiftAbs === 0 ? '±0 min' : (res.shift < 0 ? '−' : '+') + shiftAbs + ' min';
+
+      if (res.dayShift !== 0){
+        var dd = new Date(Date.UTC(y, m - 1, d));
+        dd.setUTCDate(dd.getUTCDate() + res.dayShift);
+        $('tsDay').hidden = false;
+        $('tsDay').textContent = 'True solar time falls on ' + dd.getUTCDate() + ' ' + MON[dd.getUTCMonth()] + ' ' + dd.getUTCFullYear() + ' — the day pillar follows the true-solar date.';
+      } else {
+        $('tsDay').hidden = true; $('tsDay').textContent = '';
+      }
+
+      var lmtTxt = (res.lmt >= 0 ? '+' : '−') + Math.abs(res.lmt).toFixed(1).replace(/\.0$/, '') + '′';
+      $('tsBreak').innerHTML =
+        '<div class="bd"><div class="k">Clock</div><div class="v">' + pad2(hh) + ':' + pad2(mm) + '</div></div>' +
+        '<div class="bd' + (res.dstMin ? ' neg' : '') + '"><div class="k">DST</div><div class="v">' + (res.dstMin ? '−60′' : '—') + '</div></div>' +
+        '<div class="bd ' + (res.lmt < 0 ? 'neg' : 'pos') + '"><div class="k">Longitude</div><div class="v">' + lmtTxt + '</div></div>' +
+        '<div class="bd final"><div class="k">True solar</div><div class="v">' + res.tstLabel + '</div></div>';
+
+      var clkB = BRANCHES[res.hour.clockBranch], sunB = BRANCHES[res.hour.branch];
+      var clkStem = STEMS[mod((res.day.stem % 5) * 2 + res.hour.clockBranch, 10)];
+      var sunStem = STEMS[res.hour.stem];
+      $('tsClockHour').textContent = clkStem.han + clkB.han;
+      $('tsClockBranch').textContent = clkB.han + ' · ' + clkB.animal;
+      $('tsSunHour').textContent = sunStem.han + sunB.han;
+      $('tsSunBranch').textContent = sunB.han + ' · ' + sunB.animal;
+
+      var vb = $('tsVerdict');
+      if (res.changedHour){
+        vb.className = 'verdict';
+        vb.innerHTML = 'Clock time points to the <b>' + clkStem.han + clkB.han + '</b> hour (' + clkB.han + ' ' + clkB.animal +
+          '); true solar time lands in the <b>' + sunStem.han + sunB.han + '</b> hour (' + sunB.han + ' ' + sunB.animal + ') — a different hour pillar.';
+      } else {
+        vb.className = 'verdict hold';
+        var into = Math.floor((res.tod - ((res.hour.branch * 2 + 23) % 24) * 60 + 1440) % 1440);
+        vb.innerHTML = 'The correction stayed inside the same two-hour block: the <b>' + sunB.han + ' (' + sunB.animal + ')</b> hour holds, ' +
+          into + ' minutes in. ' + (120 - into) + ' more minutes would cross into the next hour pillar.';
+      }
+    }
+    citySel.addEventListener('change', renderTS);
+    dateIn.addEventListener('input', renderTS);
+    dateIn.addEventListener('change', renderTS);
+    timeIn.addEventListener('input', renderTS);
+    timeIn.addEventListener('change', renderTS);
+    renderTS();
+  }
+
+  /* ---- free-sample preview tabs + page notes ---- */
+  var tabs = [].slice.call(document.querySelectorAll('.pv-tab'));
+  var panels = [].slice.call(document.querySelectorAll('.pv-panel'));
+  function selectTab(i){
+    tabs.forEach(function(t, k){
+      var on = (k === i);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      if (panels[k]) panels[k].hidden = !on;
+    });
+  }
+  tabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ selectTab(i); });
+    t.addEventListener('keydown', function(e){
+      var n = null;
+      if (e.key === 'ArrowRight') n = (i + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft') n = (i - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') n = 0;
+      else if (e.key === 'End') n = tabs.length - 1;
+      if (n === null) return;
+      e.preventDefault();
+      selectTab(n); tabs[n].focus();
+    });
+  });
+  var notesBtn = $('pvNotesBtn');
+  if (notesBtn){
+    notesBtn.addEventListener('click', function(){
+      var on = notesBtn.getAttribute('aria-pressed') !== 'true';
+      notesBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      [].slice.call(document.querySelectorAll('.pv-ann')).forEach(function(el){ el.hidden = !on; });
+    });
+  }
+
+  /* warm the hidden sample pages after the page settles, so tab clicks are instant */
+  var preload = function(){
+    [].slice.call(document.querySelectorAll('.pv-panel img')).forEach(function(img){
+      var src = img.getAttribute('src');
+      if (src && !img.complete){ var pre = new Image(); pre.src = src; }
+    });
+  };
+  if (window.requestIdleCallback) window.requestIdleCallback(preload, { timeout: 4000 });
+  else setTimeout(preload, 2500);
 })();
 </script>
 </body>
