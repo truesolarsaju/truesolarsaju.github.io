@@ -1,7 +1,34 @@
 {
   "_readme": "Source data for /charts/. Build with `node tools/build-charts.js` (add --og to redraw the share images), then check with `python3 tools/verify-charts.py`. Pillars are NOT typed by hand for the page: the build computes them with the calculator's CORE engine from index.html and stops if they differ from `expect`. Birth data here is the public record of public figures only.",
-  "published": "2026-12-19",
+  "published": "2026-12-20",
   "people": [
+    {
+      "slug": "robert-downey-jr",
+      "name": "Robert Downey Jr.",
+      "episode": "ep12",
+      "type": "event",
+      "birth": { "date": "1965-04-04", "time": "13:10", "place": "Manhattan, New York City, USA", "lon": -73.9857, "mer": -75, "dst": "us",
+                 "source": "publicly reported birth time (Astro-Databank, Rodden rating A); clock 1:10 PM EST, true solar time 13:14, the same Goat hour 己未" },
+      "expect": { "year": "乙巳", "month": "己卯", "day": "戊子", "hour": "己未" },
+      "keyword": "The Rat Under His Day",
+      "metaDescription": "Robert Downey Jr.'s Korean Saju (BaZi, Four Pillars) birth chart: a Yang Earth Day Master sitting on the Rat, his Direct Wealth star, and a December 2026 Rat month that repeats it as Avengers: Doomsday opens.",
+      "lede": "Robert Downey Jr. is a <b>Yang Earth</b> Day Master, the mountain, sitting on <b>子 Rat</b>, born in a <b>己卯</b> month: Yin Earth over the Rabbit. Born 4 April 1965 at 13:10 EST in Manhattan, New York City, his hour pillar is <b>己未</b> (true solar time 13:14, the same Goat hour).",
+      "highlight": ["day"],
+      "keyChars": ["子"],
+      "section": {
+        "label": "Avengers: Doomsday opening day",
+        "date": "2026-12-18",
+        "eventPlace": { "lon": -73.9857, "mer": -75, "dst": "us" },
+        "fact": "On <b>18 December 2026</b> <i>Avengers: Doomsday</i> opened in US theaters with Robert Downey Jr. back as the villain Doctor Doom; its first day took <b>$180 million</b>, the biggest opening day in box-office history (a $105 million Friday, including $75 million in previews).",
+        "relationTitle": "子 · the December 2026 Rat month repeats the Rat under his day pillar",
+        "relation": "His day pillar is <b>戊子</b>: Yang Earth over the <b>子 Rat</b>. For a 戊 Earth Day Master, 子's main qi 癸 Yin Water is the <b>Direct Wealth</b> (正財) star: money you count and keep — budgets, receipts, price tags. It is the only Water in his four pillars. In <b>2026 ({eventYearGZ})</b> the year branch is 午 Horse, which clashes that 子 Rat (子午沖); the {eventMonthGZ} month of December puts the <b>子 Rat</b> itself back on the month branch — the same character as the one under his day pillar — the month <i>Avengers: Doomsday</i> opened with the biggest opening day on record."
+      },
+      "summary": [
+        "<b>Day Master Yang Earth (戊):</b> the mountain — steady, immovable, slow to move.",
+        "<b>Key star:</b> Direct Wealth (子 · 正財) on his day branch — money you count and keep: budgets, receipts, price tags.",
+        "<b>December 2026 (庚子 month):</b> the Rat repeats the 子 of his day pillar while the 2026 午 Horse year clashes it (子午沖)."
+      ]
+    },
     {
       "slug": "anya-taylor-joy",
       "name": "Anya Taylor-Joy",
