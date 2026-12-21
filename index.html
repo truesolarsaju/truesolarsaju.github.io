@@ -574,8 +574,8 @@
   @media (max-width:939.98px){
     .sheet:not(.pre){display:flex;flex-direction:column}
     .sheet:not(.pre) .col{display:contents}
-    .ord-input{order:0} .ord-load{order:1} .ord-dm{order:2} .ord-match{order:3} .ord-launch{order:4} .ord-y27{order:5} .ord-tst{order:6}
-    .ord-pil{order:7} .ord-el{order:8} .ord-cta{order:9}
+    .ord-input{order:0} .ord-load{order:1} .ord-dm{order:2} .ord-payoff{order:3} .ord-match{order:4} .ord-launch{order:5} .ord-y27{order:6} .ord-tst{order:7}
+    .ord-pil{order:8} .ord-el{order:9} .ord-cta{order:10}
   }
   .res.is-off{display:none !important}
 
@@ -1032,6 +1032,89 @@
     .match-duo{gap:6px}
   }
   @media (prefers-reduced-motion:reduce){ .match-meter .track i{transition:none} }
+
+  /* ============================================================
+     CONVERSION TOP 3 (2026-12-22) — mobile hero diet, 2027
+     Pressure-or-Payoff card, $1 CTA sample-page preview + trust line
+     ============================================================ */
+  .hero h1{text-wrap:balance}
+  .more-links{margin:2px auto 22px;max-width:560px;text-align:center}
+  .more-links .hero-feature{margin:0 auto}
+  .more-links .couple-jump{margin-top:10px}
+
+  /* 2027 Pressure-or-Payoff Card (accent set per 2027 Ten-God category via data-cat) */
+  .payoff-card{--po:#EFD48A;--po-aura:rgba(233,210,154,.16);--po-line:rgba(233,210,154,.42);
+    overflow:hidden;
+    background:radial-gradient(120% 100% at 50% 0%, var(--po-aura), transparent 62%),
+      linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.014))}
+  .payoff-card[data-cat="pressure"]{--po:#F28C76;--po-aura:rgba(200,64,47,.20);--po-line:rgba(242,140,118,.48)}
+  .payoff-card[data-cat="wealth"]{--po:#8FD9A8;--po-aura:rgba(63,156,94,.18);--po-line:rgba(143,217,168,.45)}
+  .payoff-card[data-cat="spotlight"]{--po:#8FD3F0;--po-aura:rgba(46,111,208,.22);--po-line:rgba(143,211,240,.45)}
+  .payoff-card[data-cat="reset"]{--po:#C9B8FF;--po-aura:rgba(150,120,255,.20);--po-line:rgba(201,184,255,.45)}
+  .po-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 2px}
+  .po-year{display:inline-flex;align-items:center;gap:6px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .po-year b{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:7px;
+    border:1px solid var(--po-line);background:rgba(10,16,28,.55);font-family:var(--cjk);font-size:16px;font-weight:500;
+    letter-spacing:0;color:var(--po);line-height:1}
+  .po-year span{margin-left:4px}
+  .po-kicker{margin:0;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted-2);font-weight:600}
+  .po-stamp-wrap{text-align:center;margin:12px 0 0}
+  .po-stamp{display:inline-block;padding:9px 20px 8px;border:1.6px solid var(--po);border-radius:11px;
+    font-family:var(--display);font-weight:400;font-size:clamp(30px,9.4vw,44px);line-height:1.05;letter-spacing:.045em;
+    color:var(--po);text-shadow:0 0 24px var(--po-aura);
+    box-shadow:inset 0 0 28px var(--po-aura), 0 0 28px var(--po-aura);
+    background:linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.012));
+    transform:rotate(-1.3deg)}
+  .po-rel{margin:14px auto 0;max-width:46ch;text-align:center;font-size:13.5px;line-height:1.6;color:var(--muted)}
+  .po-rel b{color:var(--po);font-weight:600}
+  .po-rows{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .po-row{padding:10px 12px;border-radius:11px;background:rgba(10,16,28,.42);border:1px solid rgba(255,255,255,.09)}
+  .po-rowtop{display:flex;align-items:center;gap:8px}
+  .po-area{flex:none;width:56px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2);font-weight:600}
+  .po-bar{flex:1;display:flex;gap:4px;min-width:0}
+  .po-bar i{flex:1;height:5px;border-radius:4px;background:rgba(255,255,255,.1)}
+  .po-bar i.on{background:var(--po);box-shadow:0 0 10px var(--po-aura)}
+  .po-lvl{flex:none;width:46px;text-align:right;font-family:var(--display);font-size:14px;line-height:1.1;color:var(--po);letter-spacing:.02em}
+  .po-desc{margin:5px 0 0 64px;font-size:12.5px;line-height:1.5;color:var(--ink)}
+  .po-celeb{margin:14px 0 0;padding:10px 12px;border-radius:11px;border:1px dashed var(--po-line);
+    background:rgba(212,175,55,.04);text-align:center;font-size:12.5px;line-height:1.5;color:var(--muted)}
+  .po-celeb b{display:block;margin:0 0 1px;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted-2);font-weight:600}
+  .po-celeb a{display:inline-block;font-family:var(--display);font-size:20px;line-height:1.2;color:var(--po);
+    text-decoration:none;border-bottom:1px solid var(--po-line);padding-bottom:1px}
+  .po-tease{margin:14px 0 0;padding:8px 12px 10px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(10,16,28,.45)}
+  .po-tease-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0}
+  .po-tease-row + .po-tease-row{border-top:1px solid rgba(255,255,255,.07)}
+  .po-tease-k{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted-2);font-weight:600}
+  .po-tease-v{flex:none;font-family:var(--display);font-size:18px;line-height:1.2;color:var(--po);white-space:nowrap;
+    filter:blur(5px);-webkit-user-select:none;user-select:none;pointer-events:none}
+  .po-tease-note{margin:6px 0 0;text-align:center;font-size:10.5px;letter-spacing:.04em;color:var(--muted-2)}
+  .po-cta{width:100%;margin:14px 0 0;text-align:center;font-size:14px;padding:13px 14px}
+  .po-fine{margin:9px 0 0;text-align:center;font-size:10.5px;line-height:1.5;color:var(--muted-2)}
+
+  /* $1 CTA — real 2027 sample-page preview + trust line */
+  .cta-preview{margin:0 auto 12px;max-width:420px;padding:6px;border-radius:14px;border:1px solid rgba(212,175,55,.42);
+    background:linear-gradient(180deg, rgba(212,175,55,.12), rgba(255,255,255,.02));box-shadow:0 12px 30px rgba(0,0,0,.32)}
+  .cta-preview img{display:block;width:100%;height:auto;border-radius:9px}
+  .cta-preview figcaption{margin:7px 2px 1px;text-align:center;font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted-2)}
+  .cta-card .cta-trust{margin:0 auto 14px;max-width:40ch;font-size:12.5px;line-height:1.55;color:var(--ink)}
+
+  /* mobile first-screen diet: no promo strip / nav exits / orbit above the form */
+  @media (max-width:639px){
+    .launch-strip{display:none}
+    .tn-links,.tn-cta{display:none}
+    .tn-brand{display:flex}
+    .topnav-in{justify-content:flex-start}
+    .wrap{padding-top:14px}
+    .hero{padding:2px 0 12px}
+    .orbit{display:none}
+    .eyebrow{margin-bottom:8px}
+    .hero h1{font-size:clamp(25px,7.3vw,34px);margin-bottom:9px}
+    .lede{font-size:14px;line-height:1.55}
+    .card{padding:20px 16px}
+    .fields{gap:10px 12px}
+    .calc-actions{margin-top:10px;padding-top:10px}
+    .po-tease-k{letter-spacing:.1em}
+  }
 </style>
 <script type="application/ld+json">
 {
@@ -1195,11 +1278,10 @@
       <circle cx="76" cy="86" r="1.6" fill="#E9D29A" opacity=".8"/>
       <circle cx="440" cy="34" r="1.4" fill="#E9D29A" opacity=".6"/>
     </svg>
-    <p class="eyebrow">True Solar Saju · Korean Astrology</p>
-    <h1>Korean Saju, calculated<br><em>from the sun, not the clock.</em></h1>
-    <p class="lede">Your birthplace longitude and daylight saving, corrected before your chart is built.</p>
+    <p class="eyebrow">Free 2027 Solar Check</p>
+    <h1>See what 2027 <em>actually hits</em> in your chart.</h1>
+    <p class="lede">Same year, totally different fallout. Enter your birthday and city for your solar-adjusted Korean Saju.</p>
     <p class="lede no-signup">No sign-up. Your birth data is never stored on our servers.</p>
-    <p class="hero-feature"><span class="tag">New</span>Explore <a href="/charts/">Celebrity Charts</a> — free Saju (BaZi) birth charts of Jung Kook, Zendaya, Taylor Swift and more →</p>
   </header>
 
   <div class="sheet pre">
@@ -1221,7 +1303,7 @@
         <label class="lbl" for="birthTime">Clock time</label>
         <input type="time" id="birthTime" value="09:30">
         <label class="tu" for="timeUnknown" title="We read your year, month and day pillars, including your Day Master; the hour pillar stays open.">
-          <input type="checkbox" id="timeUnknown"> I don't know it
+          <input type="checkbox" id="timeUnknown"> I don't know my birth time
         </label>
       </div>
       <div class="field geo">
@@ -1266,14 +1348,11 @@
       </div>
     </div>
     <div class="calc-actions">
-      <p class="calc-note">Instant True Solar Time + Day Master Result (Free)</p>
-      <button class="btn calc-btn" id="calcBtn" type="button">Calculate My True Solar Chart</button>
+      <p class="calc-note">Free · instant True Solar Time, Day Master &amp; 2027 verdict</p>
+      <button class="btn calc-btn" id="calcBtn" type="button">Check My 2027</button>
       <button class="btn-ghost" id="sampleBtn" type="button">Try Sample (Elena Vance)</button>
       <p class="calc-err" id="calcErr" hidden>Please enter your birth date and time first, or tick “I don't know my birth time”.</p>
       <p class="calc-err" id="geoErr" hidden>Please select or enter your birth country and city.</p>
-      <a class="couple-jump" href="#couple">♡ Comparing two charts? Check your Saju chemistry →</a>
-      <a class="couple-jump" href="/wealth-test/">✦ 10-second test: your wealth archetype &amp; 2027 peak month →</a>
-      <a class="couple-jump" href="/charts/">☉ Celebrity birth charts: Jung Kook, Zendaya, Taylor Swift &amp; more →</a>
     </div>
   </section>
 
@@ -1386,6 +1465,30 @@
     <p class="share-note">The image shows your pillars and Day Master only — no birth date or place.</p>
   </section>
 
+  <!-- 2027 PRESSURE-OR-PAYOFF CARD — Day Master vs the 2027 丁 year stem (client-side, from CORE + CELEB_MATCH) -->
+  <section class="card res ord-payoff payoff-card" id="secPayoff" aria-labelledby="payoffTitle" hidden>
+    <div class="sec-head">
+      <span class="sec-num" aria-hidden="true">丁</span>
+      <h2 id="payoffTitle">2027 Pressure-or-Payoff Card</h2>
+      <span class="rule"></span>
+    </div>
+    <div class="po-top">
+      <div class="po-year"><b>丁</b><b>未</b><span>2027 · Yin Fire · Goat</span></div>
+      <p class="po-kicker">Your year stamp</p>
+    </div>
+    <div class="po-stamp-wrap"><div class="po-stamp" id="poStamp">—</div></div>
+    <p class="po-rel" id="poRel">—</p>
+    <ul class="po-rows" id="poRows" aria-label="2027 outlook by area"></ul>
+    <p class="po-celeb" id="poCelebWrap" hidden></p>
+    <div class="po-tease" aria-label="Locked 2027 timing">
+      <div class="po-tease-row"><span class="po-tease-k">Peak opportunity month</span><span class="po-tease-v" id="poPeak" aria-hidden="true">—</span></div>
+      <div class="po-tease-row"><span class="po-tease-k">2 tricky months</span><span class="po-tease-v" id="poTricky" aria-hidden="true">—</span></div>
+      <p class="po-tease-note">🔒 Unlocked in your $1 2027 Mini Report</p>
+    </div>
+    <a class="btn po-cta" data-gc="cta_click_mini_1_payoff" href="https://truesolarsaju.gumroad.com/l/2027-saju-mini/FIRST10?utm_source=calculator&amp;utm_medium=payoff_card&amp;utm_campaign=first10" target="_blank" rel="noopener">Unlock My 2027 Map · <s>$9</s> $1</a>
+    <p class="po-fine">Entertainment and reflection only — computed from your Day Master and the 2027 丁未 year stem.</p>
+  </section>
+
   <!-- CELEBRITY MATCH — CELEB_MATCH (MATCH block above) scores the same chart against the 13 /charts/ files -->
   <section class="card res ord-match match-card" id="secMatch" aria-labelledby="matchTitle" hidden>
     <div class="sec-head">
@@ -1469,6 +1572,11 @@
     <p class="cta-eyebrow">Your next step</p>
     <h3>2027 Is Weeks Away. Read It for Your Chart.</h3>
     <p>You have read four of your eight characters on this page. The 2027 Mini reads the year that is about to start: all twelve months of the Red Goat year, each with the move that works for your chart and the one to watch.</p>
+    <figure class="cta-preview">
+      <img src="/trust/sample-2027-mini-preview.webp" width="695" height="514" alt="Sample page from the 2027 Mini Report: the 2027 Red Goat Year pillar 丁未, with the month-by-month details blurred">
+      <figcaption>Real 2027 Mini Report page · sample copy, details blurred</figcaption>
+    </figure>
+    <p class="cta-trust">Solar-adjusted to your birth city—zero copy-paste horoscopes. 8–10-page personalized PDF, $1 for our first 10 readers (normally $9, code FIRST10 until Dec 31).</p>
     <a class="btn" data-gc="cta_click_mini_9" href="https://truesolarsaju.gumroad.com/l/2027-saju-mini/FIRST10?utm_source=calculator&amp;utm_medium=cta&amp;utm_campaign=first10" target="_blank" rel="noopener">See What 2027 Does to You · <s>$9</s> $1</a>
     <p class="tiny">Launch offer · code FIRST10 applied · 8–10-page English PDF · every month of 2027 · emailed <span class="nw">usually within 10 min</span> (up to 24h)</p>
     <div class="ladder">
@@ -1516,6 +1624,13 @@
   </section>
 
   </div>
+  </div>
+
+  <!-- MORE FREE TOOLS — kept below the calculator/results so the first screen focuses on the form -->
+  <div class="more-links" aria-label="More free tools">
+    <p class="hero-feature"><span class="tag">New</span>Explore <a href="/charts/">Celebrity Charts</a> — free Saju (BaZi) birth charts of Jung Kook, Zendaya, Taylor Swift and more →</p>
+    <a class="couple-jump" href="#couple">♡ Comparing two charts? Check your Saju chemistry →</a>
+    <a class="couple-jump" href="/wealth-test/">✦ 10-second test: your wealth archetype &amp; 2027 peak month →</a>
   </div>
 
   <!-- FREE TOOLS HUB — couple chemistry · wealth test · celebrity charts (phase-2 celebrity match card joins this grid) -->
@@ -3675,6 +3790,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = CELEB_MATC
 
     lastChart = { res:res, st:st, counts:counts, total:total };
     renderY27(res, st);
+    renderPayoff(res);
     renderMatch(res, st);
     queueShareImage();
   }
@@ -3746,6 +3862,83 @@ if (typeof module !== 'undefined' && module.exports) module.exports = CELEB_MATC
     var a = termLocalLabel(solarTermJD(2027, 315), off).replace(' 2027', '');
     var b = termLocalLabel(solarTermJD(2027, 345), off);
     $('y27Dates').textContent = a + ' → ' + b;
+  }
+
+  /* ---- 2027 Pressure-or-Payoff Card: Day Master vs the 丁 year stem (Ten Gods) ---- */
+  var PO_CATS = { dresource:'backing', iresource:'backing', officer:'pressure', killings:'pressure',
+    dwealth:'wealth', iwealth:'wealth', eating:'spotlight', hurting:'spotlight', companion:'reset', rob:'reset' };
+  var PO_DATA = {
+    backing: { stamp:'BACKING YEAR',
+      rel:'2027’s 丁 Fire feeds your <b>{han} {elem}</b> Day Master — a <b>Resource (印)</b> year that backs you up.',
+      rows:[ ['Career',3,'Strong','Mentors, credentials and a clear title path.'],
+             ['Money',2,'Steady','Support and salary grow it — not windfalls.'],
+             ['Love',2,'Steady','People give first; let yourself be helped.'] ] },
+    pressure: { stamp:'PRESSURE TEST',
+      rel:'2027’s 丁 Fire forges your <b>{han} {elem}</b> Day Master — an <b>Officer (官)</b> year of tests and standards.',
+      rows:[ ['Career',3,'Strong','Deadlines and authority — pick the fight you want.'],
+             ['Money',2,'Steady','Income follows title and performance, not luck.'],
+             ['Love',1,'Watch','Formal commitments rise; keep control out of love.'] ] },
+    wealth: { stamp:'WEALTH WINDOW',
+      rel:'Your <b>{han} {elem}</b> Day Master channels 2027’s 丁 Fire — a <b>Wealth (財)</b> year of deals and pricing.',
+      rows:[ ['Career',2,'Steady','Deals and pricing move faster than job titles.'],
+             ['Money',3,'Strong','Opportunity money runs hot — price the offer properly.'],
+             ['Love',1,'Watch','A working year; don’t let a deal buy your time.'] ] },
+    spotlight: { stamp:'SPOTLIGHT YEAR',
+      rel:'Your <b>{han} {elem}</b> Day Master feeds 2027’s 丁 Fire — an <b>Output (食傷)</b> year of visible work.',
+      rows:[ ['Career',3,'Strong','Publish, pitch, launch — the room is watching.'],
+             ['Money',2,'Steady','Income follows what you make and ship.'],
+             ['Love',2,'Steady','Warm attention — words land harder than usual.'] ] },
+    reset: { stamp:'RESET YEAR',
+      rel:'2027’s 丁 Fire matches your <b>{han} {elem}</b> Day Master — a <b>Companion (比劫)</b> year of peers and partners.',
+      rows:[ ['Career',2,'Steady','Team up or compete — agree the split first.'],
+             ['Money',1,'Watch','Shared money and spending run high.'],
+             ['Love',3,'Strong','Partners and allies are the story of the year.'] ] }
+  };
+  /* 2027 monthly stems from the Tiger month (立春 2027): 壬寅 癸卯 甲辰 乙巳 丙午 丁未 戊申 己酉 庚戌 辛亥 壬子 癸丑 */
+  var PO_MONTHS = [ ['Feb',8], ['Mar',9], ['Apr',0], ['May',1], ['Jun',2], ['Jul',3],
+                    ['Aug',4], ['Sep',5], ['Oct',6], ['Nov',7], ['Dec',8], ['Jan ’28',9] ];
+  function renderPayoff(res){
+    var card = $('secPayoff'); if (!card) return;
+    var dm = res.day.stem, d = STEMS[dm];
+    var g = tenGod(dm, 3), cat = PO_CATS[g], data = PO_DATA[cat];   /* 丁 = stem index 3 */
+    if (!data) return;
+    card.setAttribute('data-cat', cat);
+    $('poStamp').textContent = data.stamp;
+    $('poRel').innerHTML = data.rel.replace('{han}', d.han).replace('{elem}', d.elem);
+    var rows = '';
+    for (var i = 0; i < data.rows.length; i++){
+      var r = data.rows[i], dots = '';
+      for (var k = 0; k < 3; k++) dots += '<i' + (k < r[1] ? ' class="on"' : '') + '></i>';
+      rows += '<li class="po-row"><div class="po-rowtop"><span class="po-area">' + r[0] + '</span>' +
+        '<span class="po-bar" aria-hidden="true">' + dots + '</span>' +
+        '<span class="po-lvl">' + r[2] + '</span></div>' +
+        '<p class="po-desc">' + r[3] + '</p></li>';
+    }
+    $('poRows').innerHTML = rows;
+    /* celebrity in the same 2027 weather: same Ten God first, then same Day Master, then pool order */
+    var pool = (typeof CELEB_MATCH !== 'undefined' && CELEB_MATCH) ? CELEB_MATCH.people : [];
+    var best = null, exact = null, sameDm = null;
+    for (var j = 0; j < pool.length; j++){
+      var p = pool[j], pg = CELEB_MATCH.tenGod(p.dm, 3);
+      if (PO_CATS[pg] !== cat) continue;
+      if (!best) best = p;
+      if (pg === g && !exact) exact = p;
+      if (p.dm === dm && !sameDm) sameDm = p;
+    }
+    var cel = exact || sameDm || best, cw = $('poCelebWrap');
+    if (cel){
+      cw.hidden = false;
+      cw.innerHTML = '<b>Same 2027 weather as</b><a href="/charts/' + cel.slug + '/">' + cel.name + '</a>';
+    } else { cw.hidden = true; }
+    /* blurred open loop: first Direct-Wealth month + first two Officer/Killings or Output months */
+    var peak = '', tricky = [];
+    for (var m = 0; m < PO_MONTHS.length; m++){
+      var mo = PO_MONTHS[m], mg = tenGod(dm, mo[1]);
+      if (!peak && mg === 'dwealth') peak = mo[0];
+      if (tricky.length < 2 && (mg === 'killings' || mg === 'hurting')) tricky.push(mo[0]);
+    }
+    $('poPeak').textContent = peak || '—';
+    $('poTricky').textContent = tricky.join(' · ') || '—';
   }
 
   /* ---- result card image: save / share ---- */
@@ -4270,7 +4463,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = CELEB_MATC
     document.body.classList.toggle('has-sticky', resultsShown);
   }
   if (sticky && 'IntersectionObserver' in window){
-    var watchRes = ['secDm', 'secY27', 'secTst'].map($).concat([].slice.call(document.querySelectorAll('.ord-pil, .ord-el')));
+    var watchRes = ['secDm', 'secPayoff', 'secY27', 'secTst'].map($).concat([].slice.call(document.querySelectorAll('.ord-pil, .ord-el')));
     var watchBlock = [$('secCta'), $('couple'), $('y27Cta'), $('pricing')];
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(en){
