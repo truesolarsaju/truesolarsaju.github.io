@@ -2116,6 +2116,40 @@ var CITIES = [
   { g:'Americas',       key:'buenosaires', co:'Argentina', name:'Buenos Aires, Argentina', lon:-58.3816, mer: -45, dst:'none'}
 ];
 
+/* Extended worldwide city dataset — GeoNames cities15000 (2026-12-21 dump) with KR ADM2
+   supplements. GEO_TZ lists the IANA timezone names; each GEO_X row is
+   [ISO code, country name, default tz index, "City~lon~meridian~tzIndex?;..."] —
+   a per-city tzIndex appears only when it differs from the country default, and
+   meridian = standard UTC offset hours × 15 (the standard offset itself was read
+   from the same IANA data via Intl). The 43 entries above keep their exact keys,
+   coordinates, meridians and legacy DST rule families; every city below is decoded
+   into the same {key, co, name, lon, mer, dst} shape, with dst = its IANA timezone
+   name (dstActive() reads DST for that date from Intl when the rule contains "/"). */
+var GEO_TZ = ["Africa/Abidjan","Africa/Accra","Africa/Addis_Ababa","Africa/Algiers","Africa/Asmara","Africa/Bamako","Africa/Bangui","Africa/Banjul","Africa/Bissau","Africa/Blantyre","Africa/Brazzaville","Africa/Bujumbura","Africa/Cairo","Africa/Casablanca","Africa/Conakry","Africa/Dakar","Africa/Dar_es_Salaam","Africa/Djibouti","Africa/Douala","Africa/El_Aaiun","Africa/Freetown","Africa/Gaborone","Africa/Harare","Africa/Johannesburg","Africa/Juba","Africa/Kampala","Africa/Khartoum","Africa/Kigali","Africa/Kinshasa","Africa/Lagos","Africa/Libreville","Africa/Lome","Africa/Luanda","Africa/Lubumbashi","Africa/Lusaka","Africa/Malabo","Africa/Maputo","Africa/Maseru","Africa/Mbabane","Africa/Mogadishu","Africa/Monrovia","Africa/Nairobi","Africa/Ndjamena","Africa/Niamey","Africa/Nouakchott","Africa/Ouagadougou","Africa/Porto-Novo","Africa/Sao_Tome","Africa/Tripoli","Africa/Tunis","Africa/Windhoek","America/Anchorage","America/Anguilla","America/Antigua","America/Argentina/Buenos_Aires","America/Argentina/Cordoba","America/Argentina/Salta","America/Argentina/Tucuman","America/Aruba","America/Asuncion","America/Bahia","America/Barbados","America/Belem","America/Belize","America/Bogota","America/Boise","America/Campo_Grande","America/Cancun","America/Caracas","America/Cayenne","America/Cayman","America/Chicago","America/Chihuahua","America/Ciudad_Juarez","America/Costa_Rica","America/Cuiaba","America/Curacao","America/Denver","America/Detroit","America/Dominica","America/Edmonton","America/El_Salvador","America/Fortaleza","America/Grand_Turk","America/Grenada","America/Guadeloupe","America/Guatemala","America/Guayaquil","America/Guyana","America/Halifax","America/Havana","America/Hermosillo","America/Indiana/Indianapolis","America/Jamaica","America/Kentucky/Louisville","America/Kralendijk","America/La_Paz","America/Lima","America/Los_Angeles","America/Lower_Princes","America/Maceio","America/Managua","America/Manaus","America/Marigot","America/Martinique","America/Matamoros","America/Mazatlan","America/Merida","America/Mexico_City","America/Miquelon","America/Monterrey","America/Montevideo","America/Montserrat","America/Nassau","America/New_York","America/Nuuk","America/Panama","America/Paramaribo","America/Phoenix","America/Port-au-Prince","America/Port_of_Spain","America/Porto_Velho","America/Puerto_Rico","America/Recife","America/Regina","America/Santiago","America/Santo_Domingo","America/Sao_Paulo","America/St_Barthelemy","America/St_Kitts","America/St_Lucia","America/St_Thomas","America/St_Vincent","America/Tegucigalpa","America/Tijuana","America/Toronto","America/Tortola","America/Vancouver","America/Winnipeg","Arctic/Longyearbyen","Asia/Aden","Asia/Almaty","Asia/Amman","Asia/Aqtobe","Asia/Ashgabat","Asia/Baghdad","Asia/Bahrain","Asia/Baku","Asia/Bangkok","Asia/Barnaul","Asia/Beirut","Asia/Bishkek","Asia/Brunei","Asia/Colombo","Asia/Damascus","Asia/Dhaka","Asia/Dili","Asia/Dubai","Asia/Dushanbe","Asia/Gaza","Asia/Ho_Chi_Minh","Asia/Hong_Kong","Asia/Irkutsk","Asia/Jakarta","Asia/Jerusalem","Asia/Kabul","Asia/Karachi","Asia/Kathmandu","Asia/Kolkata","Asia/Krasnoyarsk","Asia/Kuala_Lumpur","Asia/Kuching","Asia/Kuwait","Asia/Macau","Asia/Makassar","Asia/Manila","Asia/Muscat","Asia/Nicosia","Asia/Novokuznetsk","Asia/Novosibirsk","Asia/Omsk","Asia/Phnom_Penh","Asia/Pontianak","Asia/Pyongyang","Asia/Qatar","Asia/Riyadh","Asia/Samarkand","Asia/Seoul","Asia/Shanghai","Asia/Singapore","Asia/Taipei","Asia/Tashkent","Asia/Tbilisi","Asia/Tehran","Asia/Thimphu","Asia/Tokyo","Asia/Tomsk","Asia/Ulaanbaatar","Asia/Urumqi","Asia/Vientiane","Asia/Vladivostok","Asia/Yangon","Asia/Yekaterinburg","Asia/Yerevan","Atlantic/Bermuda","Atlantic/Canary","Atlantic/Cape_Verde","Atlantic/Faroe","Atlantic/Madeira","Atlantic/Reykjavik","Atlantic/South_Georgia","Atlantic/St_Helena","Atlantic/Stanley","Australia/Adelaide","Australia/Brisbane","Australia/Darwin","Australia/Hobart","Australia/Melbourne","Australia/Perth","Australia/Sydney","Europe/Amsterdam","Europe/Andorra","Europe/Astrakhan","Europe/Athens","Europe/Belgrade","Europe/Berlin","Europe/Bratislava","Europe/Brussels","Europe/Bucharest","Europe/Budapest","Europe/Chisinau","Europe/Copenhagen","Europe/Dublin","Europe/Gibraltar","Europe/Guernsey","Europe/Helsinki","Europe/Isle_of_Man","Europe/Istanbul","Europe/Jersey","Europe/Kirov","Europe/Kyiv","Europe/Lisbon","Europe/Ljubljana","Europe/London","Europe/Luxembourg","Europe/Madrid","Europe/Malta","Europe/Mariehamn","Europe/Minsk","Europe/Monaco","Europe/Moscow","Europe/Oslo","Europe/Paris","Europe/Podgorica","Europe/Prague","Europe/Riga","Europe/Rome","Europe/Samara","Europe/San_Marino","Europe/Sarajevo","Europe/Saratov","Europe/Simferopol","Europe/Skopje","Europe/Sofia","Europe/Stockholm","Europe/Tallinn","Europe/Tirane","Europe/Ulyanovsk","Europe/Vaduz","Europe/Vatican","Europe/Vienna","Europe/Vilnius","Europe/Volgograd","Europe/Warsaw","Europe/Zagreb","Europe/Zurich","Indian/Antananarivo","Indian/Christmas","Indian/Cocos","Indian/Comoro","Indian/Kerguelen","Indian/Mahe","Indian/Maldives","Indian/Mauritius","Indian/Mayotte","Indian/Reunion","Pacific/Apia","Pacific/Auckland","Pacific/Bougainville","Pacific/Efate","Pacific/Fiji","Pacific/Funafuti","Pacific/Guadalcanal","Pacific/Guam","Pacific/Honolulu","Pacific/Majuro","Pacific/Nauru","Pacific/Niue","Pacific/Norfolk","Pacific/Noumea","Pacific/Pago_Pago","Pacific/Palau","Pacific/Pitcairn","Pacific/Pohnpei","Pacific/Port_Moresby","Pacific/Rarotonga","Pacific/Saipan","Pacific/Tahiti","Pacific/Tarawa","Pacific/Tongatapu","Pacific/Wallis"];
+var GEO_X = [["AF","Afghanistan",165,"Kabul~69.1723~67.5;Herāt~62.1997~67.5;Kandahār~65.7101~67.5;Mazār-e Sharīf~67.1109~67.5"],["AL","Albania",266,"Tirana~19.8187~15;Durrës~19.4547~15;Vlorë~19.4838~15"],["DZ","Algeria",3,"Algiers~3.0875~15;Oran~-0.6359~15;Constantine~6.6147~15"],["AS","American Samoa",300,"Pago Pago~-170.7025~-165"],["AD","Andorra",221,"Andorra la Vella~1.5211~15;Les Escaldes~1.5341~15"],["AO","Angola",32,"Luanda~13.2343~15;Mulenvos~13.3344~15;Viana~13.375~15;Kikolo~13.3338~15;Maianga~13.237~15;Camama~13.2652~15;Golfe~13.2617~15;Calumbo~13.4194~15;Hoji ya Henda~13.2897~15;Lubango~13.4925~15;Huambo~15.7392~15;Benguela~13.4027~15;Cabinda~12.1948~15;Talatona~13.1856~15"],["AI","Anguilla",52,"The Valley~-63.0578~-60"],["AG","Antigua and Barbuda",53,"Saint John’s~-61.8433~-60"],["AR","Argentina",55,"Córdoba~-64.1885~-45;Rosario~-60.6393~-45;Mar del Plata~-57.5562~-45~54;San Miguel de Tucumán~-65.2105~-45~57;Salta~-65.42~-45~56;Santa Fe~-60.7087~-45;Avellaneda~-58.3674~-45~54;Corrientes~-58.8344~-45;Posadas~-55.9238~-45;Bahía Blanca~-62.2655~-45~54;Resistencia~-58.9866~-45;Merlo~-58.7274~-45~54"],["AM","Armenia",203,"Yerevan~44.5126~60;Gyumri~43.8464~60;Vanadzor~44.497~60"],["AW","Aruba",58,"Oranjestad~-70.027~-60;Noord~-70.032~-60;Tanki Leendert~-70.02~-60"],["AU","Australia",213,"Adelaide~138.5986~142.5;Gold Coast~153.4309~150~214;Newcastle~151.7801~150~219;Canberra~149.1281~150~219;Logan City~153.1094~150~214;Geelong~144.3607~150~217;Wollongong~150.8935~150~219;Hobart~147.3294~150~216;Townsville~146.8057~150~214;Cairns~145.7661~150~214;Toowoomba~151.9539~150~214;Darwin~130.8418~142.5~215;Ballarat~143.8496~150~217;Mandurah~115.7217~120~218;Bendigo~144.2802~150~217;Caloundra~153.1219~150~214;Launceston~147.1347~150~216;Maitland~151.5574~150~219;Tuggeranong~149.0695~150~219;Mackay~149.1655~150~214"],["AT","Austria",270,"Vienna~16.3721~15;Graz~15.442~15;Linz~14.2861~15;Salzburg~13.044~15;Innsbruck~11.3945~15;Klagenfurt am Wörthersee~14.3053~15;Villach~13.8558~15;Dornbirn~9.7419~15;Wiener Neustadt~16.232~15;Steyr~14.4213~15"],["AZ","Azerbaijan",147,"Baku~49.892~60;Sumgayit~49.6686~60;Ganja~46.3613~60"],["BS","Bahamas",113,"Nassau~-77.3431~-75;Lucaya~-78.6667~-75;Freeport~-78.7~-75"],["BH","Bahrain",146,"Al Muharraq~50.6119~45;Manama~50.5857~45;Madīnat Ḩamad~50.5069~45"],["BD","Bangladesh",155,"Dhaka~90.4074~90;Chattogram~91.8317~90;Gazipur~90.4223~90;Khulna~89.5644~90;Rangpur~89.2517~90;Rajshahi~88.6011~90;Comilla~91.185~90;Mohammadpur~88.5284~90;Hāthazāri~91.8134~90;Bogura~89.3711~90;Savar~90.25~90;Shibganj~89.3227~90"],["BB","Barbados",61,"Bridgetown~-59.6202~-60"],["BY","Belarus",248,"Minsk~27.5665~45;Homyel'~30.9754~45;Hrodna~23.8289~45"],["BE","Belgium",227,"Brussels~4.3488~15;Antwerp~4.4003~15;Gent~3.7167~15;Charleroi~4.4445~15;Liège~5.5675~15;Anderlecht~4.3145~15;Schaerbeek~4.3774~15;Brugge~3.2242~15;Namur~4.8675~15;Leuven~4.7009~15"],["BZ","Belize",63,"Belize City~-88.1976~-90;San Ignacio~-89.0696~-90;San Pedro~-87.9659~-90"],["BJ","Benin",46,"Cotonou~2.4183~15;Abomey-Calavi~2.3557~15;Porto-Novo~2.6036~15"],["BM","Bermuda",204,"Hamilton~-64.783~-60"],["BT","Bhutan",194,"Thimphu~89.6419~90;Phuntsholing~89.3884~90;Tsirang~90.1229~90"],["BO","Bolivia",96,"La Paz~-68.15~-60;Santa Cruz de la Sierra~-63.1812~-60;El Alto~-68.161~-60;Cochabamba~-66.1599~-60"],["BQ","Bonaire, Saint Eustatius and Saba",95,"Kralendijk~-68.2667~-60"],["BA","Bosnia and Herzegovina",259,"Sarajevo~18.3564~15;Banja Luka~17.2063~15;Zenica~17.904~15"],["BW","Botswana",21,"Gaborone~25.9086~30;Francistown~27.5078~30;Mogoditshane~25.8656~30"],["BR","Brazil",127,"Rio de Janeiro~-43.1822~-45;Belo Horizonte~-43.9378~-45;Salvador~-38.491~-45~60;Fortaleza~-38.5431~-45~82;Manaus~-60.025~-60~102;Brasília~-47.9297~-45;Curitiba~-49.2731~-45;Recife~-34.8811~-45~123;Goiânia~-49.2539~-45;Belém~-48.5044~-45~62;Porto Alegre~-51.2302~-45;Guarulhos~-46.5333~-45;Maceió~-35.7353~-45~100;Campinas~-47.0608~-45;São Luís~-44.3028~-45~82;Campo Grande~-54.6464~-60~66;Natal~-35.2094~-45~82;Teresina~-42.8019~-45~82;Duque de Caxias~-43.3117~-45;Nova Iguaçu~-43.4511~-45;São Bernardo do Campo~-46.565~-45;João Pessoa~-34.8631~-45~82;Sorocaba~-47.4581~-45;Uberlândia~-48.2772~-45;Osasco~-46.7917~-45;São José dos Campos~-45.8869~-45;Ribeirão Preto~-47.8103~-45;Aracaju~-37.0717~-45~100;Joinville~-48.8456~-45;Santo André~-46.5383~-45;Jaboatão dos Guararapes~-35.0147~-45~123;Contagem~-44.0536~-45;Cuiabá~-56.0967~-60~75;Feira de Santana~-38.9667~-45~60;Londrina~-51.1628~-45;Porto Velho~-63.9039~-60~121;Juiz de Fora~-43.3503~-45;Ananindeua~-48.3722~-45~62;Aparecida de Goiânia~-49.2439~-45;Serra~-40.3078~-45;Belford Roxo~-43.3994~-45;Niterói~-43.1036~-45;Macapá~-51.0664~-45~62;Florianópolis~-48.5492~-45"],["VG","British Virgin Islands",136,"Road Town~-64.6208~-60"],["BN","Brunei",152,"Bandar Seri Begawan~114.9401~120;Sengkurong~114.8333~120;Mentiri~115.0208~120"],["BG","Bulgaria",263,"Sofia~23.3241~30;Plovdiv~24.75~30;Varna~27.9102~30"],["BF","Burkina Faso",45,"Ouagadougou~-1.5339~0;Bobo-Dioulasso~-4.2949~0;Koudougou~-2.3669~0"],["BI","Burundi",11,"Bujumbura~29.3614~30;Gitega~29.9246~30;Ngozi~29.8306~30"],["CV","Cabo Verde",206,"Praia~-23.5125~-15;Mindelo~-24.9804~-15;Espargos~-22.9446~-15"],["KH","Cambodia",181,"Phnom Penh~104.916~105;Takeo~104.785~105;Siem Reap~103.8606~105"],["CM","Cameroon",18,"Douala~9.7043~15;Yaoundé~11.5167~15;Bamenda~10.146~15"],["CA","Canada",135,"Montréal~-73.5878~-75;Calgary~-114.0853~-105~80;Ottawa~-75.6981~-75;Edmonton~-113.4687~-105~80;Winnipeg~-97.147~-90~138;Mississauga~-79.6583~-75;Brampton~-79.7663~-75;Hamilton~-79.8496~-75;Surrey~-122.8251~-120~137;Québec~-71.2145~-75;Halifax~-63.5769~-60~89;Laval~-73.692~-75;London~-81.233~-75;Markham~-79.2663~-75;Vaughan~-79.4983~-75;Gatineau~-75.7016~-75;Victoria~-123.3516~-120~137;Saskatoon~-106.6689~-90~124;Kitchener~-80.5112~-75;Burnaby~-122.9526~-120~137;Windsor~-83.0165~-75;Longueuil~-73.4682~-75;Regina~-104.6178~-90~124;Oakville~-79.6829~-75;Richmond~-123.1368~-120~137"],["KY","Cayman Islands",70,"George Town~-81.3744~-75;West Bay~-81.3928~-75"],["CF","Central African Republic",6,"Bangui~18.555~15;Bimbo~18.4158~15;Bégoua~18.5347~15"],["TD","Chad",42,"N'Djamena~15.0444~15;Moundou~16.0772~15;Abéché~20.8324~15"],["CL","Chile",125,"Santiago~-70.6483~-60;Puente Alto~-70.5758~-60;Maipú~-70.7651~-60"],["CN","China",188,"Chongqing~106.5577~120;Chengdu~104.0667~120;Guangzhou~113.25~120;Shenzhen~114.0683~120;Tianjin~117.1767~120;Wuhan~114.2667~120;Xi’an~108.9286~120;Hangzhou~120.1614~120;Harbin~126.65~120;Dongguan~113.7487~120;Hefei~117.2808~120;Weifang~119.1019~120;Nanjing~118.7778~120;Shenyang~123.4328~120;Foshan~113.1315~120;Jinan~116.9972~120;Dalian~121.6022~120;Wuzhong~106.201~120;Qingdao~120.3804~120;Yantai~121.4408~120;Suzhou (Jiangsu)~120.5954~120;Zhengzhou~113.6486~120;Nanning~108.3167~120;Kunming~102.7183~120;Shijiazhuang~114.4786~120;Changchun~125.3228~120;Taiyuan~112.5603~120;Zibo~118.0633~120;Xiamen~118.0819~120;Yangzhou~119.4358~120;Huai'an~119.0192~120;Guiyang~106.7167~120;Bao'an~113.8829~120;Wuxi~120.2886~120;Lanzhou~103.8399~120;Fuzhou (Fujian)~119.3061~120;Ürümqi~87.6005~90~198;Zaozhuang~117.5542~120;Zhongshan~113.3791~120;Shantou~116.6788~120;Ningbo~121.5494~120;Puyang (Zhejiang)~119.8887~120;Shiyan~110.7781~120;Hohhot~111.6522~120;Tangshan~118.1832~120;Lüliang~111.1444~120;Anshan~122.99~120;Changzhou~119.954~120;Datong~113.2914~120;Changsha (Hunan)~112.9709~120;Huainan~116.9969~120;Haikou~110.3465~120;Huizhou~114.4152~120;Yinchuan~106.2731~120;Baotou~109.8439~120;Linyi~118.3428~120;Baoding~115.4625~120;Minhang~121.3747~120;Bazhong~106.7443~120;Wenzhou~120.6668~120;Yunfu~112.0381~120;Xining~101.7574~120;Nanchang~115.8531~120;Shaoxing~120.5786~120;Nantong~120.8747~120;Baoshan (Shanghai)~121.4896~120;Zhuhai~113.5678~120;Ordos~109.7816~120;Qingyang~107.6445~120;Kunshan~120.9543~120;Zunyi~106.9072~120;Lianyungang~119.2156~120;Puning~116.1687~120;Ganzhou~114.9326~120;Songjiang~121.2233~120;Jieyang~116.3658~120;Jilin~126.5608~120;Jiading~121.2446~120;Shangqiu~115.6561~120;Nanchong~106.0847~120;Nanyang~112.5466~120;Jiangmen~113.0833~120;Jiangyin~120.263~120;Fuyang~115.8167~120;Bayan Nur~107.386~120;Chengtangcun~117.1907~120;Chaozhou~116.6226~120;Qingyuan~113.0333~120;Tai’an~117.12~120;Changshu~120.7422~120;Suzhou (Anhui)~116.9789~120;Lu’an~116.5169~120;Yancheng~120.1573~120;Taizhou (Jiangsu)~119.9081~120;Daqing~125~120;Wuhu~118.4295~120;Dazhou~107.4631~120;Guilin~110.2964~120;Zhaoqing~112.4609~120;Mianyang~104.6817~120;Wanzhou~108.3959~120;Putian~119.0103~120;Jinzhou~121.1417~120;Taizhou (Zhejiang)~121.4331~120;Yiwu~120.0768~120;Quanzhou~118.5858~120;Jinhua~119.6442~120;Cixi~121.2457~120;Changde~111.6984~120;Kaifeng~114.3074~120;Baoji~107.237~120;Suqian~118.2958~120;Liuzhou~109.407~120;Zhangjiagang~120.5389~120;Xinyang~114.0656~120;Jinjiang~118.5742~120;Bozhou~115.7703~120;Qujing~103.7833~120;Zhanjiang~110.3875~120;Fushun~123.9436~120;Luoyang~112.4368~120;Guankou~113.6271~120;Lianjiang~110.2817~120;Handan~114.4876~120;Yichang~111.2847~120;Heze~115.4736~120;Liupanshui~104.8333~120;Maoming~110.9136~120;Qinzhou~108.6506~120;Luohe~114.0326~120;Xiangyang~112.1448~120;Yangjiang~111.9627~120;Yixing~119.8202~120;Qingpu~121.1141~120;Xuchang~113.863~120;Zigong~104.7769~120;Xuzhou~117.2839~120;Neijiang~105.0622~120;Heshan~112.3473~120;Jining~116.5814~120;Putuo~121.3897~120;Liaocheng~116.0025~120;Jinzhong~112.7547~120;Changzhi (Shanxi)~113.1053~120;Tianshui~105.7424~120;Yangpu~121.519~120;Weinan~109.5089~120;Jiaxing~120.75~120;Zhongwei~105.1907~120;Panjin~122.0739~120;Jiujiang~116.0021~120;Anyang~114.3828~120;Fengxiang~121.4678~120;Bijie~105.2863~120;Zhuzhou~113.15~120;Rui’an~120.6586~120;Zoucheng~116.9656~120;Shangrao~117.9429~120;Huaibei~116.7917~120;Xuhui~121.4471~120;Meishan~103.837~120;Fuzhou (Jiangxi)~116.3333~120;Guigang~109.5947~120;Hengyang~112.6189~120;Yulin~110.1469~120;Jingzhou~112.1903~120;Xinxiang~113.8015~120;Yichun~114.4~120;Xianyang~108.7026~120;Sanya~109.5095~120;Shaoguan~113.5833~120;Longyan~117.0178~120;Yongzhou~111.6131~120;Huzhou~120.0933~120;Xinyi~110.9475~120;Wuwei~102.632~120;Yishui~118.6281~120;Hanzhong~107.0221~120;Hezhou~111.5667~120;Zhu Cheng City~119.4026~120;Dongying~118.4917~120;Luzhou~105.4257~120;Meizhou~116.1177~120;Yueyang~113.0948~120;Laiwu~117.6569~120;Pingdingshan~113.3155~120;Bengbu~117.3608~120;Feicheng~116.7658~120;Sanhe~117.0689~120;Guli~120.0331~120;Xiangtan~112.9~120;Linfen~111.5189~120;Zhenjiang~119.4551~120;Huludao~120.8355~120;Baoshan (Yunnan)~99.1637~120;Chengde~117.9588~120;Laibin~109.2222~120;Xiaogan~113.9222~120;Wuchuan~110.7659~120;Ziyang~104.6481~120;Quzhou~118.8686~120;Pingxiang~113.8535~120;Zhoushan~122.2049~120;Qiqihar~123.9615~120;Laiyang~120.7136~120;Daye~114.95~120;Ankang~109.0172~120;Langfang~116.7147~120;Lhasa~91.1~120;Jiaozuo~113.2391~120;Benxi~123.765~120;Wanxian~108.3741~120;Guang’an~106.637~120;Weihai~122.1136~120;Shangyu~120.8711~120;Xinyu~114.9334~120;Yibin~104.6399~120;Taicang~121.0939~120;Jinshan~121.2937~120;Chenzhou~113.0333~120;Dandong~124.3947~120;Anqing~117.0472~120;Xingtai~114.4927~120;Zhaotong~103.7167~120;Panzhihua~101.7128~120;Chuzhou~118.2978~120;Xuancheng~118.7553~120;Anshun~105.9333~120;Wuzhou~111.2885~120;Qinhuangdao~119.5894~120;Shaoyang~111.4621~120;Hegang~130.2903~120;Zhuanghe~122.9911~120;Ma’anshan~118.5101~120;Shizuishan~106.3892~120;Deyang~104.382~120;Yangquan~113.5633~120;Zhumadian~114.0259~120;Changning~121.421~120;Zhangjiakou~114.8714~120;Fuxin~121.6589~120;Changsha (Guangdong)~112.6849~120;Huangshi~115.0481~120;Liaoyang~123.1731~120;Hongkou~121.4892~120;Baise~106.6268~120;Binzhou~118.0167~120;Yuncheng~110.9928~120;Dezhou~116.3671~120;Sanmenxia~111.1929~120;E’zhou~114.8865~120;Mudanjiang~129.6259~120;Leshan~103.7639~120;Rizhao~119.5291~120;Dongcun~121.1597~120;Suining~105.5733~120;Huangpu~121.4781~120;Puyang (Henan)~115.0436~120;Lingyuan~119.4011~120;Mingguang~117.9638~120;Chongming~121.6962~120;Hebi~114.2862~120;Jingmen~112.2047~120;Siping~124.3778~120;Panshan~122.0494~120;Jiaozhou~120.0033~120;Suizhou~113.3631~120;Chizhou~117.4778~120;Ya'an~102.999~120;Sanming~117.6186~120;Shuangyashan~131.1327~120;Luancheng~114.6463~120;Mengzi~103.3821~120;Yingkou~122.2318~120;Zhangzhou~117.6556~120;Dongsheng~109.9776~120;Shihezi~86.0369~120;Xinmin~122.8253~120;Wenchang~110.8028~120;Chuxiong~101.5456~120;Huaihua~110.004~120;Sishui~117.2758~120;Ulanqab~113.133~120;Jiamusi~130.3112~120;Korla~86.1523~120;Wanning~110.3841~120;Xinzhou~112.7333~120;Pingdu~119.9464~120;Ji’an~114.9793~120;Aqsu~80.2792~120;Tanggu~117.6469~120;Shangluo~109.9306~120;Qionghai~110.4642~120;Cangzhou~116.8533~120;Yuanping~112.7575~120;Beihai~109.1155~120;Hengshui~115.6835~120;Daxing’anling~124.7124~120;Guangyuan~105.823~120;Xianning~114.322~120;Mianzhu~104.2206~120;Tonghua~125.9264~120;Banan~106.54~120;Zhangye~100.4517~120;Kashgar~75.9868~120;Zhoukou~114.6499~120;Pingliang~106.6861~120"],["CX","Christmas Island",277,"Flying Fish Cove~105.6791~105"],["CC","Cocos Islands",278,"West Island~96.8225~97.5"],["CO","Colombia",64,"Bogotá~-74.0817~-75;Cali~-76.5199~-75;Medellín~-75.5715~-75;Barranquilla~-74.7813~-75;Cartagena~-75.4933~-75;Cúcuta~-72.5049~-75;Soacha~-74.2168~-75;Bucaramanga~-73.1189~-75;Ibagué~-75.2029~-75;Santa Marta~-74.1943~-75;Montería~-75.8782~-75;Valledupar~-73.2531~-75"],["KM","Comoros",279,"Moroni~43.2551~45;Moutsamoudou~44.3994~45;Fomboni~43.7434~45"],["CK","Cook Islands",305,"Avarua~-159.7755~-150"],["CR","Costa Rica",74,"San José~-84.0849~-90;Limón~-83.036~-90;Alajuela~-84.2127~-90"],["HR","Croatia",274,"Zagreb~15.978~15;Split~16.4392~15;Rijeka~14.4424~15"],["CU","Cuba",90,"Havana~-82.383~-75;Santiago de Cuba~-75.8217~-75;Camagüey~-77.9169~-75"],["CW","Curaçao",76,"Willemstad~-68.8864~-60;Bandariba~-68.8309~-60"],["CY","Cyprus",177,"Nicosia~33.354~30;Limassol~33.0379~30;Larnaca~33.6279~30"],["CZ","Czechia",254,"Prague~14.4208~15;Brno~16.608~15;Ostrava~18.282~15"],["CD","Democratic Republic of the Congo",28,"Kinshasa~15.3136~15;Lubumbashi~27.4794~30~33;Mbuji-Mayi~23.5898~30~33;Kisangani~25.191~30~33;Kananga~22.4166~30~33;Bukavu~28.8428~30~33;Kolwezi~25.4667~30~33;Likasi~26.7384~30~33;Tshikapa~20.7999~30~33;Kikwit~18.8162~15"],["DK","Denmark",231,"Copenhagen~12.5655~15;Århus~10.2108~15;Odense~10.3883~15;Aalborg~9.9187~15;Frederiksberg~12.5346~15;Esbjerg~8.4519~15;Randers~10.0364~15;Kolding~9.4722~15;Horsens~9.8503~15;Vejle~9.5357~15"],["DJ","Djibouti",17,"Djibouti~43.145~45;Balbala~43.1067~45;Ali Sabih~42.7125~45"],["DM","Dominica",79,"Roseau~-61.3881~-60"],["DO","Dominican Republic",126,"Santo Domingo~-69.8923~-60;Santiago de los Caballeros~-70.6908~-60;Santo Domingo Oeste~-70~-60;Santo Domingo Este~-69.8476~-60"],["EC","Ecuador",87,"Quito~-78.525~-75;Guayaquil~-79.8862~-75;Cuenca~-78.9963~-75"],["EG","Egypt",12,"Alexandria~29.9158~30;Giza~31.2086~30;Shubrā al Khaymah~31.2505~30;Port Said~32.3019~30;Suez~32.5263~30;Al Mansurah~31.3807~30;Al Maḩallah al Kubrá~31.1669~30;Tanta~31.0019~30;Assiut~31.1837~30;Al Fayyum~30.8418~30;Al Khuşūş~31.315~30;Esna~32.554~30"],["SV","El Salvador",81,"San Salvador~-89.1872~-90;Soyapango~-89.1399~-90;San Miguel~-88.1821~-90"],["GQ","Equatorial Guinea",35,"Bata~9.7658~15;Malabo~8.7817~15;Ebebiyin~11.3301~15"],["ER","Eritrea",4,"Asmara~38.9318~45;Keren~38.4511~45;Himora~36.606~45"],["EE","Estonia",265,"Tallinn~24.7535~30;Tartu~26.7251~30;Narva~28.1903~30"],["SZ","Eswatini",38,"Manzini~31.38~30;Mbabane~31.1333~30;Lobamba~31.2~30"],["ET","Ethiopia",2,"Addis Ababa~38.7469~45;Jijiga~42.8~45;Gonder~37.4667~45"],["FK","Falkland Islands",212,"Stanley~-57.857~-45"],["FO","Faroe Islands",207,"Tórshavn~-6.7716~0"],["FJ","Fiji",290,"Nasinu~178.5131~180;Suva~178.4253~180;Lautoka~177.4505~180"],["FI","Finland",235,"Helsinki~24.9354~30;Espoo~24.6522~30;Tampere~23.7871~30;Vantaa~25.041~30;Oulu~25.4682~30;Turku~22.2687~30;Jyväskylä~25.7209~30;Kuopio~27.677~30;Lahti~25.6615~30;Pori~21.7852~30"],["FR","France",252,"Marseille~5.3811~15;Lyon~4.8479~15;Toulouse~1.4437~15;Nice~7.2661~15;Nantes~-1.5534~15;Strasbourg~7.7455~15;Bordeaux~-0.5805~15;Montpellier~3.8763~15;Lille~3.0551~15;Rennes~-1.6743~15;Reims~4.0285~15;Le Havre~0.1079~15;Saint-Étienne~4.39~15;Toulon~5.9284~15;Angers~-0.552~15;Dijon~5.0139~15;Grenoble~5.7148~15;Nîmes~4.3579~15"],["GF","French Guiana",69,"Cayenne~-52.3346~-45;Matoury~-52.3235~-45;Saint-Laurent-du-Maroni~-54.0292~-45"],["PF","French Polynesia",307,"Faaa~-149.6035~-150;Papeete~-149.5684~-150;Punaauia~-149.6~-150"],["TF","French Southern Territories",280,"Port-aux-Français~70.2194~75"],["GA","Gabon",30,"Libreville~9.4536~15;Port-Gentil~8.7815~15;Franceville~13.5836~15"],["GM","Gambia",7,"Serekunda~-16.6781~0;Brikama~-16.6494~0;Sukuta~-16.7081~0"],["GE","Georgia",192,"Tbilisi~44.8341~60;Batumi~41.6306~60;Kutaisi~42.6946~60"],["DE","Germany",225,"Hamburg~9.993~15;Munich~11.5755~15;Köln~6.95~15;Frankfurt am Main~8.6842~15;Düsseldorf~6.7793~15;Stuttgart~9.177~15;Essen~7.0123~15;Dortmund~7.466~15;Dresden~13.7383~15;Bremen~8.8072~15;Nuremberg~11.0775~15;Hannover~9.7332~15;Leipzig~12.3713~15;Duisburg~6.7652~15;Bochum~7.2165~15;Wuppertal~7.1482~15;Bielefeld~8.5333~15;Bonn~7.0955~15;Münster~7.6257~15;Mannheim~8.4669~15;Augsburg~10.8985~15;Wiesbaden~8.2444~15;Karlsruhe~8.4044~15;Gelsenkirchen~7.0965~15;Aachen~6.0834~15"],["GH","Ghana",1,"Kumasi~-1.6244~0;Accra~-0.1969~0;Tamale~-0.8393~0"],["GI","Gibraltar",233,"Gibraltar~-5.3526~15"],["GR","Greece",223,"Athens~23.7278~30;Thessaloníki~22.9349~30;Pátra~21.7351~30;Piraeus~23.6462~30;Lárisa~22.4211~30;Peristéri~23.6919~30;Irákleion~25.1434~30;Kallithéa~23.7~30;Acharnés~23.7333~30;Kalamariá~22.9503~30"],["GL","Greenland",115,"Nuuk~-51.7216~-30"],["GD","Grenada",84,"Saint George's~-61.7523~-60"],["GP","Guadeloupe",85,"Les Abymes~-61.5051~-60;Baie-Mahault~-61.5854~-60;Le Gosier~-61.4931~-60"],["GU","Guam",293,"Dededo Village~144.8391~150;Yigo Village~144.8886~150;Tamuning-Tumon-Harmon Village~144.7814~150"],["GT","Guatemala",86,"Guatemala City~-90.5133~-90;Villa Nueva~-90.5854~-90;Mixco~-90.6071~-90"],["GG","Guernsey",234,"Saint Peter Port~-2.5353~0"],["GN","Guinea",14,"Conakry~-13.6773~0;Camayenne~-13.6878~0;Nzérékoré~-8.8179~0"],["GW","Guinea-Bissau",8,"Bissau~-15.5977~0;Gabú~-14.2222~0;Contumo~-15.6167~0"],["GY","Guyana",88,"Georgetown~-58.1553~-60;Linden~-58.3072~-60;New Amsterdam~-57.5158~-60"],["HT","Haiti",119,"Port-au-Prince~-72.3388~-75;Carrefour~-72.4~-75;Delmas~-72.3004~-75"],["HN","Honduras",133,"Tegucigalpa~-87.2068~-90;San Pedro Sula~-88.0259~-90;Danlí~-86.5833~-90"],["HK","Hong Kong",161,"Victoria~114.1442~120;Tuen Mun~113.9716~120;Sha Tin~114.1833~120"],["HU","Hungary",229,"Budapest~19.0404~15;Debrecen~21.6244~15;Szeged~20.1482~15"],["IS","Iceland",209,"Reykjavík~-21.8954~0;Kópavogur~-21.913~0;Hafnarfjörður~-21.9377~0"],["IN","India",168,"Bengaluru~77.5937~82.5;Hyderabad~78.4564~82.5;Ahmedabad~72.5873~82.5;Chennai~80.2785~82.5;Kolkata~88.363~82.5;Surat~72.8302~82.5;Pune~73.8554~82.5;Jaipur~75.7878~82.5;Kanpur~80.3498~82.5;Lucknow~80.9231~82.5;Nagpur~79.0849~82.5;Coimbatore~76.9661~82.5;Indore~75.8333~82.5;Thāne~72.9635~82.5;Vadodara~73.2081~82.5;Bhopal~77.4029~82.5;Rasapūdipalem~83.3162~82.5;Pimpri-Chinchwad~73.8037~82.5;Patna~85.1356~82.5;Kallakurichi~78.9592~82.5;Ludhiana~75.8538~82.5;Nashik~73.791~82.5;Madurai~78.1195~82.5;Tirunelveli~77.6838~82.5;Agra~78.0167~82.5;Faridabad~77.3132~82.5;Rājkot~70.7932~82.5;Najafgarh~76.9798~82.5;Jamshedpur~86.1855~82.5;Pimpri~73.807~82.5;Kalyān~73.1355~82.5;Dombivali~73.0833~82.5;Meerut~77.7064~82.5;Virār~72.8114~82.5;Nowrangapur~82.5483~82.5;Srinagar~74.8055~82.5;Ghāziābād~77.4391~82.5;Dhanbad~86.4299~82.5;Aurangabad~75.3423~82.5;Varanasi~83.0104~82.5;Amritsar~74.8753~82.5;Vijayawada~80.6466~82.5;Ranchi~85.3094~82.5;Jabalpur~79.9501~82.5;Prayagraj~81.8432~82.5;Visakhapatnam~83.2016~82.5;Jodhpur~73.0059~82.5;Gwalior~78.1734~82.5;Howrah~88.3186~82.5;Raipur~81.6333~82.5;Tiruchirappalli~78.6965~82.5;Kota~75.8391~82.5;Sholapur~75.9104~82.5;Chandigarh~76.7884~82.5;Tiruppur~77.3546~82.5;Guwahati~91.7458~82.5;Hubballi~75.1338~82.5;Mysuru~76.6393~82.5;Salem~78.1554~82.5;Gurugram~77.0263~82.5;Bhubaneswar~85.8338~82.5;Bhiwandi~73.0588~82.5;Jalandhar~75.5792~82.5;Kanayannur~76.2667~82.5;Bhayandar~72.8511~82.5;Narela~77.0929~82.5;Thiruvananthapuram~76.9492~82.5;Alīgarh~78.0746~82.5;Bareilly~79.4317~82.5;Morādābād~78.7768~82.5;Warangal~79.5833~82.5;Gorakhpur~83.3689~82.5;Guntur~80.4573~82.5;Puducherry~79.8298~82.5;Amravati~77.75~82.5;Bikaner~73.3149~82.5;Kochi~76.2602~82.5;Bhilai~81.4285~82.5;Cuttack~85.8793~82.5;Borivli~72.8598~82.5;Bhavnagar~72.1533~82.5;Sāngli~74.5642~82.5;Jamnagar~70.0667~82.5;Jammu~74.8617~82.5;Bokāro~86.1516~82.5;Nanded~77.315~82.5;Kozhikode~75.7804~82.5;Kolhāpur~74.2317~82.5;Nellore~79.987~82.5;Kalaburagi~76.8376~82.5;Ajmer~74.6387~82.5;Dehradun~78.0339~82.5;Erode~77.7274~82.5;Durgapur~87.308~82.5;Ulhasnagar~73.15~82.5;Loni~77.2902~82.5;Siliguri~88.4285~82.5;Ujjain~75.7764~82.5;Bilimora~72.9613~82.5;Āsansol~86.9833~82.5"],["ID","Indonesia",163,"Surabaya~112.7508~105;Bekasi~106.9896~105;Bandung~107.6069~105;Medan~98.6667~105;Depok~106.8186~105;Tangerang~106.63~105;Palembang~104.7458~105;Semarang~110.4208~105;Makassar~119.4319~120~174;South Tangerang~106.7179~105;Batam~104.0249~105;Jepara~110.671~105;Pekanbaru~101.4417~105;Bandar Lampung~105.2611~105;Bogor~106.7892~105;Padang~100.3543~105;Malang~112.6304~105;Samarinda~117.1458~120~174;Tasikmalaya~108.2207~105;Serang~106.1542~105;Balikpapan~116.8289~120~174;Pontianak~109.325~105~182;Situbondo~114.0098~105;Denpasar~115.2167~120~174;Banjarmasin~114.5907~120~174;Jambi City~103.6167~105;Cimahi~107.5425~105;Surakarta~110.8317~105"],["IR","Iran",193,"Tehran~51.4215~52.5;Mashhad~59.6057~52.5;Isfahan~51.6746~52.5;Karaj~50.9915~52.5;Tabriz~46.2919~52.5;Shiraz~52.5311~52.5;Qom~50.8764~52.5;Ahvaz~48.6842~52.5;Kermanshah~47.065~52.5;Rasht~49.5886~52.5;Kerman~57.0788~52.5;Orūmīyeh~45.0761~52.5;Zahedan~60.8629~52.5;Hamadān~48.5146~52.5;Arāk~49.6981~52.5"],["IQ","Iraq",145,"Baghdad~44.4009~45;Mosul~43.1189~45;Erbil~44.0094~45;Basrah~47.7804~45;Karbala~44.0249~45;Sadr City~44.4583~45;Kirkuk~44.3922~45;Abū Ghurayb~44.1848~45;Sulaymaniyah~45.4329~45;Nasiriyah~46.2573~45"],["IE","Ireland",232,"Dublin~-6.2489~0;Cork~-8.4706~0;Limerick~-8.6231~0;Galway~-9.051~0;Tallaght~-6.3734~0;Waterford~-7.1119~0;Drogheda~-6.3478~0;Dundalk~-6.4167~0"],["IM","Isle of Man",236,"Douglas~-4.4833~0"],["IL","Israel",164,"Jerusalem~35.2163~30;Tel Aviv~34.7806~30;Haifa~34.9993~30"],["IT","Italy",256,"Milan~9.1895~15;Naples~14.2681~15;Turin~7.6868~15;Palermo~13.3636~15;Genoa~8.9444~15;Bologna~11.3387~15;Florence~11.2463~15;Bari~16.8698~15;Catania~15.0704~15;Verona~10.9938~15;Messina~15.5526~15;Trieste~13.7768~15;Padua~11.8859~15;Brescia~10.2147~15;Taranto~17.2471~15;Parma~10.3262~15;Prato~11.097~15;Modena~10.9254~15;Reggio Calabria~15.6613~15;Reggio nell'Emilia~10.6312~15"],["CI","Ivory Coast",0,"Abidjan~-4.0017~0;Abobo~-4.0159~0;Bouaké~-5.0303~0"],["JM","Jamaica",93,"Kingston~-76.7936~-75;Spanish Town~-76.9574~-75;Portmore~-76.8869~-75"],["JP","Japan",195,"Yokohama~139.65~135;Nagoya~136.9064~135;Sapporo~141.35~135;Fukuoka~130.4167~135;Kawasaki~139.7172~135;Kobe~135.183~135;Kyoto~135.7538~135;Saitama~139.6566~135;Hiroshima~132.45~135;Sendai~140.8667~135;Chiba~140.1167~135;Kitakyushu~130.8503~135;Sakai~135.4665~135;Niigata~139.0412~135;Hamamatsu~137.7333~135;Ōta~139.716~135;Kumamoto~130.6918~135;Aihara~139.3167~135;Okayama~133.9333~135;Sagamihara~139.2417~135;Shizuoka~138.3833~135;Kawaguchi~139.7107~135;Kagoshima~130.55~135;Hachiōji~139.3239~135;Kotō~130.7454~135;Himeji~134.7~135;Utsunomiya~139.8833~135;Matsuyama~132.7657~135;Matsudo~139.9014~135;Higashiosaka~135.5833~135;Nishinomiya~135.332~135;Kurashiki~133.7667~135;Ōita~131.6~135;Fukuyama~133.3667~135;Kanazawa~136.6167~135;Amagasaki~135.4167~135;Katsushika~139.85~135;Fujisawa~139.4767~135;Kashiwa~139.9773~135;Machida~139.4508~135"],["JE","Jersey",238,"Saint Helier~-2.1049~0"],["JO","Jordan",142,"Amman~35.945~45;Zarqa~36.088~45;Irbid~35.85~45"],["KZ","Kazakhstan",141,"Almaty~76.9115~75;Astana~71.446~75;Shymkent~69.6004~75;Aktobe~57.2072~75~143"],["KE","Kenya",41,"Kakamega~34.7523~45;Mombasa~39.6636~45;Nakuru~36.0722~45"],["KI","Kiribati",308,"Tarawa~172.977~180"],["XK","Kosovo",224,"Pristina~21.1669~15;Prizren~20.7397~15;Mitrovicë~20.8667~15"],["KW","Kuwait",172,"Al Aḩmadī~48.0839~45;Ḩawallī~48.0286~45;Şabāḩ as Sālim~48.0572~45"],["KG","Kyrgyzstan",151,"Bishkek~74.59~90;Osh~72.7985~90;Manas~72.9931~90"],["LA","Laos",199,"Vientiane~102.6~105;Savannakhet~104.7622~105;Thakhèk~104.8307~105"],["LV","Latvia",255,"Riga~24.1059~30;Daugavpils~26.5333~30;Liepāja~21.0109~30"],["LB","Lebanon",150,"Beirut~35.5016~30;Tripoli~35.8441~30;Sidon~35.3715~30"],["LS","Lesotho",37,"Maseru~27.4833~30;Maputsoe~27.8991~30;Mohale's Hoek~27.4769~30"],["LR","Liberia",40,"Monrovia~-10.7969~0;Gbarnga~-9.4712~0;Buchanan~-10.0496~0"],["LY","Libya",48,"Tripoli~13.1873~30;Benghazi~20.0686~30;Misratah~15.0925~30"],["LI","Liechtenstein",268,"Vaduz~9.5215~15"],["LT","Lithuania",271,"Vilnius~25.2798~30;Kaunas~23.9091~30;Klaipėda~21.1391~30"],["LU","Luxembourg",244,"Luxembourg~6.1327~15;Esch-sur-Alzette~5.9806~15;Dudelange~6.0875~15"],["MO","Macau",173,"Macau~113.5461~120;Taipa~113.5569~120;Sé~113.5473~120"],["MG","Madagascar",276,"Antananarivo~47.5361~45;Toamasina~49.4023~45;Antsirabe~47.0333~45"],["MW","Malawi",9,"Lilongwe~33.7873~30;Blantyre~35.0085~30;Mzuzu~34.0207~30"],["MY","Malaysia",170,"Kuala Lumpur~101.6865~120;Johor Bahru~103.7578~120;Kampung Baru Subang~101.5333~120;Petaling Jaya~101.6067~120;Ipoh~101.0829~120;Shah Alam~101.5328~120;Bukit Rahman Putra~101.5608~120;Pelentong~103.824~120;Malacca~102.2405~120;Iskandar Puteri~103.6232~120;Kota Bharu~102.2433~120;Kuantan~103.326~120;Kota Kuala Muda~100.3709~120;Sungai Petani~100.4877~120;Selayang Baru Utara~101.6668~120;Pasir Gudang~103.9053~120;Mukim Pulai~103.6667~120;Kota Kinabalu~116.0724~120~171;Kampung Larkin Lama~103.744~120;Kota Damansara~101.5802~120"],["MV","Maldives",282,"Male~73.5092~75"],["ML","Mali",5,"Bamako~-7.9752~0;Sikasso~-5.6665~0;Koutiala~-5.4651~0"],["MT","Malta",246,"San Pawl il-Baħar~14.4156~15;Birkirkara~14.4611~15;Mosta~14.4257~15"],["MH","Marshall Islands",295,"Majuro~171.3803~180;Dalap-Uliga-Dorrit~171.377~180"],["MQ","Martinique",104,"Fort-de-France~-61.0742~-60;Le Lamentin~-60.9996~-60;Le Robert~-60.9423~-60"],["MR","Mauritania",44,"Nouakchott~-15.9785~0;Nouadhibou~-17.0384~0;Kiffa~-11.4021~0"],["MU","Mauritius",283,"Port Louis~57.4989~60;Vacoas~57.4783~60;Beau Bassin-Rose Hill~57.4661~60"],["YT","Mayotte",284,"Mamoudzou~45.2288~45;Koungou~45.2042~45;Labattoir~45.2823~45"],["MX","Mexico",134,"Tijuana~-117.0037~-120;Iztapalapa~-99.0622~-90~108;Puebla~-98.2072~-90~108;Ecatepec de Morelos~-99.0486~-90~108;Santiago de Querétaro~-100.3881~-90~108;León de los Aldama~-101.6825~-90~108;Ciudad Juárez~-106.4608~-105~73;Zapopan~-103.3874~-90~108;Guadalajara~-103.3475~-90~108;Mérida~-89.6232~-90~107;Gustavo Adolfo Madero~-99.1107~-90~108;Monterrey~-100.3172~-90~110;Ciudad Nezahualcoyotl~-99.0148~-90~108;Mexicali~-115.4545~-120;Chihuahua~-106.0889~-90~72;Cancún~-86.8466~-75~67;Naucalpan de Juárez~-99.2396~-90~108;Hermosillo~-110.9668~-105~91;Culiacán~-107.3942~-105~106;Morelia~-101.1844~-90~108;Torreón~-103.419~-90~110;San Luis Potosí~-100.9714~-90~110;Aguascalientes~-102.2843~-90~108;Saltillo~-100.9796~-90~110;Guadalupe~-100.2591~-90~110;Acapulco de Juárez~-99.9089~-90~108;Tlalnepantla~-99.1954~-90~108;Tlaquepaque~-103.2934~-90~108;Coyoacán~-99.1617~-90~108;Tuxtla~-93.1158~-90~107;Reynosa~-98.2846~-90~105;Tlalpan~-99.1621~-90~108;Cuautitlán Izcalli~-99.216~-90~108;Cuauhtémoc~-99.1461~-90~108;Victoria de Durango~-104.6576~-90~110;Heroica Matamoros~-97.5042~-90~105"],["FM","Micronesia",303,"Palikir~158.1611~165"],["MD","Moldova",230,"Chisinau~28.8594~30;Tiraspol~29.6284~30;Bălţi~27.9285~30"],["MC","Monaco",249,"Monaco~7.4215~15"],["MN","Mongolia",197,"Ulan Bator~106.8832~120;Erdenet~104.0833~120;Darhan~105.9228~120"],["ME","Montenegro",253,"Podgorica~19.2631~15;Nikšić~18.9445~15;Herceg Novi~18.5375~15"],["MS","Montserrat",112,"Brades~-62.2106~-60;Plymouth~-62.2129~-60"],["MA","Morocco",13,"Casablanca~-7.6114~15;Rabat~-6.8326~15;Fes~-5.0003~15;Tangier~-5.7998~15;Marrakesh~-7.9999~15;Salé~-6.7985~15;Agadir~-9.5982~15;Meknes~-5.5473~15;Oujda~-1.9086~15"],["MZ","Mozambique",36,"Maputo~32.5832~30;Matola~32.4589~30;Nampula~39.2666~30;Beira~34.8389~30"],["MM","Myanmar",201,"Yangon~96.1561~97.5;Mandalay~96.0836~97.5;Nay Pyi Taw~96.1297~97.5;Hlaingthaya~96.0667~97.5"],["NA","Namibia",50,"Windhoek~17.0832~30;Rundu~19.7731~30;Walvis Bay~14.5053~30"],["NR","Nauru",296,"Yaren~166.9252~180"],["NP","Nepal",167,"Kathmandu~85.3206~86.25;Pokhara~83.9685~86.25;Bharatpur~84.4365~86.25"],["NL","Netherlands",220,"Rotterdam~4.4792~15;The Hague~4.2986~15;Utrecht~5.1222~15;Groningen~6.5667~15;Eindhoven~5.4778~15;Tilburg~5.0913~15;Breda~4.776~15;Nijmegen~5.8528~15;Almere Stad~5.2141~15;Haarlem~4.6368~15;Arnhem~5.9111~15;'s-Hertogenbosch~5.3042~15"],["NC","New Caledonia",299,"Nouméa~166.4488~165;Mont-Dore~166.5662~165;Dumbéa~166.4572~165"],["NZ","New Zealand",287,"Christchurch~172.6333~180;Wellington~174.7756~180;Manukau City~174.8799~180;Hamilton~175.2833~180;Tauranga~176.1667~180;Dunedin~170.5036~180;Lower Hutt~174.9167~180;Palmerston North~175.6111~180;New Plymouth~174.0833~180;Hastings~176.8492~180"],["NI","Nicaragua",101,"Managua~-86.2504~-90;León~-86.8786~-90;Masaya~-86.0959~-90"],["NE","Niger",43,"Niamey~2.1098~15;Maradi~7.1017~15;Zinder~8.9881~15"],["NG","Nigeria",29,"Kano~8.5167~15;Ibadan~3.9059~15;Abuja~7.4951~15;Port Harcourt~7.0134~15;Kaduna~7.4388~15;Benin City~5.6258~15;Onitsha~6.7857~15;Aba~7.3667~15;Maiduguri~13.1571~15;Ilorin~4.5421~15;Jos~8.8921~15;Sokoto~5.2432~15;Zaria~7.7227~15;Enugu~7.4988~15;Warri~5.7501~15;Oyo~3.9324~15;Abeokuta~3.3451~15;Akure~5.1931~15;Bauchi~9.8439~15;Agege~3.3334~15;Katsina~7.6018~15;Osogbo~4.557~15;Gombe~11.1673~15;Ile-Ife~4.5603~15;Ajegunle~3.3312~15;Ogbia~6.3152~15;Owerri~7.0332~15;Calabar~8.327~15;Ebute Ikorodu~3.4882~15"],["NU","Niue",297,"Alofi~-169.9196~-165"],["NF","Norfolk Island",298,"Kingston~167.9663~165"],["KP","North Korea",183,"Pyongyang~125.7543~135;Hamhŭng~127.5364~135;Namp’o~125.4078~135"],["MK","North Macedonia",262,"Skopje~21.4314~15;Kumanovo~21.7158~15;Prilep~21.5537~15"],["MP","Northern Mariana Islands",306,"Saipan~145.7545~150"],["NO","Norway",251,"Oslo~10.7461~15;Bergen~5.3242~15;Trondheim~10.3951~15;Stavanger~5.7333~15;Kristiansand~7.9956~15;Drammen~10.2045~15;Lillestrøm~11.0492~15;Sandnes~5.7352~15;Fredrikstad~10.9298~15;Sandefjord~10.2166~15"],["OM","Oman",176,"Muscat~58.4078~60;Seeb~58.1891~60;Bawshar~58.3998~60"],["PK","Pakistan",166,"Lahore~74.3507~75;Karachi~67.0104~75;Peshawar~71.5785~75;Faisalabad~73.0897~75;Rawalpindi~73.0479~75;Gujranwala~74.187~75;Multan~71.4782~75;Hyderabad~68.3772~75;Quetta~67.0014~75;Bannu~70.604~75;Sargodha~72.6742~75;Sialkot~74.5313~75;Bahawalpur~71.6752~75;Arifwala~73.0657~75;Dera Ismail Khan~70.9017~75;Muzaffarābād~73.4708~75;Battagram~73.0233~75;Chunian~73.9791~75;Jhang Sadr~72.3169~75;Islamabad~73.0433~75;Shekhupura~73.9856~75;Gujrat~74.0754~75;Sukkur~68.8589~75;Sahiwal~73.1019~75;Okara~73.4515~75;Rahim Yar Khan~70.3034~75;Kasur~74.4502~75;Jalalpur Pirwala~71.222~75"],["PW","Palau",301,"Ngerulmud~134.6238~135"],["PS","Palestine",159,"Gaza~34.4667~30;Khān Yūnis~34.3063~30;Jabālyā~34.4835~30"],["PA","Panama",116,"Panama City~-79.5197~-75;San Miguelito~-79.4707~-75;Juan Díaz~-79.4408~-75"],["PG","Papua New Guinea",304,"Port Moresby~147.1509~150;Lae~146.9961~150;Arawa~155.566~165~288"],["PY","Paraguay",59,"Asunción~-57.647~-60;Ciudad del Este~-54.6507~-60;San Lorenzo~-57.5088~-60"],["PE","Peru",97,"Lima~-77.0282~-75;Callao~-77.1345~-75;Arequipa~-71.5375~-75;Trujillo~-79.03~-75;Piura~-80.6572~-75;Chiclayo~-79.855~-75;Huancayo~-75.2103~-75;Cusco~-71.967~-75;Iquitos~-73.2529~-75;Pucallpa~-74.5539~-75"],["PH","Philippines",175,"Quezon City~121.0509~120;Davao~125.6128~120;Caloocan~120.9679~120;Taguig~121.0792~120;Budta~124.4397~120;Malingao~124.475~120;Zamboanga~122.0739~120;Cebu City~123.8907~120;Antipolo~121.1225~120;Pasig City~121.0614~120;Cagayan de Oro~124.6472~120;Valenzuela~120.9667~120;General Santos~125.1717~120;Paranaque City~121.0175~120;Las Piñas~120.9828~120;Calamba~121.1653~120;Muntinlupa~121.0475~120;Makati City~121.0327~120"],["PN","Pitcairn",302,"Adamstown~-130.1015~-120"],["PL","Poland",273,"Warsaw~21.0118~15;Kraków~19.9366~15;Wrocław~17.0301~15;Łódź~19.4739~15;Poznań~16.9299~15;Gdańsk~18.6491~15;Szczecin~14.553~15;Lublin~22.5701~15;Bydgoszcz~18.0076~15;Białystok~23.1643~15;Katowice~19.0217~15;Gdynia~18.5319~15;Częstochowa~19.1241~15;Sosnowiec~19.1039~15;Radom~21.1471~15"],["PT","Portugal",241,"Lisbon~-9.1498~0;Porto~-8.611~0;Braga~-8.4231~0;Amadora~-9.2308~0;Coimbra~-8.42~0;Leiria~-8.8071~0;Setúbal~-8.8882~0;Funchal~-16.9255~0~208;Viseu~-7.909~0;Queluz~-9.2545~0"],["PR","Puerto Rico",122,"San Juan~-66.1057~-60;Bayamón~-66.1557~-60;Carolina~-65.9574~-60"],["QA","Qatar",184,"Doha~51.531~45;Ar Rayyān~51.4244~45;Lusail~51.5075~45"],["CG","Republic of the Congo",10,"Brazzaville~15.2832~15;Pointe-Noire~11.8635~15;Dolisie~12.6666~15"],["RO","Romania",228,"Bucharest~26.1063~30;Iaşi~27.6~30;Constanţa~28.6343~30"],["RU","Russia",250,"Saint Petersburg~30.3141~45;Novosibirsk~82.9317~105~179;Yekaterinburg~60.6153~75~202;Nizhniy Novgorod~44.002~45;Kazan~49.1221~45;Chelyabinsk~61.4288~75~202;Omsk~73.3686~90~180;Samara~50.1355~60~257;Rostov-on-Don~39.7077~45;Ufa~55.9678~75~202;Krasnoyarsk~92.9314~105~169;Voronezh~39.192~45;Volgograd~44.4976~45~272;Perm~56.2502~75~202;Krasnodar~38.9818~45;Saratov~45.9901~60~260;Tyumen~65.5272~75~202;Tolyatti~49.3461~60~257;Izhevsk~53.1986~60~257;Barnaul~83.7279~105~149;Ulyanovsk~48.3866~60~267;Irkutsk~104.2908~120~162;Khabarovsk~135.0971~150~200;Yaroslavl~39.8737~45;Vladivostok~131.8735~150~200;Makhachkala~47.5003~45;Tomsk~84.9822~105~196;Orenburg~55.0988~75~202;Kemerovo~86.1043~105~178;Novokuznetsk~87.136~105~178;Ryazan’~39.7041~45;Astrakhan~48.0408~60~222;Penza~45.0108~45;Naberezhnyye Chelny~52.4196~45;Lipetsk~39.5515~45;Kirov~49.6578~45~239"],["RW","Rwanda",27,"Kigali~30.0588~30;Gisenyi~29.2564~30;Musanze~29.635~30"],["RE","Réunion",285,"Saint-Denis~55.4504~60;Saint-Paul~55.2713~60;Saint-Pierre~55.4781~60"],["BL","Saint Barthelemy",128,"Gustavia~-62.851~-60"],["SH","Saint Helena",211,"Jamestown~-5.7182~0"],["KN","Saint Kitts and Nevis",129,"Basseterre~-62.725~-60"],["LC","Saint Lucia",130,"Gros Islet~-60.95~-60;Castries~-61.0061~-60"],["MF","Saint Martin",103,"Marigot~-63.083~-60"],["PM","Saint Pierre and Miquelon",109,"Saint-Pierre~-56.1773~-45"],["VC","Saint Vincent and the Grenadines",132,"Kingstown~-61.2274~-60;Calliaqua~-61.1918~-60"],["WS","Samoa",286,"Apia~-171.7667~195"],["SM","San Marino",258,"San Marino~12.4464~15"],["SA","Saudi Arabia",185,"Jeddah~39.1862~45;Riyadh~46.7219~45;Makkah~39.8256~45;Madinah~39.6142~45;Dammam~50.1033~45;Sulţānah~39.5857~45;Buraydah~43.975~45;Ta’if~40.4158~45;Tabuk~36.5715~45;Ha'il~41.6907~45;Najrān~44.1277~45"],["SN","Senegal",15,"Dakar~-17.4441~0;Pikine~-17.3907~0;Touba~-15.8753~0"],["RS","Serbia",224,"Belgrade~20.4651~15;Niš~21.9033~15;Novi Sad~19.8369~15"],["SC","Seychelles",281,"Victoria~55.455~60"],["SL","Sierra Leone",20,"Freetown~-13.2356~0;Kenema~-11.1903~0;Bo~-11.7383~0"],["SG","Singapore",189,"Bedok New Town~103.9417~120;Ulu Bedok~103.9333~120;Sengkang New Town~103.8944~120"],["SX","Sint Maarten",99,"Philipsburg~-63.0458~-60"],["SK","Slovakia",226,"Bratislava~17.1067~15;Košice~21.258~15;Petržalka~17.1287~15"],["SI","Slovenia",242,"Ljubljana~14.5051~15;Maribor~15.6459~15;Celje~15.2604~15"],["SB","Solomon Islands",292,"Honiara~159.95~165;Panatina~160.0061~165;Tandai~159.9455~165"],["SO","Somalia",39,"Mogadishu~45.3438~45;Borama~43.1828~45;Hargeysa~44.065~45"],["ZA","South Africa",23,"Cape Town~18.4232~30;Durban~31.0292~30;Pretoria~28.1878~30;Soweto~27.8585~30;Gqeberha~25.6149~30;Soshanguve~28.0992~30;Pietermaritzburg~30.3928~30;Evaton~27.85~30;Benoni~28.3208~30;Bloemfontein~26.214~30;Thembisa~28.2268~30;East London~27.9116~30"],["GS","South Georgia and the South Sandwich Islands",210,"Grytviken~-36.5092~-30"],["KR","South Korea",187,"Incheon~126.7052~135;Daegu~128.6012~135;Daejeon~127.3848~135;Gwangju~126.9156~135;Suwon~127.0316~135;Ulsan~129.3124~135;Yongin~127.1779~135;Goyang~126.835~135;Changwon~128.6811~135;Seongnam~127.1378~135;Cheongju~127.4897~135;Bucheon~126.7831~135;Namyangju~127.2142~135;Cheonan~127.1522~135;Hwaseong~126.8169~135;Jeonju~127.148~135;Ansan~126.8219~135;Anyang~126.9269~135;Gimhae~128.8811~135;Siheung~126.7866~135;Pohang~129.3648~135;Jeju~126.5219~135;Uijeongbu~127.0474~135;Paju~126.7727~135;Masan~126.8315~135;Gumi~128.336~135;Sejong~127.2922~135;Pyeongtaek~127.0889~135;Yangsan~129.0336~135;Gwangmyeong~126.8664~135;Wonju~127.9453~135;Jinju~128.0847~135;Iksan~126.9544~135;Gunpo~126.9469~135;Chuncheon~127.7289~135;Suncheon~127.4878~135;Yeosu~127.6621~135;Mokpo~126.3918~135;Gyeongsan~128.7378~135;Gunsan~126.7114~135;Hanam~127.2056~135;Gyeongju~129.2117~135;Osan~127.0706~135;Geoje~128.7056~135;Chungju~127.9287~135;Gangneung~128.8724~135;Gimpo~126.7142~135;Icheon~127.4425~135;Guri~127.1394~135;Yangju~127.0617~135;Seogwipo~126.5618~135;Gwangyang~127.6957~135;Andong~128.7297~135;Gimcheon~128.1198~135"],["SS","South Sudan",24,"Juba~31.5825~30;Winejok~27.5708~30;Yei~30.6764~30"],["ES","Spain",245,"Barcelona~2.159~15;Valencia~-0.3797~15;Zaragoza~-0.8773~15;Sevilla~-5.9732~15;Málaga~-4.4203~15;Murcia~-1.13~15;Palma~2.6502~15;Las Palmas de Gran Canaria~-15.4157~0~205;Alicante~-0.4815~15;Bilbao~-2.9253~15;Córdoba~-4.7728~15;Valladolid~-4.7235~15;Vigo~-8.7226~15;Gijón~-5.6615~15;L'Hospitalet de Llobregat~2.1003~15"],["LK","Sri Lanka",153,"Colombo~79.8487~82.5;Dehiwala-Mount Lavinia~79.8712~82.5;Maharagama~79.9265~82.5"],["SD","Sudan",26,"Khartoum~32.5324~30;Omdurman~32.4777~30;Khartoum North~32.5346~30;Nyala~24.8807~30"],["SR","Suriname",117,"Paramaribo~-55.1668~-45;Lelydorp~-55.2333~-45"],["SJ","Svalbard and Jan Mayen",139,"Longyearbyen~15.6469~15"],["SE","Sweden",264,"Gothenburg~11.9668~15;Malmö~13.0007~15;Uppsala~17.6389~15;Linköping~15.6216~15;Örebro~15.2066~15;Sollentuna~17.9509~15;Umeå~20.2597~15;Västerås~16.5528~15;Jönköping~14.1562~15;Helsingborg~12.6944~15;Norrköping~16.1826~15;Huddinge~17.9819~15"],["CH","Switzerland",275,"Geneva~6.1457~15;Basel~7.5733~15;Lausanne~6.6328~15;Bern~7.4474~15;Winterthur~8.7241~15;Luzern~8.3064~15;Sankt Gallen~9.3748~15;Lugano~8.96~15;Biel/Bienne~7.2461~15;Thun~7.6217~15"],["SY","Syria",154,"Aleppo~37.1612~45;Damascus~36.2913~45;Homs~36.7256~45;Latakia~35.7909~45;Ar Raqqah~39.0079~45"],["ST","São Tomé and Príncipe",47,"São Tomé~6.7299~0"],["TW","Taiwan",190,"New Taipei City~121.457~120;Taichung~120.6839~120;Kaohsiung~120.3133~120;Tainan~120.2051~120;Banqiao~121.4672~120"],["TJ","Tajikistan",158,"Dushanbe~68.779~75;Isfara~70.6253~75;Istaravshan~69.0033~75"],["TZ","Tanzania",16,"Dar es Salaam~39.2695~45;Mwanza~32.9~45;Dodoma~35.7395~45;Zanzibar~39.1979~45;Arusha~36.6833~45;Mbeya~33.45~45"],["TH","Thailand",148,"Samut Prakan~100.5972~105;Mueang Nonthaburi~100.5148~105;Chon Buri~100.9835~105;Phra Pradaeng~100.5336~105;Bang Khae~100.4076~105;Hat Yai~100.4767~105;Pak Kret~100.4977~105;Sai Mai~100.6455~105;Si Racha~100.9316~105;Watthana~100.5854~105;Khlong Sam Wa~100.7372~105;Bang Khun Thian~100.4342~105"],["TL","Timor-Leste",156,"Dili~125.5736~135;Maliana~125.2197~135;Suai~125.2565~135"],["TG","Togo",31,"Lomé~1.2215~0;Sokodé~1.1333~0;Kara~1.1861~0"],["TO","Tonga",309,"Nuku‘alofa~-175.2011~195"],["TT","Trinidad and Tobago",120,"Chaguanas~-61.4167~-60;Mon Repos~-61.4459~-60;San Fernando~-61.4684~-60"],["TN","Tunisia",49,"Tunis~10.1658~15;Sfax~10.7603~15;Sousse~10.637~15"],["TM","Turkmenistan",144,"Ashgabat~58.3833~75;Türkmenabat~63.5786~75;Daşoguz~59.9666~75"],["TC","Turks and Caicos Islands",83,"Providenciales~-72.2521~-75;Cockburn Town~-71.1419~-75"],["TV","Tuvalu",291,"Funafuti~179.1942~180"],["TR","Türkiye",237,"Ankara~32.8543~45;Bursa~29.0601~45;İzmir~27.1384~45;Gaziantep~37.3825~45;Diyarbakır~40.2172~45;Adana~35.3253~45;Kayseri~35.4853~45;Konya~32.4846~45;Antalya~30.6956~45;Esenyurt~28.6773~45;Eskişehir~30.5206~45;Çankaya~32.8627~45;Küçükçekmece~28.7712~45;Erzurum~41.2769~45;Malatya~38.3167~45;Bağcılar~28.8567~45;Bahçelievler~28.863~45;Ümraniye~29.1248~45;Mersin~34.6389~45;Nilüfer~28.9157~45;Van~43.3832~45;Üsküdar~29.0137~45;Esenler~28.8762~45"],["VI","U.S. Virgin Islands",131,"Saint Croix~-64.747~-60;Charlotte Amalie~-64.9307~-60"],["AE","UAE",157,"Abu Dhabi~54.397~60;Sharjah~55.4122~60;Al Ain City~55.7606~60;Jebel Ali~55.1081~60"],["UG","Uganda",25,"Kampala~32.5822~45;Nansana~32.5286~45;Kira~32.6333~45"],["UA","Ukraine",240,"Kyiv~30.5238~30;Kharkiv~36.2548~30;Lviv~24.0232~30;Dnipro~35.0407~30;Odesa~30.7438~30;Donetsk~37.8022~30;Zaporizhzhya~35.1171~30;Kryvyy Rih~33.394~30;Sevastopol~33.5213~45~261;Mykolayiv~31.993~30;Vinnytsya~28.4687~30;Luhansk~39.3055~30"],["GB","United Kingdom",243,"Birmingham~-1.8998~0;Glasgow~-4.2576~0;Manchester~-2.2374~0;Sheffield~-1.4659~0;Leeds~-1.5478~0;Edinburgh~-3.1965~0;Liverpool~-2.9779~0;Bristol~-2.5966~0;Cardiff~-3.18~0;Leicester~-1.1317~0;Bradford~-1.7521~0;Belfast~-5.9254~0;Coventry~-1.5122~0;Birkenhead~-3.0148~0;Nottingham~-1.1505~0;Reading~-0.9711~0;Kingston upon Hull~-0.3352~0;Preston~-2.7045~0;Swansea~-3.9432~0;Newcastle upon Tyne~-1.614~0;Southend-on-Sea~0.7143~0;Brighton~-0.1395~0;Derby~-1.4766~0;Southampton~-1.4043~0;Wolverhampton~-2.123~0"],["US","United States",71,"Houston~-95.3633~-90;Phoenix~-112.074~-105~118;Philadelphia~-75.1636~-75~114;San Antonio~-98.4936~-90;San Diego~-117.1647~-120~98;Dallas~-96.8067~-90;Jacksonville~-81.6556~-75~114;Fort Worth~-97.3208~-90;San Jose~-121.895~-120~98;Austin~-97.7431~-90;Columbus~-82.9988~-75~114;Charlotte~-80.8431~-75~114;Indianapolis~-86.158~-75~92;San Francisco~-122.4194~-120~98;Seattle~-122.3321~-120~98;Washington~-77.0364~-75~114;Nashville~-86.7844~-90;Oklahoma City~-97.5164~-90;El Paso~-106.4869~-105~77;Boston~-71.0598~-75~114;Portland~-122.6762~-120~98;Detroit~-83.0457~-75~78;Las Vegas~-115.1372~-120~98;Memphis~-90.049~-90;Louisville~-85.7594~-75~94;Baltimore~-76.6122~-75~114;Albuquerque~-106.6511~-105~77;Milwaukee~-87.9065~-90;Tucson~-110.9265~-105~118;Fresno~-119.7724~-120~98;Sacramento~-121.4944~-120~98;Atlanta~-84.388~-75~114;Miami~-80.1937~-75~114;Omaha~-95.9404~-90;Raleigh~-78.6386~-75~114;Kansas City~-94.5786~-90;Long Beach~-118.1892~-120~98;Mesa~-111.8226~-105~118;Colorado Springs~-104.8214~-105~77;Virginia Beach~-75.978~-75~114;Oakland~-122.2708~-120~98;Tampa~-82.4584~-75~114;Tulsa~-95.9928~-90;Minneapolis~-93.2638~-90;Wichita~-97.3375~-90;Arlington~-97.1081~-90;Bakersfield~-119.0187~-120~98;Cleveland~-81.6954~-75~114;New Orleans~-90.0751~-90;Aurora~-104.8319~-105~77;Honolulu~-157.8583~-150~294;Anaheim~-117.9145~-120~98;Orlando~-81.3792~-75~114;Lexington~-84.4777~-75~114;Riverside~-117.3962~-120~98;Corpus Christi~-97.3964~-90;Lexington-Fayette~-84.4586~-75~114;Cincinnati~-84.5144~-75~114;Santa Ana~-117.8678~-120~98;Stockton~-121.2908~-120~98;Pittsburgh~-79.9959~-75~114;Saint Paul~-93.0933~-90;Lincoln~-96.667~-90;Anchorage~-149.9003~-135~51;Meads~-82.7091~-75~114;Henderson~-114.9819~-120~98;Greensboro~-79.792~-75~114;Plano~-96.6989~-90;Newark~-74.1724~-75~114;Madison~-89.4012~-90;St. Louis~-90.1979~-90;Klein~-95.5324~-90;Chula Vista~-117.0842~-120~98;Toledo~-83.5552~-75~114;Jersey City~-74.0776~-75~114;Reno~-119.8138~-120~98;Chandler~-111.8413~-105~118;Fort Wayne~-85.1289~-75~92;Buffalo~-78.8784~-75~114;Durham~-78.8986~-75~114;St. Petersburg~-82.6793~-75~114;Irvine~-117.8231~-120~98;Laredo~-99.5075~-90;Lubbock~-101.8552~-90;Gilbert~-111.789~-105~118;Tri-Cities~-119.1962~-120~98;Winston-Salem~-80.2442~-75~114;Glendale~-112.186~-105~118;Norfolk~-76.2852~-75~114;Hialeah~-80.2781~-75~114;Garland~-96.6389~-90;Scottsdale~-111.899~-105~118;Irving~-96.9489~-90;Boise~-116.2035~-105~65;Chesapeake~-76.2749~-75~114;North Las Vegas~-115.1175~-120~98;Fremont~-121.9886~-120~98;Spokane~-117.4291~-120~98;Baton Rouge~-91.1875~-90;Richmond~-77.4603~-75~114"],["UY","Uruguay",111,"Montevideo~-56.1882~-45;Salto~-57.9598~-45;Maldonado~-54.9502~-45"],["UZ","Uzbekistan",191,"Tashkent~69.2163~75;Andijon~72.3507~75;Namangan~71.6726~75;Samarkand~66.9644~75~186"],["VU","Vanuatu",289,"Port-Vila~168.3137~165;Luganville~167.1624~165"],["VA","Vatican City",269,"Vatican City~12.4541~15"],["VE","Venezuela",68,"Caracas~-66.8792~-60;Maracaibo~-71.6109~-60;Valencia~-68.0004~-60;Barquisimeto~-69.357~-60;Ciudad Guayana~-62.641~-60;Barcelona~-64.6877~-60;Maturín~-63.1832~-60"],["VN","Vietnam",160,"Ho Chi Minh City~106.6296~105;Hanoi~105.8412~105~148;Haiphong~106.6834~105~148;Cần Thơ~105.7883~105;Huế~107.5955~105~148;Da Nang~108.2208~105;Biên Hòa~106.8243~105;Thanh Hóa~105.7667~105~148;Vinh~105.6923~105~148;Thuận An~106.7143~105;Nha Trang~109.1943~105;Thủ Đức~106.7721~105;Qui Nhon~109.2237~105;Vũng Tàu~107.0843~105;Dĩ An~106.7694~105"],["WF","Wallis and Futuna",310,"Mata-Utu~-176.1745~180"],["EH","Western Sahara",19,"Laayoune~-13.188~15;Dakhla~-15.958~15;Boujdour~-14.4851~15"],["YE","Yemen",140,"Sanaa~44.2065~45;Aden~45.0385~45;Taiz~44.0209~45;Ibb~44.1833~45;Al Ḩudaydah~42.9545~45;Mukalla~49.1242~45"],["ZM","Zambia",34,"Lusaka~28.2871~30;Kitwe~28.2132~30;Ndola~28.6366~30"],["ZW","Zimbabwe",22,"Harare~31.0534~30;Bulawayo~28.5833~30;Chitungwiza~31.0755~30"],["AX","Åland Islands",247,"Mariehamn~19.9348~30"]];
+function geoCitySlug(s){
+  try { s = String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, ''); } catch(e){ s = String(s); }
+  return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'city';
+}
+(function(){
+  var used = {};
+  for (var i = 0; i < CITIES.length; i++) used[CITIES[i].key] = 1;
+  for (var g = 0; g < GEO_X.length; g++){
+    var row = GEO_X[g], cc = row[0].toLowerCase(), co = row[1], defTz = row[2];
+    var items = row[3].split(';');
+    for (var j = 0; j < items.length; j++){
+      if (!items[j]) continue;
+      var f = items[j].split('~');
+      var name = f[0];
+      var tzi = f.length > 3 ? +f[3] : defTz;
+      var base = geoCitySlug(name) + '-' + cc, key = base, n = 2;
+      while (used[key]){ key = base + '-' + n; n++; }
+      used[key] = 1;
+      CITIES.push({ key: key, co: co, name: name + ', ' + co, lon: +f[1], mer: +f[2], dst: GEO_TZ[tzi] });
+    }
+  }
+})();
+
 /* ---------- small date helpers ---------- */
 function pad2(n){ return (n < 10 ? '0' : '') + n; }
 
@@ -2135,9 +2169,57 @@ function afterDate(y, m, d, ry, rm, rd){
   return d >= rd;
 }
 
+/* ---------- timezone / DST ----------
+   Legacy 43 cities keep their exact rule families (eu/us/au/nz/kr/none) below.
+   Every expanded city carries its IANA timezone name as `dst`; date-level DST is
+   read from the runtime's tz database through Intl.DateTimeFormat: the offset at
+   local noon of the birth date is compared with the smaller of that year's
+   mid-January and mid-July offsets (the year's standard offset — robust to
+   countries that changed their base offset or observed DST only part of the year,
+   e.g. Morocco's Ramadan pause or Russia's 2011-14 year-round summer time). */
+var TZ_FMT = {}, TZ_STD = {};
+function tzOffsetMin(tz, utcMs){
+  var f = TZ_FMT[tz];
+  if (f === undefined){
+    f = null;
+    if (typeof Intl !== 'undefined' && Intl.DateTimeFormat){
+      try {
+        f = new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23',
+          year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      } catch(e){ f = null; }
+    }
+    TZ_FMT[tz] = f;
+  }
+  if (!f) return null;
+  var parts = f.formatToParts(new Date(utcMs)), o = {};
+  for (var i = 0; i < parts.length; i++) o[parts[i].type] = parts[i].value;
+  var h = +o.hour; if (h === 24) h = 0;
+  var asUTC = Date.UTC(+o.year, +o.month - 1, +o.day, h, +o.minute, +o.second);
+  return Math.round((asUTC - utcMs) / 60000);
+}
+function tzOffsetNoon(tz, y, m, d){
+  var guess = Date.UTC(y, m - 1, d, 12);
+  var o1 = tzOffsetMin(tz, guess);
+  if (o1 === null) return null;
+  var o2 = tzOffsetMin(tz, guess - o1 * 60000);      // that calendar date's local noon in tz
+  return o2 === null ? o1 : o2;
+}
+function tzDst(tz, y, m, d){
+  var off = tzOffsetNoon(tz, y, m, d);
+  if (off === null) return false;
+  var k = tz + '|' + y, base = TZ_STD[k];
+  if (base === undefined){
+    var j = tzOffsetNoon(tz, y, 1, 15), l = tzOffsetNoon(tz, y, 7, 15);
+    base = Math.min(j === null ? off : j, l === null ? off : l);
+    TZ_STD[k] = base;
+  }
+  return off > base;
+}
+
 /* DST active on a local calendar date, by rule family. Date-level precision. */
 function dstActive(rule, y, m, d){
   if (rule === 'none' || !rule) return false;
+  if (rule.indexOf('/') >= 0) return tzDst(rule, y, m, d);   // IANA timezone name
   if (rule === 'eu'){
     return afterDate(y, m, d, y, 3, lastSundayUTC(y, 3)) && !afterDate(y, m, d, y, 10, lastSundayUTC(y, 10));
   }
@@ -2168,6 +2250,14 @@ function dstActive(rule, y, m, d){
   }
   return false;
 }
+/* whether a city's rule family / timezone has any DST in year y (for the DST hint) */
+function dstPossible(rule, y){
+  if (rule === 'none' || !rule) return false;
+  if (rule.indexOf('/') < 0) return true;
+  var j = tzOffsetNoon(rule, y, 1, 15), l = tzOffsetNoon(rule, y, 7, 15);
+  return j !== null && l !== null && j !== l;
+}
+
 
 /* ---------- astronomy ---------- */
 var VSOP_L0 = [
@@ -2348,7 +2438,7 @@ function compute(o){
 }
 
 if (typeof module !== 'undefined') module.exports = { compute:compute, STEMS:STEMS, BRANCHES:BRANCHES, CITIES:CITIES,
-  solarTermJD:solarTermJD, sunLongitude:sunLongitude, dstActive:dstActive, jdnFromDate:jdnFromDate };
+  solarTermJD:solarTermJD, sunLongitude:sunLongitude, dstActive:dstActive, dstPossible:dstPossible, jdnFromDate:jdnFromDate };
 </script>
 
 <script>
@@ -2615,25 +2705,67 @@ if (typeof module !== 'undefined' && module.exports) module.exports = CELEB_MATC
     'United States': ['USA', 'US', 'America'],
     'United Kingdom': ['UK', 'Britain', 'Great Britain', 'England'],
     'South Korea': ['Korea', 'Republic of Korea'],
+    'North Korea': ['DPRK', 'Korea'],
     'UAE': ['United Arab Emirates', 'Emirates'],
     'Türkiye': ['Turkey'],
     'Hong Kong': ['HK'],
     'New Zealand': ['NZ'],
     'South Africa': ['RSA'],
-    'Russia': ['Russian Federation']
+    'Russia': ['Russian Federation'],
+    'Czechia': ['Czech Republic'],
+    'Netherlands': ['Holland'],
+    'Myanmar': ['Burma'],
+    'Eswatini': ['Swaziland'],
+    'North Macedonia': ['Macedonia'],
+    'Cabo Verde': ['Cape Verde'],
+    'Macau': ['Macao'],
+    'Timor-Leste': ['East Timor', 'Timor Leste'],
+    'Vatican City': ['Holy See', 'Vatican'],
+    'Palestine': ['Palestinian Territory'],
+    'Ivory Coast': ['Cote d Ivoire', 'Côte d’Ivoire', "Cote d'Ivoire"],
+    'Vietnam': ['Viet Nam'],
+    'Brunei': ['Brunei Darussalam'],
+    'Iran': ['Persia'],
+    'Germany': ['Deutschland'],
+    'Spain': ['España'],
+    'Italy': ['Italia']
   };
   var GEO_ALIAS_HINT = {
     'United States': 'USA',
     'United Kingdom': 'UK',
     'South Korea': 'Korea',
+    'North Korea': 'DPRK',
     'UAE': 'United Arab Emirates',
-    'Türkiye': 'Turkey'
+    'Türkiye': 'Turkey',
+    'Czechia': 'Czech Republic',
+    'Netherlands': 'Holland',
+    'Myanmar': 'Burma',
+    'Eswatini': 'Swaziland',
+    'North Macedonia': 'Macedonia',
+    'Cabo Verde': 'Cape Verde',
+    'Macau': 'Macao',
+    'Timor-Leste': 'East Timor',
+    'Vatican City': 'Holy See'
   };
   var GEO_CITY_ALIAS = {
     'newyork': ['NYC'],
     'losangeles': ['LA'],
     'mumbai': ['Bombay'],
-    'beijing': ['Peking']
+    'beijing': ['Peking'],
+    'koln-de': ['Cologne'],
+    'arhus-dk': ['Aarhus'],
+    'gent-be': ['Ghent'],
+    'brugge-be': ['Bruges'],
+    'sankt-gallen-ch': ['St. Gallen', 'St Gallen'],
+    'kolkata-in': ['Calcutta'],
+    'chennai-in': ['Madras'],
+    'bengaluru-in': ['Bangalore'],
+    'ho-chi-minh-city-vn': ['Saigon'],
+    'kyiv-ua': ['Kiev'],
+    'odesa-ua': ['Odessa'],
+    'saint-petersburg-ru': ['St Petersburg', 'St. Petersburg'],
+    'nizhniy-novgorod-ru': ['Nizhny Novgorod'],
+    'washington-us': ['Washington DC', 'Washington, D.C.', 'DC']
   };
   function geoNorm(s){
     s = String(s == null ? '' : s);
@@ -2647,12 +2779,24 @@ if (typeof module !== 'undefined' && module.exports) module.exports = CELEB_MATC
     if (q.length >= 3 && (' ' + text).indexOf(' ' + q) >= 0) return 2;
     return -1;
   }
-  /* 0 = name prefix · 1 = alias prefix · 2 = word start · -1 = no match */
+  function geoEsc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return c === '&' ? '&amp;' : c === '<' ? '&lt;' : c === '>' ? '&gt;' : c === '"' ? '&quot;' : '&#39;';
+    });
+  }
+  /* 0 = name prefix · 1 = alias prefix · 2 = word start · -1 = no match.
+     Normalized label / aliases are cached on the option object (built once) so
+     filtering the ~1,870 city rows on every keystroke stays O(n) string indexOf. */
   function geoOptionScore(q, o){
-    var s = geoScore(q, geoNorm(o.label));
+    if (o._n === undefined) o._n = geoNorm(o.label);
+    var s = geoScore(q, o._n);
     if (o.alias && o.alias.length){
-      for (var k = 0; k < o.alias.length; k++){
-        var a = geoScore(q, geoNorm(o.alias[k]));
+      if (!o._a){
+        o._a = [];
+        for (var i = 0; i < o.alias.length; i++) o._a.push(geoNorm(o.alias[i]));
+      }
+      for (var k = 0; k < o._a.length; k++){
+        var a = geoScore(q, o._a[k]);
         if (a === 0) return s === 0 ? 0 : 1;
         if (a === 2 && s < 0) s = 2;
       }
@@ -2757,13 +2901,40 @@ if (typeof module !== 'undefined' && module.exports) module.exports = CELEB_MATC
       }
       return out;
     }
+    var itemEls = [], renderedCount = 0, renderTimer = 0, activeEl = null;
+    var CHUNK_FIRST = 80, CHUNK_MORE = 260;
+    function refreshItems(){ itemEls = list.querySelectorAll('.combo-opt'); }
+    function appendMore(count){
+      var end = Math.min(shown.length, renderedCount + count);
+      if (end <= renderedCount) return;
+      var html = '';
+      for (var i = renderedCount; i < end; i++) html += rowHtml(shown[i], i);
+      var more = list.querySelector('.combo-more');
+      if (more) more.insertAdjacentHTML('beforebegin', html);
+      else list.insertAdjacentHTML('beforeend', html);
+      renderedCount = end;
+      refreshItems();
+      updateMore();
+    }
+    function ensureRendered(idx){
+      if (!shown.length) return;
+      if (idx >= shown.length) idx = shown.length - 1;
+      while (renderedCount <= idx && renderedCount < shown.length){
+        appendMore(Math.max(CHUNK_MORE, idx + 1 - renderedCount));
+      }
+      refreshItems();
+    }
     function syncActive(scroll){
-      var items = list.querySelectorAll('.combo-opt');
-      for (var i = 0; i < items.length; i++) items[i].classList.toggle('is-active', i === active);
-      if (active >= 0 && items[active]){
-        input.setAttribute('aria-activedescendant', items[active].id);
+      if (scroll && shown.length && active >= renderedCount) ensureRendered(active);
+      var items = itemEls;
+      if (activeEl) activeEl.classList.remove('is-active');
+      activeEl = (active >= 0 && items[active]) ? items[active] : null;
+      if (activeEl){
+        activeEl.id = prefix + 'Opt' + active;
+        activeEl.classList.add('is-active');
+        input.setAttribute('aria-activedescendant', activeEl.id);
         if (scroll){
-          var top = items[active].offsetTop, bot = top + items[active].offsetHeight;
+          var top = activeEl.offsetTop, bot = top + activeEl.offsetHeight;
           if (top < list.scrollTop) list.scrollTop = top;
           else if (bot > list.scrollTop + list.clientHeight) list.scrollTop = bot - list.clientHeight + 2;
         }
@@ -2776,56 +2947,53 @@ if (typeof module !== 'undefined' && module.exports) module.exports = CELEB_MATC
       var atEnd = list.scrollTop + list.clientHeight >= list.scrollHeight - 4;
       more.hidden = !canScroll || atEnd;
     }
+    function rowHtml(o, i){
+      var cls = 'combo-opt' + (o.custom ? (' is-custom' + (o.dynamic ? ' is-dynamic' : ' is-generic')) : '');
+      var inner;
+      if (o.hint){
+        inner = '<span class="combo-opt-main">' + geoEsc(o.label) +
+          ' <span class="combo-opt-hint">(' + geoEsc(o.hint) + ')</span></span>';
+      } else {
+        inner = geoEsc(o.label);
+      }
+      return '<li class="' + cls + '" role="option" data-idx="' + i +
+        '" data-label="' + geoEsc(o.dynamic ? o.customText : (o.label || '')) +
+        '" aria-selected="' + (isSelected(o) ? 'true' : 'false') + '">' + inner + '</li>';
+    }
+    function scheduleMore(){
+      if (renderTimer) return;
+      renderTimer = setTimeout(function(){
+        renderTimer = 0;
+        if (!open || renderedCount >= shown.length) return;
+        appendMore(CHUNK_MORE);
+        if (renderedCount < shown.length) scheduleMore();
+        else syncActive(false);
+      }, 0);
+    }
     function render(){
+      if (renderTimer){ clearTimeout(renderTimer); renderTimer = 0; }
+      activeEl = null;
       shown = computeShown(typed ? input.value : '');
-      list.innerHTML = '';
+      renderedCount = 0;
       if (!shown.length){
-        var em = document.createElement('li');
-        em.className = 'combo-empty'; em.setAttribute('role', 'presentation');
-        em.textContent = cfg.emptyText || ('No ' + cfg.noun + ' match “' + input.value.trim() + '”');
-        list.appendChild(em);
+        list.innerHTML = '<li class="combo-empty" role="presentation">' +
+          geoEsc(cfg.emptyText || ('No ' + cfg.noun + ' match \u201C' + input.value.trim() + '\u201D')) + '</li>';
+        itemEls = [];
         active = -1;
       } else {
-        shown.forEach(function(o, idx){
-          var li = document.createElement('li');
-          li.id = prefix + 'Opt' + idx;
-          li.className = 'combo-opt' + (o.custom ? (' is-custom' + (o.dynamic ? ' is-dynamic' : ' is-generic')) : '');
-          li.setAttribute('role', 'option');
-          li.setAttribute('data-value', o.value);
-          li.setAttribute('data-label', o.dynamic ? o.customText : (o.label || ''));
-          li.setAttribute('aria-selected', isSelected(o) ? 'true' : 'false');
-          if (o.hint){
-            var main = document.createElement('span'); main.className = 'combo-opt-main';
-            main.appendChild(document.createTextNode(o.label + ' '));
-            var h = document.createElement('span'); h.className = 'combo-opt-hint'; h.textContent = '(' + o.hint + ')';
-            main.appendChild(h);
-            li.appendChild(main);
-          } else {
-            li.appendChild(document.createTextNode(o.label));
-          }
-          /* Select on click only — pointerdown fires the moment a finger lands,
-             so picking there made a drag-to-scroll touch select the row under
-             the finger and close the list (and its preventDefault could stop
-             the native touch scroll). Browsers do not fire click after a scroll
-             drag; the moved-guard also rejects a click that drifted >12px. */
-          var downX = 0, downY = 0, downSeen = false;
-          li.addEventListener('pointerdown', function(e){
-            downSeen = true; downX = e.clientX; downY = e.clientY;
-          });
-          li.addEventListener('pointercancel', function(){ downSeen = false; });
-          li.addEventListener('click', function(e){
-            var moved = downSeen && (Math.abs(e.clientX - downX) > 12 || Math.abs(e.clientY - downY) > 12);
-            downSeen = false;
-            if (moved) return;
-            pickOption(o);
-          });
-          list.appendChild(li);
-        });
+        /* One HTML string + delegated click; the first chunk paints immediately and
+           the rest of a long list (up to ~1,870 worldwide cities) streams in on
+           later tasks — opening/filtering stays instant on a phone while the full
+           list remains scrollable. */
+        var first = Math.min(shown.length, CHUNK_FIRST), html = '';
+        for (var i = 0; i < first; i++) html += rowHtml(shown[i], i);
+        html += '<li class="combo-more" role="presentation" aria-hidden="true">\u25BE Scroll for all ' +
+          shown.length + ' ' + geoEsc(cfg.noun) + '</li>';
+        list.innerHTML = html;
+        renderedCount = first;
         if (active < 0 || active >= shown.length) active = 0;
-        var more = document.createElement('li');
-        more.className = 'combo-more'; more.setAttribute('role', 'presentation'); more.setAttribute('aria-hidden', 'true');
-        more.textContent = '▾ Scroll for all ' + shown.length + ' ' + cfg.noun;
-        list.appendChild(more);
+        refreshItems();
+        if (renderedCount < shown.length) scheduleMore();
       }
       syncActive(false);
       updateMore();
@@ -2961,7 +3129,32 @@ if (typeof module !== 'undefined' && module.exports) module.exports = CELEB_MATC
         else { input.focus(); if (!open) setOpen(true); if (input.value) selectAllText(); }
       });
     }
-    list.addEventListener('scroll', updateMore);
+    list.addEventListener('scroll', function(){
+      if (shown.length && renderedCount < shown.length &&
+          list.scrollTop + list.clientHeight >= list.scrollHeight - 40){
+        ensureRendered(shown.length - 1);
+        syncActive(false);
+      }
+      updateMore();
+    });
+    /* row selection stays click-only so a touch swipe scrolls without picking:
+       the moved-guard rejects a click that drifted >12px from pointerdown, and
+       pointercancel (browser took the gesture for scrolling) resets it. */
+    var downX = 0, downY = 0, downSeen = false;
+    list.addEventListener('pointerdown', function(e){
+      downSeen = true; downX = e.clientX; downY = e.clientY;
+    });
+    list.addEventListener('pointercancel', function(){ downSeen = false; });
+    list.addEventListener('click', function(e){
+      var el = e.target;
+      while (el && el !== list && !(el.classList && el.classList.contains('combo-opt'))) el = el.parentNode;
+      if (!el || el === list) return;
+      var moved = downSeen && (Math.abs(e.clientX - downX) > 12 || Math.abs(e.clientY - downY) > 12);
+      downSeen = false;
+      if (moved) return;
+      var idx = +el.getAttribute('data-idx');
+      if (shown[idx]) pickOption(shown[idx]);
+    });
     /* soft keyboard / pinch-zoom changes the visual viewport while the list is
        open — re-cap the list so every row stays reachable */
     function onViewportChange(){ if (open) layoutList(); }
@@ -3036,19 +3229,16 @@ if (typeof module !== 'undefined' && module.exports) module.exports = CELEB_MATC
   /* the hidden #city keeps the full "City, Country" text of a built-in city;
      a typed custom place is mirrored in data-prefill for GUMROAD PREFILL */
   function fillCitySelect(countryKey){
-    citySel.innerHTML = '';
-    var oe = document.createElement('option'); oe.value = ''; oe.textContent = '';
-    citySel.appendChild(oe);
+    var html = '<option value=""></option>';
     if (countryKey !== 'custom'){
-      CITIES.forEach(function(c){
-        if (countryKey && c.co !== countryKey) return;
-        var op = document.createElement('option'); op.value = c.key; op.textContent = c.name;
-        citySel.appendChild(op);
-      });
+      for (var i = 0; i < CITIES.length; i++){
+        var c = CITIES[i];
+        if (countryKey && c.co !== countryKey) continue;
+        html += '<option value="' + geoEsc(c.key) + '">' + geoEsc(c.name) + '</option>';
+      }
     }
-    var oc = document.createElement('option');
-    oc.value = 'custom'; oc.textContent = 'Other city — enter longitude & UTC offset';
-    citySel.appendChild(oc);
+    html += '<option value="custom">Other city — enter longitude &amp; UTC offset</option>';
+    citySel.innerHTML = html;
   }
   function prefillPlace(){
     if (citySel.value && citySel.value !== 'custom'){
@@ -3239,7 +3429,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = CELEB_MATC
     if (st.city){
       $('dst').checked = dstActive(st.city.dst, st.y, st.m, st.d);
       var hint = $('dstHint');
-      if (st.city.dst === 'none') hint.textContent = 'No DST assumed for ' + st.city.name.split(',')[0] + ' — tick the box if daylight saving was in effect on your birth date.';
+      if (!dstPossible(st.city.dst, st.y)) hint.textContent = 'No DST assumed for ' + st.city.name.split(',')[0] + ' — tick the box if daylight saving was in effect on your birth date.';
       else hint.textContent = 'Auto-detected from ' + st.city.name.split(',')[0] + "'s DST rule — untick if your birth record says otherwise.";
     } else if (st.custom){
       $('dstHint').textContent = 'Set this if the place kept daylight saving time on your birth date.';

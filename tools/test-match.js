@@ -33,6 +33,14 @@ const core = Object.assign({}, ctx.module.exports);
 vm.runInContext(strip(html.match(MATCH_RE)[0]), ctx);
 const M = ctx.module.exports;
 const { compute, CITIES, dstActive } = core;
+/* the match grid / population sample stay on the original 43 cities (5,164-chart grid) */
+const LEGACY_KEYS = ['seoul','busan','tokyo','osaka','beijing','shanghai','hongkong','taipei','singapore',
+  'bangkok','manila','jakarta','mumbai','delhi','sydney','melbourne','brisbane','perth','auckland',
+  'london','paris','berlin','amsterdam','zurich','madrid','rome','stockholm','moscow','istanbul',
+  'dubai','cairo','lagos','nairobi','johannesburg','newyork','losangeles','chicago','denver',
+  'toronto','vancouver','mexico','saopaulo','buenosaires'];
+const LEGACY_CITIES = CITIES.filter(c => LEGACY_KEYS.indexOf(c.key) >= 0);
+if (LEGACY_CITIES.length !== 43) fail('legacy city set ' + LEGACY_CITIES.length + '/43');
 
 let failed = false;
 const fail = msg => { failed = true; console.log('FAIL  ' + msg); };
@@ -81,7 +89,7 @@ function printDist(label, dist, matches){
 const dates = [[1900,1,1],[1955,2,4],[1987,6,21],[1988,5,8],[1995,5,14],[2000,2,4],[2001,12,31],[2024,3,5],[2027,2,4],[2099,8,8]];
 const times = [[0,0],[0,45],[11,30],[22,50],[23,10],[23,59]];
 const gridMatches = [];
-for (const c of CITIES) for (const [y,m,d] of dates) for (const [hh,mm] of times) for (const dst of [false,true])
+for (const c of LEGACY_CITIES) for (const [y,m,d] of dates) for (const [hh,mm] of times) for (const dst of [false,true])
   gridMatches.push(matchOf({ y, m, d, hh, mm, lon:c.lon, mer:c.mer, dst }, false));
 for (const lon of [-122.42, 0, 77.2, 151.2])
   gridMatches.push(matchOf({ y:1990, m:7, d:15, hh:6, mm:5, lon, mer:Math.round(lon/15)*15, dst:false }, false));
@@ -95,7 +103,7 @@ const popMatches = [];
 for (let i = 0; i < 20000; i++){
   const y = 1900 + Math.floor(rnd() * 200), m = 1 + Math.floor(rnd() * 12), d = 1 + Math.floor(rnd() * 28);
   const hh = Math.floor(rnd() * 24), mm = Math.floor(rnd() * 60);
-  const c = CITIES[Math.floor(rnd() * CITIES.length)];
+  const c = LEGACY_CITIES[Math.floor(rnd() * LEGACY_CITIES.length)];
   const unknown = rnd() < 0.25;
   popMatches.push(matchOf({ y, m, d, hh, mm, lon:c.lon, mer:c.mer, dst:dstActive(c.dst, y, m, d) }, unknown));
 }

@@ -60,9 +60,19 @@ if (ref){
 }
 
 const cores = {}, outs = {};
-/* every engine is run over the current calculator's city list, so an older
-   commit that still had an extra city is compared on the same charts */
-const CITY_LIST = load(coreOf(pages['index.html'], 'index.html')).CITIES;
+/* The CORE engine is verified on the original 43 cities (the 5,164-chart grid).
+   CITIES now also carries the expanded worldwide dataset, so pick the legacy keys
+   explicitly — every engine is run over the same 43 cities. */
+const LEGACY_KEYS = ['seoul','busan','tokyo','osaka','beijing','shanghai','hongkong','taipei','singapore',
+  'bangkok','manila','jakarta','mumbai','delhi','sydney','melbourne','brisbane','perth','auckland',
+  'london','paris','berlin','amsterdam','zurich','madrid','rome','stockholm','moscow','istanbul',
+  'dubai','cairo','lagos','nairobi','johannesburg','newyork','losangeles','chicago','denver',
+  'toronto','vancouver','mexico','saopaulo','buenosaires'];
+const ALL_CITIES = load(coreOf(pages['index.html'], 'index.html')).CITIES;
+const CITY_LIST = ALL_CITIES.filter(c => LEGACY_KEYS.indexOf(c.key) >= 0);
+if (CITY_LIST.length !== 43){ failed = true; console.log('FAIL  legacy city set: ' + CITY_LIST.length + '/43 (' + LEGACY_KEYS.filter(k => !ALL_CITIES.some(c => c.key === k)).join(',') + ')'); }
+else console.log('OK    legacy 43 cities present (' + ALL_CITIES.length + ' cities total, ' + new Set(ALL_CITIES.map(c => c.co)).size + ' countries)');
+
 for (const [label, html] of Object.entries(pages)){
   cores[label] = coreOf(html, label);
   outs[label] = grid(load(cores[label]), CITY_LIST);
@@ -81,6 +91,61 @@ for (const l of labels.slice(1)){
   else console.log('OK    ' + outs[l].length + '/' + outs[base].length + ' chart results identical: ' + l + ' vs ' + base);
 }
 
+/* expanded city data + legacy DST parity vs the reference commit */
+{
+  const cur = load(cores['index.html']);
+  const keys = new Set(), names = new Set(cur.CITIES.map(c => c.name));
+  let dataBad = 0;
+  for (const c of cur.CITIES){
+    if (keys.has(c.key)){ dataBad++; console.log('FAIL  duplicate city key ' + c.key); }
+    keys.add(c.key);
+    if (!c.key || !c.co || !c.name || !isFinite(c.lon) || c.lon < -180 || c.lon > 180 || !isFinite(c.mer) || !c.dst){ dataBad++; console.log('FAIL  bad city record ' + JSON.stringify(c)); }
+    if (!(c.name === c.co || (c.name.indexOf(', ') >= 0 && c.name.slice(-(c.co.length + 2)) === ', ' + c.co))){ dataBad++; console.log('FAIL  city name/country mismatch: ' + c.name + ' vs ' + c.co); }
+  }
+  if (names.size !== cur.CITIES.length){ dataBad++; console.log('FAIL  duplicate city display names: ' + (cur.CITIES.length - names.size)); }
+  const countries = new Set(cur.CITIES.map(c => c.co));
+  if (countries.size < 150){ dataBad++; console.log('FAIL  only ' + countries.size + ' countries (<150)'); }
+  if (cur.CITIES.length < 1000){ dataBad++; console.log('FAIL  only ' + cur.CITIES.length + ' cities (<1000)'); }
+  /* every IANA timezone name carried by a city must resolve in Intl */
+  const tzs = [...new Set(cur.CITIES.filter(c => c.dst.indexOf('/') >= 0).map(c => c.dst))];
+  for (const tz of tzs){
+    try { new Intl.DateTimeFormat('en-US', { timeZone: tz }); }
+    catch(e){ dataBad++; console.log('FAIL  unresolved IANA timezone ' + tz); }
+  }
+  /* spot-check IANA DST detection */
+  const dstChecks = [['America/New_York',2024,7,4,true],['America/New_York',2024,1,15,false],['America/New_York',1960,7,15,true],
+    ['Europe/London',1995,5,14,true],['Europe/London',1995,1,14,false],['Australia/Sydney',2024,1,15,true],['Australia/Sydney',2024,7,15,false],
+    ['Pacific/Auckland',2024,1,15,true],['Pacific/Auckland',2024,7,15,false],['Asia/Seoul',1988,7,1,true],['Asia/Seoul',1995,5,14,false],
+    ['America/Sao_Paulo',2018,12,15,true],['America/Sao_Paulo',2019,12,15,false],['America/Mexico_City',2019,7,15,true],
+    ['America/Mexico_City',2024,7,15,false],['Asia/Tokyo',2024,7,15,false],['Africa/Nairobi',2024,7,15,false],
+    ['Asia/Kolkata',2024,7,15,false],['Asia/Kathmandu',2024,7,15,false],['Asia/Tehran',2020,7,1,true],['Asia/Tehran',2024,7,1,false]];
+  for (const [tz,y,m,d,want] of dstChecks){
+    const got = cur.dstActive(tz, y, m, d);
+    if (got !== want){ dataBad++; console.log('FAIL  dstActive(' + tz + ', ' + y + '-' + m + '-' + d + ') = ' + got + ', want ' + want); }
+  }
+  console.log((dataBad ? 'FAIL  ' : 'OK    ') + 'expanded city data: ' + cur.CITIES.length + ' cities · ' + countries.size + ' countries · ' + tzs.length + ' IANA timezones · ' + keys.size + ' unique keys; IANA DST spot-checks ' + dstChecks.length);
+  if (dataBad) failed = true;
+
+  /* legacy 43 city records must be byte-for-byte the same data as the ref commit */
+  if (ref){
+    const old = load(cores['index.html@' + ref]);
+    const pick = E => E.CITIES.filter(c => LEGACY_KEYS.indexOf(c.key) >= 0).map(c => [c.key,c.co,c.name,c.lon,c.mer,c.dst].join('|'));
+    const a = pick(cur), b = pick(old);
+    const diffs = a.filter((x, i) => x !== b[i]).length;
+    if (diffs){ failed = true; console.log('FAIL  legacy city records differ from ' + ref + ': ' + diffs); }
+    else console.log('OK    legacy 43 city records (key·co·name·lon·mer·dst) identical to ' + ref);
+    /* legacy DST rule families must give identical results across 1900-2030 */
+    let dstDiff = 0, dstN = 0;
+    for (const rule of ['none','eu','us','au','nz','kr'])
+      for (let y = 1900; y <= 2030; y++) for (let m = 1; m <= 12; m++) for (const d of [1,8,15,22,28]){
+        dstN++;
+        if (cur.dstActive(rule, y, m, d) !== old.dstActive(rule, y, m, d)) dstDiff++;
+      }
+    if (dstDiff){ failed = true; console.log('FAIL  legacy dstActive differs on ' + dstDiff + '/' + dstN + ' dates'); }
+    else console.log('OK    legacy dstActive identical to ' + ref + ' over ' + dstN + ' rule-dates (1900–2030)');
+  }
+}
+
 /* wealth test: deterministic and total over the grid */
 const wm = pages['wealth-test/index.html'].match(WEALTH_RE);
 if (!wm){ failed = true; console.log('FAIL  WEALTH block not found'); }
@@ -88,7 +153,7 @@ else {
   const E = load(cores['wealth-test/index.html'], wm[0]);
   const run = () => {
     const rows = [];
-    for (const c of E.CITIES) for (const [y,m,d] of [[1960,3,9],[1984,7,1],[1995,5,14],[2003,11,23]])
+    for (const c of E.CITIES.filter(c => LEGACY_KEYS.indexOf(c.key) >= 0)) for (const [y,m,d] of [[1960,3,9],[1984,7,1],[1995,5,14],[2003,11,23]])
       for (const hh of [1, 13, 23]) for (const known of [true, false]){
         const r = E.compute({ y, m, d, hh, mm:15, lon:c.lon, mer:c.mer, dst:false });
         const w = E.wealthRead(r, known);
