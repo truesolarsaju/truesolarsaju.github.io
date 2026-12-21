@@ -92,7 +92,7 @@
     background:rgba(10,16,28,.75);border:1px solid rgba(255,255,255,.14);
     appearance:none;-webkit-appearance:none;
   }
-  .combo-input::placeholder{color:var(--muted-2);opacity:.85}
+  .combo-input::placeholder{color:var(--muted);opacity:.9}
   .combo-input:focus{outline:none;border-color:rgba(212,175,55,.75);box-shadow:0 0 0 3px rgba(212,175,55,.13)}
   .combo-input:disabled{opacity:.5;cursor:not-allowed}
   .combo-btn{
@@ -113,10 +113,14 @@
   .combo-list{
     position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:60;
     margin:0;padding:6px;list-style:none;
-    max-height:min(320px,48vh);overflow-y:auto;overscroll-behavior:contain;
+    max-height:min(340px,52vh);overflow-y:auto;overscroll-behavior:contain;
     background:#111C33;border:1px solid rgba(212,175,55,.45);border-radius:12px;
     box-shadow:0 18px 42px rgba(2,6,16,.68);
+    scrollbar-width:thin;scrollbar-color:rgba(212,175,55,.6) rgba(255,255,255,.06);
   }
+  .combo-list::-webkit-scrollbar{width:8px}
+  .combo-list::-webkit-scrollbar-track{background:rgba(255,255,255,.05);border-radius:8px}
+  .combo-list::-webkit-scrollbar-thumb{background:rgba(212,175,55,.55);border-radius:8px}
   .combo.drop-up .combo-list{top:auto;bottom:calc(100% + 6px)}
   .combo-opt{
     display:flex;align-items:center;justify-content:space-between;gap:10px;
@@ -127,8 +131,16 @@
   .combo-opt:hover,.combo-opt.is-active{background:rgba(212,175,55,.16);color:var(--gold-2)}
   .combo-opt[aria-selected="true"]{color:var(--gold-2);font-weight:600}
   .combo-opt[aria-selected="true"]::after{content:"✓";font-size:13px;color:var(--gold);flex:none}
-  .combo-opt.is-custom{margin-top:4px;padding-top:11px;border-top:1px solid rgba(255,255,255,.1);border-radius:0 0 8px 8px;color:var(--muted);font-size:14px}
+  .combo-opt-main{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px;min-width:0;flex:1}
+  .combo-opt-hint{color:var(--muted);font-size:12.5px;font-weight:400}
+  .combo-opt.is-custom{color:var(--muted);font-size:14px}
+  .combo-opt.is-generic{margin-top:4px;padding-top:11px;border-top:1px solid rgba(255,255,255,.1);border-radius:0 0 8px 8px}
+  .combo-opt.is-dynamic{color:var(--gold-2)}
   .combo-opt.is-custom:hover,.combo-opt.is-custom.is-active{color:var(--gold-2)}
+  .combo-more{position:sticky;bottom:-6px;margin:4px -6px -6px;padding:7px 8px 8px;text-align:center;
+    font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-2);
+    background:linear-gradient(to top,#111C33 62%,rgba(17,28,51,0));pointer-events:none}
+  .combo-more[hidden]{display:none}
   .combo-empty{margin:0;padding:12px 11px;font-size:13px;line-height:1.45;color:var(--muted-2)}
   input[type=time]:disabled{opacity:.4}
   .tu{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--muted);cursor:pointer;
@@ -320,7 +332,7 @@
       <div class="field geo">
         <label class="lbl" for="wCountryInput">Country</label>
         <div class="combo" id="wCountryCombo">
-          <input type="text" class="combo-input" id="wCountryInput" placeholder="Search country…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="search" role="combobox" aria-expanded="false" aria-haspopup="listbox" aria-controls="wCountryList" aria-autocomplete="list">
+          <input type="text" class="combo-input" id="wCountryInput" placeholder="Type or select country…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="search" role="combobox" aria-expanded="false" aria-haspopup="listbox" aria-controls="wCountryList" aria-autocomplete="list">
           <button type="button" class="combo-btn combo-clear" id="wCountryClear" aria-label="Clear country search" tabindex="-1" hidden>×</button>
           <button type="button" class="combo-btn combo-caret" id="wCountryCaret" aria-label="Show all countries" tabindex="-1"></button>
           <ul class="combo-list" id="wCountryList" role="listbox" aria-label="Country" hidden></ul>
@@ -330,7 +342,7 @@
       <div class="field geo">
         <label class="lbl" for="wCityInput">City</label>
         <div class="combo" id="wCityCombo">
-          <input type="text" class="combo-input" id="wCityInput" placeholder="Search city…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="search" role="combobox" aria-expanded="false" aria-haspopup="listbox" aria-controls="wCityList" aria-autocomplete="list">
+          <input type="text" class="combo-input" id="wCityInput" placeholder="Type or select city…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="search" role="combobox" aria-expanded="false" aria-haspopup="listbox" aria-controls="wCityList" aria-autocomplete="list">
           <button type="button" class="combo-btn combo-clear" id="wCityClear" aria-label="Clear city search" tabindex="-1" hidden>×</button>
           <button type="button" class="combo-btn combo-caret" id="wCityCaret" aria-label="Show all cities in the chosen country" tabindex="-1"></button>
           <ul class="combo-list" id="wCityList" role="listbox" aria-label="City" hidden></ul>
@@ -348,6 +360,7 @@
     </div>
     <button class="btn go" id="wGo" type="button">Reveal My Wealth Archetype</button>
     <p class="err" id="wErr" hidden>Enter your birth date — and a time, or tick “I don't know it”.</p>
+    <p class="err" id="wGeoErr" hidden>Please select or enter your birth country and city.</p>
     <p class="note">Calculated in your browser with true solar time and the 23:00 day rule. Nothing you type is sent to a server.</p>
   </section>
 
@@ -1020,9 +1033,14 @@ if (typeof module !== 'undefined' && module.exports && module.exports.compute){
   /* ---------- searchable combobox: Country → City ---------------------------
      The native <select id="country"> / <select id="city"> (wCountry / wCity on
      /wealth-test/) stay in the DOM as the single source of truth — render() and
-     the GUMROAD PREFILL script read them. The visible inputs are a
-     filter-as-you-type layer that writes the chosen option into those selects
-     and fires their change events. ---------------------------------------- */
+     the GUMROAD PREFILL script read them. The visible inputs start blank and
+     are a pick-or-type layer that writes the chosen option into those selects
+     and fires their change events.
+     Matching: name prefix (0) · alias prefix (1) · start of a later word when
+     the query is 3+ letters (2). Middle-of-word matches are ignored, so "k"
+     lists Kenya and South Korea (Korea) — not United Kingdom or Hong Kong.
+     Typed text that matches nothing becomes a "Use “…”" custom option that
+     reveals the longitude / UTC offset fields. ------------------------------ */
   var GEO_PINNED = ['United States', 'United Kingdom', 'Canada', 'Australia', 'South Korea'];
   var GEO_ALIAS = {
     'United States': ['USA', 'US', 'America'],
@@ -1035,18 +1053,42 @@ if (typeof module !== 'undefined' && module.exports && module.exports.compute){
     'South Africa': ['RSA'],
     'Russia': ['Russian Federation']
   };
+  var GEO_ALIAS_HINT = {
+    'United States': 'USA',
+    'United Kingdom': 'UK',
+    'South Korea': 'Korea',
+    'UAE': 'United Arab Emirates',
+    'Türkiye': 'Turkey'
+  };
+  var GEO_CITY_ALIAS = {
+    'newyork': ['NYC'],
+    'losangeles': ['LA'],
+    'mumbai': ['Bombay'],
+    'beijing': ['Peking']
+  };
   function geoNorm(s){
     s = String(s == null ? '' : s);
     try { s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); } catch(e){}
     return s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   }
-  /* 0 = whole-string prefix · 1 = start of a word · 2 = inside · -1 = no match */
+  /* 0 = name prefix · 2 = start of a later word (3+ letters) · -1 = no match */
   function geoScore(q, text){
     if (!q) return 0;
     if (text.indexOf(q) === 0) return 0;
-    if ((' ' + text).indexOf(' ' + q) >= 0) return 1;
-    if (text.indexOf(q) >= 0) return 2;
+    if (q.length >= 3 && (' ' + text).indexOf(' ' + q) >= 0) return 2;
     return -1;
+  }
+  /* 0 = name prefix · 1 = alias prefix · 2 = word start · -1 = no match */
+  function geoOptionScore(q, o){
+    var s = geoScore(q, geoNorm(o.label));
+    if (o.alias && o.alias.length){
+      for (var k = 0; k < o.alias.length; k++){
+        var a = geoScore(q, geoNorm(o.alias[k]));
+        if (a === 0) return s === 0 ? 0 : 1;
+        if (a === 2 && s < 0) s = 2;
+      }
+    }
+    return s;
   }
   function geoCountryOptions(cities){
     var seen = {}, names = [];
@@ -1054,15 +1096,26 @@ if (typeof module !== 'undefined' && module.exports && module.exports.compute){
     var pinned = GEO_PINNED.filter(function(n){ return seen[n]; });
     var rest = names.filter(function(n){ return pinned.indexOf(n) < 0; });
     rest.sort(function(a, b){ var x = geoNorm(a), y = geoNorm(b); return x < y ? -1 : (x > y ? 1 : 0); });
-    var out = pinned.concat(rest).map(function(n){ return { value:n, label:n, alias:GEO_ALIAS[n] || [] }; });
-    out.push({ value:'custom', label:'Other — not listed (custom longitude)', short:'Other / not listed', custom:true });
+    var out = pinned.concat(rest).map(function(n){
+      return { value:n, label:n, hint:GEO_ALIAS_HINT[n] || '', alias:GEO_ALIAS[n] || [] };
+    });
+    out.push({ value:'custom', label:'Other — not listed (enter longitude & UTC offset)', short:'Other — not listed', generic:true, custom:true });
     return out;
   }
   function geoCityOptions(cities, country, withCustom){
-    if (country === 'custom') return [{ value:'custom', label:'Custom longitude', custom:true }];
     var out = [];
-    cities.forEach(function(c){ if (c.co === country) out.push({ value:c.key, label:c.name.split(',')[0] }); });
-    if (withCustom !== false) out.push({ value:'custom', label:'Other city — enter longitude manually', short:'Other city (custom)', custom:true });
+    if (country && country !== 'custom'){
+      cities.forEach(function(c){
+        if (c.co !== country) return;
+        out.push({ value:c.key, label:c.name.split(',')[0], alias:GEO_CITY_ALIAS[c.key] || [] });
+      });
+    } else if (!country){
+      cities.forEach(function(c){
+        out.push({ value:c.key, label:c.name.split(',')[0], hint:c.co, alias:GEO_CITY_ALIAS[c.key] || [] });
+      });
+      out.sort(function(a, b){ var x = geoNorm(a.label), y = geoNorm(b.label); return x < y ? -1 : (x > y ? 1 : 0); });
+    }
+    if (withCustom !== false) out.push({ value:'custom', label:'Other city — enter longitude & UTC offset', short:'Other city', generic:true, custom:true });
     return out;
   }
 
@@ -1070,34 +1123,69 @@ if (typeof module !== 'undefined' && module.exports && module.exports.compute){
     var root = cfg.root, input = cfg.input, list = cfg.list;
     var clearBtn = cfg.clear, caretBtn = cfg.caret;
     var prefix = cfg.id || 'combo';
-    var options = [], currentValue = '', open = false, typed = false, active = 0, shown = [];
+    var allowCustom = cfg.allowCustom !== false;
+    var allowEmpty = cfg.allowEmpty !== false;
+    var customHint = cfg.customHint || 'enter longitude & UTC offset';
+    var options = [], currentValue = '', currentText = '', open = false, typed = false, active = 0, shown = [];
 
-    function labelOf(v){
-      for (var i = 0; i < options.length; i++) if (options[i].value === v) return options[i].short || options[i].label;
-      return '';
+    function findOption(v){
+      for (var i = 0; i < options.length; i++) if (!options[i].custom && options[i].value === v) return options[i];
+      return null;
+    }
+    function genericOption(){
+      for (var i = 0; i < options.length; i++) if (options[i].custom && !options[i].dynamic) return options[i];
+      return null;
+    }
+    function displayText(){
+      if (!currentValue) return '';
+      if (currentValue === 'custom'){
+        if (currentText) return currentText;
+        var g = genericOption();
+        return g ? (g.short || g.label) : '';
+      }
+      var o = findOption(currentValue);
+      return o ? (o.short || o.label) : '';
+    }
+    function dynamicOption(text){
+      return { value:'custom', custom:true, dynamic:true, customText:text, label:'Use “' + text + '” — ' + customHint };
+    }
+    function isSelected(o){
+      if (!currentValue || o.value !== currentValue) return false;
+      if (!o.custom) return true;
+      if (o.dynamic) return !!currentText && geoNorm(o.customText) === geoNorm(currentText);
+      return !currentText;
     }
     function selectAllText(){ try { input.select(); } catch(e){} }
     function updateClear(){
       if (!clearBtn) return;
-      clearBtn.hidden = !(open && typed && input.value.length > 0);
+      clearBtn.hidden = !(open && input.value.length > 0);
     }
-    function filter(q){
-      var qn = geoNorm(q), out = [];
+    function exactOption(qn){
       for (var i = 0; i < options.length; i++){
-        var o = options[i], s;
-        if (!qn) s = 0;
-        else {
-          s = geoScore(qn, geoNorm(o.label));
-          if (s < 0 && o.alias){
-            for (var k = 0; k < o.alias.length; k++){
-              var a = geoScore(qn, geoNorm(o.alias[k]));
-              if (a >= 0){ s = 10 + a; break; }
-            }
-          }
-        }
-        if (s >= 0) out.push({ o:o, i:i, s:s });
+        var o = options[i]; if (o.custom) continue;
+        if (geoNorm(o.label) === qn) return o;
+        if (o.alias) for (var k = 0; k < o.alias.length; k++) if (geoNorm(o.alias[k]) === qn) return o;
       }
-      out.sort(function(a, b){ return a.s - b.s || a.i - b.i; });
+      return null;
+    }
+    function computeShown(raw){
+      var q = String(raw == null ? '' : raw).trim();
+      var qn = geoNorm(q), res = [];
+      options.forEach(function(o, i){
+        if (o.custom) return;
+        var s = qn ? geoOptionScore(qn, o) : 0;
+        if (s >= 0) res.push({ o:o, i:i, s:s });
+      });
+      res.sort(function(a, b){ return a.s - b.s || a.i - b.i; });
+      var out = res.map(function(r){ return r.o; });
+      if (allowCustom){
+        if (!qn){
+          var g = genericOption();
+          if (g) out.push(g);
+        } else if (!out.length){
+          out.push(dynamicOption(q));
+        }
+      }
       return out;
     }
     function syncActive(scroll){
@@ -1112,36 +1200,72 @@ if (typeof module !== 'undefined' && module.exports && module.exports.compute){
         }
       } else input.removeAttribute('aria-activedescendant');
     }
+    function updateMore(){
+      var more = list.querySelector('.combo-more');
+      if (!more) return;
+      var canScroll = list.scrollHeight > list.clientHeight + 4;
+      var atEnd = list.scrollTop + list.clientHeight >= list.scrollHeight - 4;
+      more.hidden = !canScroll || atEnd;
+    }
     function render(){
-      var res = filter(typed ? input.value : '');
-      shown = res.map(function(r){ return r.o; });
+      shown = computeShown(typed ? input.value : '');
       list.innerHTML = '';
-      if (!res.length){
+      if (!shown.length){
         var em = document.createElement('li');
         em.className = 'combo-empty'; em.setAttribute('role', 'presentation');
-        em.textContent = 'No ' + cfg.noun + ' match “' + input.value.trim() + '”';
+        em.textContent = cfg.emptyText || ('No ' + cfg.noun + ' match “' + input.value.trim() + '”');
         list.appendChild(em);
         active = -1;
       } else {
-        res.forEach(function(r, idx){
-          var o = r.o, li = document.createElement('li');
+        shown.forEach(function(o, idx){
+          var li = document.createElement('li');
           li.id = prefix + 'Opt' + idx;
-          li.className = 'combo-opt' + (o.custom ? ' is-custom' : '');
+          li.className = 'combo-opt' + (o.custom ? (' is-custom' + (o.dynamic ? ' is-dynamic' : ' is-generic')) : '');
           li.setAttribute('role', 'option');
           li.setAttribute('data-value', o.value);
-          li.setAttribute('aria-selected', o.value === currentValue ? 'true' : 'false');
-          li.textContent = o.label;
+          li.setAttribute('data-label', o.dynamic ? o.customText : (o.label || ''));
+          li.setAttribute('aria-selected', isSelected(o) ? 'true' : 'false');
+          if (o.hint){
+            var main = document.createElement('span'); main.className = 'combo-opt-main';
+            main.appendChild(document.createTextNode(o.label + ' '));
+            var h = document.createElement('span'); h.className = 'combo-opt-hint'; h.textContent = '(' + o.hint + ')';
+            main.appendChild(h);
+            li.appendChild(main);
+          } else {
+            li.appendChild(document.createTextNode(o.label));
+          }
           /* pointerdown selects at once (works for mouse + touch and keeps the
              input from blurring before the tap lands); click covers keyboard /
-             assistive-tech activation. pick() ignores the second call. */
-          li.addEventListener('pointerdown', function(e){ e.preventDefault(); pick(o.value); });
-          li.addEventListener('click', function(){ pick(o.value); });
+             assistive-tech activation. */
+          li.addEventListener('pointerdown', function(e){ e.preventDefault(); pickOption(o); });
+          li.addEventListener('click', function(){ pickOption(o); });
           list.appendChild(li);
         });
         if (active < 0 || active >= shown.length) active = 0;
+        var more = document.createElement('li');
+        more.className = 'combo-more'; more.setAttribute('role', 'presentation'); more.setAttribute('aria-hidden', 'true');
+        more.textContent = '▾ Scroll for all ' + shown.length + ' ' + cfg.noun;
+        list.appendChild(more);
       }
       syncActive(false);
+      updateMore();
       updateClear();
+    }
+    function layoutList(){
+      /* cap the list to the room below the field, and flip upward only when the
+         field sits near the bottom of the screen (375px phones) */
+      var ir = input.getBoundingClientRect(), vh = window.innerHeight;
+      var below = vh - ir.bottom - 12, above = ir.top - 12;
+      var cap = Math.min(340, Math.round(vh * 0.52));
+      root.classList.remove('drop-up');
+      list.style.maxHeight = '';
+      if (below < 200 && above > below){
+        root.classList.add('drop-up');
+        list.style.maxHeight = Math.max(150, Math.min(cap, above)) + 'px';
+      } else if (below < cap){
+        list.style.maxHeight = Math.max(150, below) + 'px';
+      }
+      updateMore();
     }
     function setOpen(v){
       if (v === open) return;
@@ -1151,53 +1275,71 @@ if (typeof module !== 'undefined' && module.exports && module.exports.compute){
       input.setAttribute('aria-expanded', open ? 'true' : 'false');
       if (open){
         typed = false;
+        render();                       /* always the full list, even when a value is set */
         active = 0;
-        root.classList.remove('drop-up');
-        render();
-        for (var i = 0; i < shown.length; i++) if (shown[i].value === currentValue){ active = i; break; }
-        syncActive(true);
-        /* fit the list to the viewport: cap its height to the room below, and flip
-           upward only when the field sits near the bottom of the screen (375px phones) */
-        var ir = input.getBoundingClientRect(), vh = window.innerHeight;
-        var below = vh - ir.bottom - 12, above = ir.top - 12;
-        var cap = Math.min(320, Math.round(vh * 0.48));
-        list.style.maxHeight = '';
-        if (below < 180 && above > below){
-          root.classList.add('drop-up');
-          list.style.maxHeight = Math.max(140, Math.min(cap, above)) + 'px';
-        } else if (below < cap){
-          list.style.maxHeight = Math.max(140, below) + 'px';
-        }
-        syncActive(true);
+        for (var i = 0; i < shown.length; i++){ if (isSelected(shown[i])){ active = i; break; } }
+        layoutList();
+        list.scrollTop = 0;             /* start at the top so the scroll list reads from the first row */
+        syncActive(false);
+        updateMore();
       } else {
         typed = false;
-        input.value = labelOf(currentValue);
+        input.value = displayText();
         input.removeAttribute('aria-activedescendant');
       }
       updateClear();
     }
-    function pick(v){
-      if (!open) return;
-      var changed = v !== currentValue;
-      currentValue = v;
+    function pickOption(o){
+      if (!o) return;
+      var val = o.value, txt = '';
+      if (o.custom){
+        val = 'custom';
+        txt = o.dynamic ? String(o.customText || '').trim() : '';
+      }
+      currentValue = val;
+      currentText = txt;
       setOpen(false);
       try { input.blur(); } catch(e){}
-      if (cfg.onPick) cfg.onPick(v, changed);
+      if (cfg.onPick) cfg.onPick(val, { text: txt });
+    }
+    /* leaving the field (outside click / Tab) commits exact names, and turns a
+       zero-match typed name into a custom place; anything else reverts */
+    function commitAndClose(){
+      if (!open) return;
+      if (typed){
+        var txt = input.value.trim();
+        if (!txt){
+          if (allowEmpty){
+            currentValue = ''; currentText = '';
+            setOpen(false);
+            if (cfg.onPick) cfg.onPick('', { text:'', empty:true });
+            return;
+          }
+        } else {
+          var ex = exactOption(geoNorm(txt));
+          if (ex){ pickOption(ex); return; }
+          if (allowCustom && shown.length === 1 && shown[0].dynamic){ pickOption(shown[0]); return; }
+        }
+      }
+      setOpen(false);
     }
 
     input.setAttribute('aria-expanded', 'false');
     input.addEventListener('focus', function(){
-      if (!open){ setOpen(true); selectAllText(); }
+      if (!open){ setOpen(true); if (input.value) selectAllText(); }
     });
     input.addEventListener('click', function(){
-      if (!open){ setOpen(true); selectAllText(); }
-      else if (!typed) selectAllText();
+      if (!open){ setOpen(true); if (input.value) selectAllText(); }
+      else if (!typed && input.value) selectAllText();
     });
     input.addEventListener('input', function(){
       if (!open) setOpen(true);
       typed = true; active = 0;
       render();
-      syncActive(false);
+      list.scrollTop = 0;
+      syncActive(true);
+      updateMore();
+      updateClear();
     });
     input.addEventListener('keydown', function(e){
       var k = e.key;
@@ -1209,86 +1351,140 @@ if (typeof module !== 'undefined' && module.exports && module.exports.compute){
         syncActive(true);
       } else if (k === 'Enter'){
         if (open && shown.length && active >= 0 && active < shown.length){
-          e.preventDefault(); pick(shown[active].value);
+          e.preventDefault(); pickOption(shown[active]);
         }
       } else if (k === 'Escape'){
         if (open){ e.preventDefault(); setOpen(false); }
       } else if (k === 'Tab'){
-        if (open) setOpen(false);
+        if (open) commitAndClose();
       }
     });
-    if (clearBtn) clearBtn.addEventListener('click', function(){
-      input.focus();
-      if (!open) setOpen(true);
-      input.value = ''; typed = true; active = 0;
-      render(); syncActive(false);
-      updateClear();
-    });
-    if (caretBtn) caretBtn.addEventListener('click', function(){
-      if (open) setOpen(false);
-      else { input.focus(); if (!open) setOpen(true); selectAllText(); }
-    });
+    if (clearBtn){
+      clearBtn.addEventListener('pointerdown', function(e){ e.preventDefault(); });
+      clearBtn.addEventListener('click', function(){
+        input.focus();
+        if (!open) setOpen(true);
+        input.value = ''; typed = true; active = 0;
+        render(); list.scrollTop = 0; syncActive(true);
+        updateClear();
+      });
+    }
+    if (caretBtn){
+      caretBtn.addEventListener('pointerdown', function(e){ e.preventDefault(); });
+      caretBtn.addEventListener('click', function(){
+        if (open) setOpen(false);
+        else { input.focus(); if (!open) setOpen(true); if (input.value) selectAllText(); }
+      });
+    }
+    list.addEventListener('scroll', updateMore);
     document.addEventListener('pointerdown', function(e){
-      if (open && !root.contains(e.target)) setOpen(false);
+      if (open && !root.contains(e.target)) commitAndClose();
     }, true);
 
     return {
       input: input,
       list: list,
-      setOptions: function(opts, val){
+      setOptions: function(opts, val, text){
         options = opts || [];
         currentValue = val == null ? '' : val;
-        if (!open) input.value = labelOf(currentValue);
+        currentText = text || '';
+        if (!open) input.value = displayText();
         else render();
         updateClear();
       },
-      setValue: function(val){
-        currentValue = val;
-        if (!open) input.value = labelOf(currentValue);
+      setValue: function(val, text){
+        currentValue = val == null ? '' : val;
+        currentText = text || '';
+        if (!open) input.value = displayText();
+        else render();
+        updateClear();
       },
       getValue: function(){ return currentValue; },
+      getText: function(){ return currentText; },
       close: function(){ setOpen(false); }
     };
   }
 
-  /* ---- searchable Country → City selector, built from the calculator's CITIES ---- */
+  /* ---- searchable Country → City selector, built from the calculator's CITIES (blank by default) ---- */
   var citySel = $('wCity'), countrySel = $('wCountry');
   var GEO_COUNTRIES = geoCountryOptions(CITIES);
+  var geoCustom = { country:'', city:'' };
 
   var countryCombo = createSearchCombo({
     root: $('wCountryCombo'), input: $('wCountryInput'), list: $('wCountryList'),
     clear: $('wCountryClear'), caret: $('wCountryCaret'), id: 'wCountry', noun: 'countries',
-    onPick: function(value){ applyCountry(value); }
+    customHint: 'enter longitude & UTC offset',
+    onPick: function(value, meta){ applyCountry(value, null, meta && meta.text); }
   });
   var cityCombo = createSearchCombo({
     root: $('wCityCombo'), input: $('wCityInput'), list: $('wCityList'),
     clear: $('wCityClear'), caret: $('wCityCaret'), id: 'wCity', noun: 'cities',
-    onPick: function(value){ applyCity(value); }
+    customHint: 'enter longitude & UTC offset',
+    onPick: function(value, meta){ applyCity(value, meta && meta.text); }
   });
 
+  var opEmptyC = document.createElement('option'); opEmptyC.value = ''; opEmptyC.textContent = '';
+  countrySel.appendChild(opEmptyC);
   GEO_COUNTRIES.forEach(function(o){
-    var op = document.createElement('option'); op.value = o.value; op.textContent = o.label;
+    var op = document.createElement('option'); op.value = o.value;
+    op.textContent = o.custom ? (o.short || o.label) : o.label;
     countrySel.appendChild(op);
   });
-  countryCombo.setOptions(GEO_COUNTRIES, GEO_COUNTRIES[0].value);
 
   function hasOption(sel, v){
     for (var i = 0; i < sel.options.length; i++) if (sel.options[i].value === v) return true;
     return false;
   }
-  /* the hidden #wCity keeps the full "City, Country" text — GUMROAD PREFILL reads it */
+  function isCustomPlace(){ return citySel.value === 'custom' || countrySel.value === 'custom'; }
+  function hasPlace(){ return citySel.value !== '' || countrySel.value === 'custom'; }
+  function syncCustomWrap(){
+    var c = isCustomPlace();
+    $('wLonWrap').hidden = !c; $('wOffWrap').hidden = !c;
+  }
+  function clearPlaceError(){ var ge = $('wGeoErr'); if (ge) ge.hidden = true; }
+
+  /* the hidden #wCity keeps the full "City, Country" text of a built-in city;
+     a typed custom place is mirrored in data-prefill for GUMROAD PREFILL */
   function fillCitySelect(countryKey){
     citySel.innerHTML = '';
+    var oe = document.createElement('option'); oe.value = ''; oe.textContent = '';
+    citySel.appendChild(oe);
     if (countryKey !== 'custom'){
       CITIES.forEach(function(c){
-        if (c.co !== countryKey) return;
+        if (countryKey && c.co !== countryKey) return;
         var op = document.createElement('option'); op.value = c.key; op.textContent = c.name;
         citySel.appendChild(op);
       });
     }
     var oc = document.createElement('option');
-    oc.value = 'custom'; oc.textContent = 'Other — custom longitude / UTC offset';
+    oc.value = 'custom'; oc.textContent = 'Other city — enter longitude & UTC offset';
     citySel.appendChild(oc);
+  }
+  function prefillPlace(){
+    if (citySel.value && citySel.value !== 'custom'){
+      var op = citySel.options[citySel.selectedIndex];
+      return op ? op.textContent : '';
+    }
+    var city = citySel.value === 'custom' ? (geoCustom.city || '') : '';
+    var co = countrySel.value === 'custom' ? (geoCustom.country || '') : (countrySel.value || '');
+    if (!city && countrySel.value !== 'custom') return '';
+    return city && co ? city + ', ' + co : (city || co || '');
+  }
+  function syncPlaceMeta(){
+    var place = prefillPlace();
+    citySel.setAttribute('data-prefill', place);
+    for (var i = 0; i < citySel.options.length; i++){
+      if (citySel.options[i].value === 'custom'){
+        citySel.options[i].textContent = (citySel.value === 'custom' && place) ? place : 'Other city — enter longitude & UTC offset';
+        break;
+      }
+    }
+    for (var j = 0; j < countrySel.options.length; j++){
+      if (countrySel.options[j].value === 'custom'){
+        countrySel.options[j].textContent = (countrySel.value === 'custom' && geoCustom.country) ? geoCustom.country : 'Other — not listed';
+        break;
+      }
+    }
   }
   function fireChange(el){
     var ev;
@@ -1296,9 +1492,8 @@ if (typeof module !== 'undefined' && module.exports && module.exports.compute){
     catch(e){ ev = document.createEvent('Event'); ev.initEvent('change', true, false); }
     el.dispatchEvent(ev);
   }
-  /* custom longitude starts from the country's main city (UTC offset + longitude) */
-  function applyCustomDefaults(countryKey, cityKey){
-    if (cityKey !== 'custom') return;
+  /* entering custom mode starts the longitude / UTC offset from the country's main city */
+  function seedCustom(countryKey){
     var primary = null;
     if (countryKey && countryKey !== 'custom'){
       for (var i = 0; i < CITIES.length; i++) if (CITIES[i].co === countryKey){ primary = CITIES[i]; break; }
@@ -1306,41 +1501,96 @@ if (typeof module !== 'undefined' && module.exports && module.exports.compute){
     $('wLon').value = primary ? String(Math.round(primary.lon * 10000) / 10000) : '127';
     offSel.value = String(primary ? primary.mer / 15 : 9);
   }
-  function applyCountry(countryKey, preferredCity){
-    if (!hasOption(countrySel, countryKey)) countryKey = countrySel.options[0].value;
-    countrySel.value = countryKey;
-    fillCitySelect(countryKey);
-    var cityKey = preferredCity && hasOption(citySel, preferredCity) ? preferredCity : citySel.options[0].value;
-    citySel.value = cityKey;
-    countryCombo.setOptions(GEO_COUNTRIES, countryKey);
-    cityCombo.setOptions(geoCityOptions(CITIES, countryKey), cityKey);
-    cityCombo.input.disabled = (countryKey === 'custom');
-    applyCustomDefaults(countryKey, cityKey);
+  function applyCountry(countryKey, preferredCity, customText){
+    clearPlaceError();
+    var wasCustom = isCustomPlace();
+    var prevCountry = countrySel.value;
+    var sameCountry = (countryKey === prevCountry) &&
+      (countryKey !== 'custom' || geoNorm(customText || '') === geoNorm(geoCustom.country));
+    var keepCity = sameCountry && citySel.value !== '';
+    if (countryKey !== 'custom' && countryKey !== '' && !hasOption(countrySel, countryKey)) countryKey = '';
+    if (countryKey === 'custom'){
+      geoCustom.country = String(customText == null ? '' : customText).trim();
+      countrySel.value = 'custom';
+    } else {
+      geoCustom.country = '';
+      countrySel.value = countryKey || '';
+    }
+    countryCombo.setOptions(GEO_COUNTRIES, countrySel.value, geoCustom.country);
+    if (!keepCity){
+      geoCustom.city = '';
+      fillCitySelect(countrySel.value);
+      citySel.value = '';
+      cityCombo.setOptions(geoCityOptions(CITIES, countrySel.value), '', '');
+    }
+    cityCombo.input.disabled = false;
+    if (isCustomPlace() && !wasCustom) seedCustom(countrySel.value);
+    syncCustomWrap();
+    syncPlaceMeta();
     fireChange(citySel);
   }
-  function applyCity(cityKey){
-    if (!hasOption(citySel, cityKey)) return;
-    citySel.value = cityKey;
-    cityCombo.setValue(cityKey);
-    applyCustomDefaults(countrySel.value, cityKey);
+  function applyCity(cityKey, customText){
+    clearPlaceError();
+    var wasCustom = isCustomPlace();
+    if (cityKey === 'custom'){
+      geoCustom.city = String(customText == null ? '' : customText).trim();
+      citySel.value = 'custom';
+      cityCombo.setValue('custom', geoCustom.city);
+    } else if (cityKey && hasOption(citySel, cityKey)){
+      geoCustom.city = '';
+      citySel.value = cityKey;
+      var c = cityObj();
+      if (c && countrySel.value !== c.co){
+        /* picked from the all-cities list without choosing a country first */
+        countrySel.value = c.co;
+        countryCombo.setOptions(GEO_COUNTRIES, c.co, '');
+        fillCitySelect(c.co);
+        citySel.value = cityKey;
+        cityCombo.setOptions(geoCityOptions(CITIES, c.co), cityKey, '');
+      } else {
+        cityCombo.setValue(cityKey, '');
+      }
+    } else {
+      geoCustom.city = '';
+      citySel.value = '';
+      cityCombo.setValue('', '');
+    }
+    if (isCustomPlace() && !wasCustom) seedCustom(countrySel.value);
+    syncCustomWrap();
+    syncPlaceMeta();
     fireChange(citySel);
   }
-  /* programmatic set (initial default): no change event, so GUMROAD PREFILL stays off */
+  /* programmatic set: no change event, so GUMROAD PREFILL stays off */
   function setCityByKey(key){
     for (var i = 0; i < CITIES.length; i++){
       if (CITIES[i].key !== key) continue;
       var c = CITIES[i];
+      geoCustom.country = ''; geoCustom.city = '';
       countrySel.value = c.co;
+      countryCombo.setOptions(GEO_COUNTRIES, c.co, '');
       fillCitySelect(c.co);
       citySel.value = key;
-      countryCombo.setOptions(GEO_COUNTRIES, c.co);
-      cityCombo.setOptions(geoCityOptions(CITIES, c.co), key);
+      cityCombo.setOptions(geoCityOptions(CITIES, c.co), key, '');
       cityCombo.input.disabled = false;
+      syncCustomWrap();
+      syncPlaceMeta();
       return true;
     }
     return false;
   }
-  setCityByKey('london');
+  /* initial state: blank direct-entry fields showing their placeholders */
+  function resetGeo(){
+    geoCustom.country = ''; geoCustom.city = '';
+    countrySel.value = '';
+    countryCombo.setOptions(GEO_COUNTRIES, '', '');
+    fillCitySelect('');
+    citySel.value = '';
+    cityCombo.setOptions(geoCityOptions(CITIES, ''), '', '');
+    cityCombo.input.disabled = false;
+    syncCustomWrap();
+    syncPlaceMeta();
+  }
+  resetGeo();
   var offSel = $('wOff');
   for (var h = -12; h <= 14; h += 0.5){
     var op = document.createElement('option'); op.value = String(h);
@@ -1348,10 +1598,7 @@ if (typeof module !== 'undefined' && module.exports && module.exports.compute){
     offSel.appendChild(op);
   }
   offSel.value = '9';
-  citySel.addEventListener('change', function(){
-    var c = citySel.value === 'custom';
-    $('wLonWrap').hidden = !c; $('wOffWrap').hidden = !c;
-  });
+  citySel.addEventListener('change', syncCustomWrap);
   $('wTimeUnknown').addEventListener('change', function(){
     $('wTime').disabled = this.checked;
     if (this.checked) $('wErr').hidden = true;
@@ -1370,10 +1617,10 @@ if (typeof module !== 'undefined' && module.exports && module.exports.compute){
     if (dp.some(isNaN) || tp.some(isNaN)) return null;
     var c = cityObj(), lon, mer, dst;
     if (c){ lon = c.lon; mer = c.mer; dst = dstActive(c.dst, dp[0], dp[1], dp[2]); }
-    else {
+    else if (isCustomPlace()){
       lon = parseFloat($('wLon').value); if (isNaN(lon) || lon < -180 || lon > 180) lon = 127;
       mer = parseFloat(offSel.value) * 15; dst = false;
-    }
+    } else return null;
     return { y:dp[0], m:dp[1], d:dp[2], hh:tp[0], mm:tp[1], lon:lon, mer:mer, dst:dst, city:c, unknown:unknown };
   }
 
@@ -1454,9 +1701,18 @@ if (typeof module !== 'undefined' && module.exports && module.exports.compute){
   function reduced(){ return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
   $('wGo').addEventListener('click', function(){
     if (busy) return;
+    var ds0 = $('wDate').value, ts0 = $('wTime').value, unk0 = $('wTimeUnknown').checked;
+    if (!ds0 || (!ts0 && !unk0)){ $('wErr').hidden = false; return; }
+    if (!hasPlace()){
+      var ge = $('wGeoErr');
+      ge.textContent = (countrySel.value || citySel.value === 'custom')
+        ? 'Please select or enter your birth city.'
+        : 'Please select or enter your birth country and city.';
+      ge.hidden = false; return;
+    }
+    $('wErr').hidden = true; $('wGeoErr').hidden = true;
     var inp = readInput();
-    if (!inp){ $('wErr').hidden = false; return; }
-    $('wErr').hidden = true;
+    if (!inp) return;
     var w = render(inp);
     busy = true; $('wGo').disabled = true;
     $('wResult').hidden = true;
@@ -1654,7 +1910,8 @@ if (typeof module !== 'undefined' && module.exports && module.exports.compute){
 
   function cityName(){
     var sel = $('wCity');
-    if (!sel || sel.value === 'custom') return '';
+    if (!sel) return '';
+    if (sel.value === 'custom' || !sel.value) return sel.getAttribute('data-prefill') || '';
     var op = sel.options[sel.selectedIndex];
     return op ? op.textContent : '';
   }
