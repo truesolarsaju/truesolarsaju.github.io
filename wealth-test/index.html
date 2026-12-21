@@ -1242,5 +1242,76 @@ if (typeof module !== 'undefined' && module.exports && module.exports.compute){
   });
 })();
 </script>
+<script>
+/* ============================================================
+   GUMROAD PREFILL — carries the birth details entered on this page into the
+   Gumroad checkout. Gumroad fills a custom field when the product URL carries
+   a query parameter named EXACTLY like the field (?<Field name>=<value>), and
+   the product page's "I want this!" button forwards those parameters to
+   /checkout. The utm_* parameters and the offer code in the path stay intact.
+   Only switches on after the visitor types/calculates something — the form
+   starts empty, so nothing is sent before then. The Payhip alternate link is
+   left untouched.
+   ============================================================ */
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  /* exact custom-field names on the Gumroad products */
+  var F_DATE = 'Birth Date (YYYY-MM-DD, e.g. 1995-05-14, Solar)';
+  var F_TIME = 'Birth Time (HH:MM or Unknown)';
+  var F_CITY = 'Birth City & Country (e.g. New York, USA)';
+
+  var links = [];
+  [].slice.call(document.querySelectorAll('a[href]')).forEach(function(a){
+    var h = a.href || '';
+    if (h.indexOf('truesolarsaju.gumroad.com/l/') < 0) return;
+    var kind = h.indexOf('/l/couple-compatibility-saju') >= 0 ? 'couple'
+             : h.indexOf('/l/2027-saju-mini') >= 0 ? 'mini'
+             : h.indexOf('/l/true-solar-saju/') >= 0 ? 'full' : null;
+    if (!kind) return;
+    links.push({ el: a, base: h, kind: kind });
+  });
+  if (!links.length) return;
+
+  var used = false;
+
+  function cityName(){
+    var sel = $('wCity');
+    if (!sel || sel.value === 'custom') return '';
+    var op = sel.options[sel.selectedIndex];
+    return op ? op.textContent : '';
+  }
+  function fields(){
+    var ds = $('wDate') ? $('wDate').value : '';
+    if (!ds) return null;
+    var f = [[F_DATE, ds]];
+    var t = ($('wTimeUnknown') && $('wTimeUnknown').checked) ? 'Unknown' : ($('wTime') ? $('wTime').value : '');
+    if (t) f.push([F_TIME, t]);
+    var c = cityName();
+    if (c) f.push([F_CITY, c]);
+    return f;
+  }
+  function update(){
+    var fs = used ? fields() : null;
+    links.forEach(function(L){
+      var next = L.base;
+      if (fs && fs.length){
+        try {
+          var u = new URL(L.base);
+          fs.forEach(function(kv){ if (kv[1]) u.searchParams.set(kv[0], kv[1]); });
+          next = u.toString();
+        } catch(e){ next = L.base; }
+      }
+      L.el.href = next;
+    });
+  }
+
+  ['wDate','wTime','wTimeUnknown','wCity'].forEach(function(id){
+    var el = $(id); if (!el) return;
+    el.addEventListener('input', function(){ used = true; update(); });
+    el.addEventListener('change', function(){ used = true; update(); });
+  });
+  if ($('wGo')) $('wGo').addEventListener('click', function(){ used = true; update(); });
+})();
+</script>
 </body>
 </html>

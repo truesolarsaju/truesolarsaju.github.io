@@ -3785,5 +3785,96 @@ if (typeof module !== 'undefined' && module.exports) module.exports = CELEB_MATC
   else setTimeout(preload, 2500);
 })();
 </script>
+<script>
+/* ============================================================
+   GUMROAD PREFILL — carries what the visitor entered on this page into the
+   Gumroad checkout. Gumroad fills a custom field when the product URL carries
+   a query parameter named EXACTLY like the field (?<Field name>=<value>), and
+   the product page's "I want this!" button forwards those parameters to
+   /checkout. The utm_* parameters and the offer code in the path stay intact.
+   Only switches on after the visitor types/calculates something: the sample
+   defaults (1995-05-14 · London · the Elena Vance sample) are never sent.
+   ============================================================ */
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  /* exact custom-field names on the Gumroad products */
+  var F_DATE  = 'Birth Date (YYYY-MM-DD, e.g. 1995-05-14, Solar)';
+  var F_TIME  = 'Birth Time (HH:MM or Unknown)';
+  var F_CITY  = 'Birth City & Country (e.g. New York, USA)';
+  var F_PDATE = 'Partner Birth Date (YYYY-MM-DD, e.g. 1995-05-14, Solar)';
+  var F_PTIME = 'Partner Birth Time (HH:MM or Unknown)';
+
+  /* every paid-report link on the page; the free 21-page sample has no fields */
+  var links = [];
+  [].slice.call(document.querySelectorAll('a[href]')).forEach(function(a){
+    var h = a.href || '';
+    if (h.indexOf('truesolarsaju.gumroad.com/l/') < 0) return;
+    var kind = h.indexOf('/l/couple-compatibility-saju') >= 0 ? 'couple'
+             : h.indexOf('/l/2027-saju-mini') >= 0 ? 'mini'
+             : h.indexOf('/l/true-solar-saju/') >= 0 ? 'full' : null;
+    if (!kind) return;
+    links.push({ el: a, base: h, kind: kind, inCouple: !!(a.closest && a.closest('#couple')) });
+  });
+  if (!links.length) return;
+
+  var mainUsed = false, coupleUsed = false;
+
+  function cityName(){
+    var sel = $('city');
+    if (!sel || sel.value === 'custom') return '';
+    var op = sel.options[sel.selectedIndex];
+    return op ? op.textContent : '';
+  }
+  function mainFields(){
+    var ds = $('birthDate') ? $('birthDate').value : '';
+    if (!ds) return null;
+    var f = [[F_DATE, ds]];
+    var t = ($('timeUnknown') && $('timeUnknown').checked) ? 'Unknown' : ($('birthTime') ? $('birthTime').value : '');
+    if (t) f.push([F_TIME, t]);
+    var c = cityName();
+    if (c) f.push([F_CITY, c]);
+    return f;
+  }
+  function coupleFields(){
+    var da = $('cpDateA') ? $('cpDateA').value : '';
+    var db = $('cpDateB') ? $('cpDateB').value : '';
+    if (!da || !db) return null;
+    var ta = $('cpTimeA') ? $('cpTimeA').value : '';
+    var tb = $('cpTimeB') ? $('cpTimeB').value : '';
+    return [[F_DATE, da], [F_TIME, ta || 'Unknown'], [F_PDATE, db], [F_PTIME, tb || 'Unknown']];
+  }
+  function withPrefill(base, fields){
+    try {
+      var u = new URL(base);
+      fields.forEach(function(kv){ if (kv[1]) u.searchParams.set(kv[0], kv[1]); });
+      return u.toString();
+    } catch(e){ return base; }
+  }
+  function update(){
+    var main = mainUsed ? mainFields() : null;
+    var couple = coupleUsed ? coupleFields() : null;
+    links.forEach(function(L){
+      var fields;
+      if (L.kind === 'couple') fields = L.inCouple ? (couple || main) : (main || couple);
+      else fields = main;
+      L.el.href = fields ? withPrefill(L.base, fields) : L.base;
+    });
+  }
+
+  /* the visitor's own entries switch prefill on; programmatic sample fills do not */
+  ['birthDate','birthTime','timeUnknown','city'].forEach(function(id){
+    var el = $(id); if (!el) return;
+    el.addEventListener('input', function(){ mainUsed = true; update(); });
+    el.addEventListener('change', function(){ mainUsed = true; update(); });
+  });
+  if ($('calcBtn')) $('calcBtn').addEventListener('click', function(){ mainUsed = true; update(); });
+  ['cpDateA','cpTimeA','cpDateB','cpTimeB'].forEach(function(id){
+    var el = $(id); if (!el) return;
+    el.addEventListener('input', function(){ coupleUsed = true; update(); });
+    el.addEventListener('change', function(){ coupleUsed = true; update(); });
+  });
+  if ($('coupleBtn')) $('coupleBtn').addEventListener('click', function(){ coupleUsed = true; update(); });
+})();
+</script>
 </body>
 </html>
