@@ -82,6 +82,54 @@
     width:100%;min-width:0;height:46px;padding:0 12px;border-radius:11px;font:inherit;font-size:16px;
     color:var(--ink);background:rgba(10,16,28,.75);border:1px solid rgba(255,255,255,.14)}
   input:focus,select:focus{outline:none;border-color:rgba(212,175,55,.75);box-shadow:0 0 0 3px rgba(212,175,55,.13)}
+  /* ---------- searchable country / city combobox ---------- */
+  .fields > .field.geo{grid-column:1 / -1}
+  @media (min-width:640px){ .fields > .field.geo{grid-column:auto} }
+  .combo{position:relative;min-width:0}
+  .combo-input{
+    width:100%;min-width:0;height:46px;padding:0 66px 0 12px;border-radius:11px;
+    font:inherit;font-size:16px;color:var(--ink);
+    background:rgba(10,16,28,.75);border:1px solid rgba(255,255,255,.14);
+    appearance:none;-webkit-appearance:none;
+  }
+  .combo-input::placeholder{color:var(--muted-2);opacity:.85}
+  .combo-input:focus{outline:none;border-color:rgba(212,175,55,.75);box-shadow:0 0 0 3px rgba(212,175,55,.13)}
+  .combo-input:disabled{opacity:.5;cursor:not-allowed}
+  .combo-btn{
+    position:absolute;top:50%;transform:translateY(-50%);width:32px;height:32px;padding:0;
+    border:0;border-radius:8px;background:transparent;color:var(--gold);cursor:pointer;
+    display:inline-flex;align-items:center;justify-content:center;
+    font-family:var(--sans);font-size:21px;line-height:1;
+  }
+  .combo-btn:hover,.combo-btn:focus-visible{background:rgba(212,175,55,.14);outline:none}
+  .combo-caret{right:7px}
+  .combo-caret::before{
+    content:"";width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;
+    border-top:6px solid var(--gold);transition:transform .18s ease;
+  }
+  .combo.open .combo-caret::before{transform:rotate(180deg)}
+  .combo-clear{right:37px;color:var(--muted);font-size:22px}
+  .combo-clear:hover,.combo-clear:focus-visible{color:var(--gold-2)}
+  .combo-list{
+    position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:60;
+    margin:0;padding:6px;list-style:none;
+    max-height:min(320px,48vh);overflow-y:auto;overscroll-behavior:contain;
+    background:#111C33;border:1px solid rgba(212,175,55,.45);border-radius:12px;
+    box-shadow:0 18px 42px rgba(2,6,16,.68);
+  }
+  .combo.drop-up .combo-list{top:auto;bottom:calc(100% + 6px)}
+  .combo-opt{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    min-height:44px;padding:9px 11px;border-radius:8px;
+    font-size:15px;line-height:1.3;color:var(--ink);cursor:pointer;
+  }
+  .combo-opt + .combo-opt{margin-top:2px}
+  .combo-opt:hover,.combo-opt.is-active{background:rgba(212,175,55,.16);color:var(--gold-2)}
+  .combo-opt[aria-selected="true"]{color:var(--gold-2);font-weight:600}
+  .combo-opt[aria-selected="true"]::after{content:"✓";font-size:13px;color:var(--gold);flex:none}
+  .combo-opt.is-custom{margin-top:4px;padding-top:11px;border-top:1px solid rgba(255,255,255,.1);border-radius:0 0 8px 8px;color:var(--muted);font-size:14px}
+  .combo-opt.is-custom:hover,.combo-opt.is-custom.is-active{color:var(--gold-2)}
+  .combo-empty{margin:0;padding:12px 11px;font-size:13px;line-height:1.45;color:var(--muted-2)}
   input[type=time]:disabled{opacity:.4}
   .tu{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--muted);cursor:pointer;
     min-height:42px;padding:6px 0 12px;margin:-6px 0 -12px;line-height:1.2}
@@ -269,9 +317,25 @@
         <input type="time" id="wTime">
         <label class="tu" for="wTimeUnknown"><input type="checkbox" id="wTimeUnknown"> I don't know it</label>
       </div>
-      <div class="field full">
-        <label class="lbl" for="wCity">Birth city</label>
-        <select id="wCity"></select>
+      <div class="field geo">
+        <label class="lbl" for="wCountryInput">Country</label>
+        <div class="combo" id="wCountryCombo">
+          <input type="text" class="combo-input" id="wCountryInput" placeholder="Search country…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="search" role="combobox" aria-expanded="false" aria-haspopup="listbox" aria-controls="wCountryList" aria-autocomplete="list">
+          <button type="button" class="combo-btn combo-clear" id="wCountryClear" aria-label="Clear country search" tabindex="-1" hidden>×</button>
+          <button type="button" class="combo-btn combo-caret" id="wCountryCaret" aria-label="Show all countries" tabindex="-1"></button>
+          <ul class="combo-list" id="wCountryList" role="listbox" aria-label="Country" hidden></ul>
+        </div>
+        <select id="wCountry" hidden aria-hidden="true" tabindex="-1"></select>
+      </div>
+      <div class="field geo">
+        <label class="lbl" for="wCityInput">City</label>
+        <div class="combo" id="wCityCombo">
+          <input type="text" class="combo-input" id="wCityInput" placeholder="Search city…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="search" role="combobox" aria-expanded="false" aria-haspopup="listbox" aria-controls="wCityList" aria-autocomplete="list">
+          <button type="button" class="combo-btn combo-clear" id="wCityClear" aria-label="Clear city search" tabindex="-1" hidden>×</button>
+          <button type="button" class="combo-btn combo-caret" id="wCityCaret" aria-label="Show all cities in the chosen country" tabindex="-1"></button>
+          <ul class="combo-list" id="wCityList" role="listbox" aria-label="City" hidden></ul>
+        </div>
+        <select id="wCity" hidden aria-hidden="true" tabindex="-1"></select>
       </div>
       <div class="field" id="wLonWrap" hidden>
         <label class="lbl" for="wLon">Longitude (°E)</label>
@@ -463,51 +527,51 @@ var TERMS = [
   { deg:285, han:'小寒', en:'Minor Cold',           order:11 }
 ];
 
-/* city data: lon (deg E), meridian (deg of standard meridian), dst rule */
+/* city data: co (country), lon (deg E), meridian (deg of standard meridian), dst rule */
 var CITIES = [
-  { g:'Asia · Pacific', key:'seoul',    name:'Seoul, South Korea',        lon:126.9780, mer:135, dst:'kr'  },
-  { g:'Asia · Pacific', key:'busan',    name:'Busan, South Korea',        lon:129.0756, mer:135, dst:'kr'  },
-  { g:'Asia · Pacific', key:'tokyo',    name:'Tokyo, Japan',              lon:139.6917, mer:135, dst:'none'},
-  { g:'Asia · Pacific', key:'osaka',    name:'Osaka, Japan',              lon:135.5023, mer:135, dst:'none'},
-  { g:'Asia · Pacific', key:'beijing',  name:'Beijing, China',            lon:116.4074, mer:120, dst:'none'},
-  { g:'Asia · Pacific', key:'shanghai', name:'Shanghai, China',           lon:121.4737, mer:120, dst:'none'},
-  { g:'Asia · Pacific', key:'hongkong', name:'Hong Kong',                 lon:114.1694, mer:120, dst:'none'},
-  { g:'Asia · Pacific', key:'taipei',   name:'Taipei, Taiwan',            lon:121.5654, mer:120, dst:'none'},
-  { g:'Asia · Pacific', key:'singapore',name:'Singapore',                 lon:103.8519, mer:120, dst:'none'},
-  { g:'Asia · Pacific', key:'bangkok',  name:'Bangkok, Thailand',         lon:100.5018, mer:105, dst:'none'},
-  { g:'Asia · Pacific', key:'manila',   name:'Manila, Philippines',       lon:120.9842, mer:120, dst:'none'},
-  { g:'Asia · Pacific', key:'jakarta',  name:'Jakarta, Indonesia',        lon:106.8456, mer:105, dst:'none'},
-  { g:'Asia · Pacific', key:'mumbai',   name:'Mumbai, India',             lon: 72.8777, mer: 82.5, dst:'none'},
-  { g:'Asia · Pacific', key:'delhi',    name:'New Delhi, India',          lon: 77.2090, mer: 82.5, dst:'none'},
-  { g:'Asia · Pacific', key:'sydney',   name:'Sydney, Australia',         lon:151.2093, mer:150, dst:'au'  },
-  { g:'Asia · Pacific', key:'melbourne',name:'Melbourne, Australia',      lon:144.9631, mer:150, dst:'au'  },
-  { g:'Asia · Pacific', key:'brisbane', name:'Brisbane, Australia',       lon:153.0251, mer:150, dst:'none'},
-  { g:'Asia · Pacific', key:'perth',    name:'Perth, Australia',          lon:115.8605, mer:120, dst:'none'},
-  { g:'Asia · Pacific', key:'auckland', name:'Auckland, New Zealand',     lon:174.7633, mer:180, dst:'nz'  },
-  { g:'Europe',         key:'london',   name:'London, United Kingdom',    lon: -0.1276, mer:  0, dst:'eu'  },
-  { g:'Europe',         key:'paris',    name:'Paris, France',             lon:  2.3522, mer: 15, dst:'eu'  },
-  { g:'Europe',         key:'berlin',   name:'Berlin, Germany',           lon: 13.4050, mer: 15, dst:'eu'  },
-  { g:'Europe',         key:'amsterdam',name:'Amsterdam, Netherlands',    lon:  4.9041, mer: 15, dst:'eu'  },
-  { g:'Europe',         key:'zurich',   name:'Zurich, Switzerland',       lon:  8.5417, mer: 15, dst:'eu'  },
-  { g:'Europe',         key:'madrid',   name:'Madrid, Spain',             lon: -3.7038, mer: 15, dst:'eu'  },
-  { g:'Europe',         key:'rome',     name:'Rome, Italy',               lon: 12.4964, mer: 15, dst:'eu'  },
-  { g:'Europe',         key:'stockholm',name:'Stockholm, Sweden',         lon: 18.0686, mer: 15, dst:'eu'  },
-  { g:'Europe',         key:'moscow',   name:'Moscow, Russia',            lon: 37.6173, mer: 45, dst:'none'},
-  { g:'Europe',         key:'istanbul', name:'Istanbul, Türkiye',         lon: 28.9784, mer: 45, dst:'none'},
-  { g:'Middle East · Africa', key:'dubai', name:'Dubai, UAE',             lon: 55.2708, mer: 60, dst:'none'},
-  { g:'Middle East · Africa', key:'cairo', name:'Cairo, Egypt',           lon: 31.2357, mer: 30, dst:'none'},
-  { g:'Middle East · Africa', key:'lagos', name:'Lagos, Nigeria',         lon:  3.3792, mer: 15, dst:'none'},
-  { g:'Middle East · Africa', key:'nairobi', name:'Nairobi, Kenya',       lon: 36.8219, mer: 45, dst:'none'},
-  { g:'Middle East · Africa', key:'johannesburg', name:'Johannesburg, South Africa', lon: 28.0473, mer: 30, dst:'none'},
-  { g:'Americas',       key:'newyork',  name:'New York, United States',   lon:-74.0060, mer: -75, dst:'us'  },
-  { g:'Americas',       key:'losangeles', name:'Los Angeles, United States', lon:-118.2437, mer:-120, dst:'us' },
-  { g:'Americas',       key:'chicago',  name:'Chicago, United States',    lon:-87.6298, mer: -90, dst:'us'  },
-  { g:'Americas',       key:'denver',   name:'Denver, United States',     lon:-104.9903, mer:-105, dst:'us' },
-  { g:'Americas',       key:'toronto',  name:'Toronto, Canada',           lon:-79.3832, mer: -75, dst:'us'  },
-  { g:'Americas',       key:'vancouver',name:'Vancouver, Canada',         lon:-123.1207, mer:-120, dst:'us' },
-  { g:'Americas',       key:'mexico',   name:'Mexico City, Mexico',       lon:-99.1332, mer: -90, dst:'none'},
-  { g:'Americas',       key:'saopaulo', name:'São Paulo, Brazil',         lon:-46.6333, mer: -45, dst:'none'},
-  { g:'Americas',       key:'buenosaires', name:'Buenos Aires, Argentina', lon:-58.3816, mer: -45, dst:'none'}
+  { g:'Asia · Pacific', key:'seoul', co:'South Korea',    name:'Seoul, South Korea',        lon:126.9780, mer:135, dst:'kr'  },
+  { g:'Asia · Pacific', key:'busan', co:'South Korea',    name:'Busan, South Korea',        lon:129.0756, mer:135, dst:'kr'  },
+  { g:'Asia · Pacific', key:'tokyo', co:'Japan',    name:'Tokyo, Japan',              lon:139.6917, mer:135, dst:'none'},
+  { g:'Asia · Pacific', key:'osaka', co:'Japan',    name:'Osaka, Japan',              lon:135.5023, mer:135, dst:'none'},
+  { g:'Asia · Pacific', key:'beijing', co:'China',  name:'Beijing, China',            lon:116.4074, mer:120, dst:'none'},
+  { g:'Asia · Pacific', key:'shanghai', co:'China', name:'Shanghai, China',           lon:121.4737, mer:120, dst:'none'},
+  { g:'Asia · Pacific', key:'hongkong', co:'Hong Kong', name:'Hong Kong',                 lon:114.1694, mer:120, dst:'none'},
+  { g:'Asia · Pacific', key:'taipei', co:'Taiwan',   name:'Taipei, Taiwan',            lon:121.5654, mer:120, dst:'none'},
+  { g:'Asia · Pacific', key:'singapore', co:'Singapore',name:'Singapore',                 lon:103.8519, mer:120, dst:'none'},
+  { g:'Asia · Pacific', key:'bangkok', co:'Thailand',  name:'Bangkok, Thailand',         lon:100.5018, mer:105, dst:'none'},
+  { g:'Asia · Pacific', key:'manila', co:'Philippines',   name:'Manila, Philippines',       lon:120.9842, mer:120, dst:'none'},
+  { g:'Asia · Pacific', key:'jakarta', co:'Indonesia',  name:'Jakarta, Indonesia',        lon:106.8456, mer:105, dst:'none'},
+  { g:'Asia · Pacific', key:'mumbai', co:'India',   name:'Mumbai, India',             lon: 72.8777, mer: 82.5, dst:'none'},
+  { g:'Asia · Pacific', key:'delhi', co:'India',    name:'New Delhi, India',          lon: 77.2090, mer: 82.5, dst:'none'},
+  { g:'Asia · Pacific', key:'sydney', co:'Australia',   name:'Sydney, Australia',         lon:151.2093, mer:150, dst:'au'  },
+  { g:'Asia · Pacific', key:'melbourne', co:'Australia',name:'Melbourne, Australia',      lon:144.9631, mer:150, dst:'au'  },
+  { g:'Asia · Pacific', key:'brisbane', co:'Australia', name:'Brisbane, Australia',       lon:153.0251, mer:150, dst:'none'},
+  { g:'Asia · Pacific', key:'perth', co:'Australia',    name:'Perth, Australia',          lon:115.8605, mer:120, dst:'none'},
+  { g:'Asia · Pacific', key:'auckland', co:'New Zealand', name:'Auckland, New Zealand',     lon:174.7633, mer:180, dst:'nz'  },
+  { g:'Europe',         key:'london', co:'United Kingdom',   name:'London, United Kingdom',    lon: -0.1276, mer:  0, dst:'eu'  },
+  { g:'Europe',         key:'paris', co:'France',    name:'Paris, France',             lon:  2.3522, mer: 15, dst:'eu'  },
+  { g:'Europe',         key:'berlin', co:'Germany',   name:'Berlin, Germany',           lon: 13.4050, mer: 15, dst:'eu'  },
+  { g:'Europe',         key:'amsterdam', co:'Netherlands',name:'Amsterdam, Netherlands',    lon:  4.9041, mer: 15, dst:'eu'  },
+  { g:'Europe',         key:'zurich', co:'Switzerland',   name:'Zurich, Switzerland',       lon:  8.5417, mer: 15, dst:'eu'  },
+  { g:'Europe',         key:'madrid', co:'Spain',   name:'Madrid, Spain',             lon: -3.7038, mer: 15, dst:'eu'  },
+  { g:'Europe',         key:'rome', co:'Italy',     name:'Rome, Italy',               lon: 12.4964, mer: 15, dst:'eu'  },
+  { g:'Europe',         key:'stockholm', co:'Sweden',name:'Stockholm, Sweden',         lon: 18.0686, mer: 15, dst:'eu'  },
+  { g:'Europe',         key:'moscow', co:'Russia',   name:'Moscow, Russia',            lon: 37.6173, mer: 45, dst:'none'},
+  { g:'Europe',         key:'istanbul', co:'Türkiye', name:'Istanbul, Türkiye',         lon: 28.9784, mer: 45, dst:'none'},
+  { g:'Middle East · Africa', key:'dubai', co:'UAE', name:'Dubai, UAE',             lon: 55.2708, mer: 60, dst:'none'},
+  { g:'Middle East · Africa', key:'cairo', co:'Egypt', name:'Cairo, Egypt',           lon: 31.2357, mer: 30, dst:'none'},
+  { g:'Middle East · Africa', key:'lagos', co:'Nigeria', name:'Lagos, Nigeria',         lon:  3.3792, mer: 15, dst:'none'},
+  { g:'Middle East · Africa', key:'nairobi', co:'Kenya', name:'Nairobi, Kenya',       lon: 36.8219, mer: 45, dst:'none'},
+  { g:'Middle East · Africa', key:'johannesburg', co:'South Africa', name:'Johannesburg, South Africa', lon: 28.0473, mer: 30, dst:'none'},
+  { g:'Americas',       key:'newyork', co:'United States',  name:'New York, United States',   lon:-74.0060, mer: -75, dst:'us'  },
+  { g:'Americas',       key:'losangeles', co:'United States', name:'Los Angeles, United States', lon:-118.2437, mer:-120, dst:'us' },
+  { g:'Americas',       key:'chicago', co:'United States',  name:'Chicago, United States',    lon:-87.6298, mer: -90, dst:'us'  },
+  { g:'Americas',       key:'denver', co:'United States',   name:'Denver, United States',     lon:-104.9903, mer:-105, dst:'us' },
+  { g:'Americas',       key:'toronto', co:'Canada',  name:'Toronto, Canada',           lon:-79.3832, mer: -75, dst:'us'  },
+  { g:'Americas',       key:'vancouver', co:'Canada',name:'Vancouver, Canada',         lon:-123.1207, mer:-120, dst:'us' },
+  { g:'Americas',       key:'mexico', co:'Mexico',   name:'Mexico City, Mexico',       lon:-99.1332, mer: -90, dst:'none'},
+  { g:'Americas',       key:'saopaulo', co:'Brazil', name:'São Paulo, Brazil',         lon:-46.6333, mer: -45, dst:'none'},
+  { g:'Americas',       key:'buenosaires', co:'Argentina', name:'Buenos Aires, Argentina', lon:-58.3816, mer: -45, dst:'none'}
 ];
 
 /* ---------- small date helpers ---------- */
@@ -953,16 +1017,330 @@ if (typeof module !== 'undefined' && module.exports && module.exports.compute){
     $('wMiniAlt').hidden = false;
   }
 
-  /* ---- city + offset selects, built from the calculator's CITIES ---- */
-  var citySel = $('wCity'), groups = {};
-  CITIES.forEach(function(c){
-    if (!groups[c.g]){ var og = document.createElement('optgroup'); og.label = c.g; citySel.appendChild(og); groups[c.g] = og; }
-    var op = document.createElement('option'); op.value = c.key; op.textContent = c.name; groups[c.g].appendChild(op);
+  /* ---------- searchable combobox: Country → City ---------------------------
+     The native <select id="country"> / <select id="city"> (wCountry / wCity on
+     /wealth-test/) stay in the DOM as the single source of truth — render() and
+     the GUMROAD PREFILL script read them. The visible inputs are a
+     filter-as-you-type layer that writes the chosen option into those selects
+     and fires their change events. ---------------------------------------- */
+  var GEO_PINNED = ['United States', 'United Kingdom', 'Canada', 'Australia', 'South Korea'];
+  var GEO_ALIAS = {
+    'United States': ['USA', 'US', 'America'],
+    'United Kingdom': ['UK', 'Britain', 'Great Britain', 'England'],
+    'South Korea': ['Korea', 'Republic of Korea'],
+    'UAE': ['United Arab Emirates', 'Emirates'],
+    'Türkiye': ['Turkey'],
+    'Hong Kong': ['HK'],
+    'New Zealand': ['NZ'],
+    'South Africa': ['RSA'],
+    'Russia': ['Russian Federation']
+  };
+  function geoNorm(s){
+    s = String(s == null ? '' : s);
+    try { s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); } catch(e){}
+    return s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  }
+  /* 0 = whole-string prefix · 1 = start of a word · 2 = inside · -1 = no match */
+  function geoScore(q, text){
+    if (!q) return 0;
+    if (text.indexOf(q) === 0) return 0;
+    if ((' ' + text).indexOf(' ' + q) >= 0) return 1;
+    if (text.indexOf(q) >= 0) return 2;
+    return -1;
+  }
+  function geoCountryOptions(cities){
+    var seen = {}, names = [];
+    cities.forEach(function(c){ if (!seen[c.co]){ seen[c.co] = 1; names.push(c.co); } });
+    var pinned = GEO_PINNED.filter(function(n){ return seen[n]; });
+    var rest = names.filter(function(n){ return pinned.indexOf(n) < 0; });
+    rest.sort(function(a, b){ var x = geoNorm(a), y = geoNorm(b); return x < y ? -1 : (x > y ? 1 : 0); });
+    var out = pinned.concat(rest).map(function(n){ return { value:n, label:n, alias:GEO_ALIAS[n] || [] }; });
+    out.push({ value:'custom', label:'Other — not listed (custom longitude)', short:'Other / not listed', custom:true });
+    return out;
+  }
+  function geoCityOptions(cities, country, withCustom){
+    if (country === 'custom') return [{ value:'custom', label:'Custom longitude', custom:true }];
+    var out = [];
+    cities.forEach(function(c){ if (c.co === country) out.push({ value:c.key, label:c.name.split(',')[0] }); });
+    if (withCustom !== false) out.push({ value:'custom', label:'Other city — enter longitude manually', short:'Other city (custom)', custom:true });
+    return out;
+  }
+
+  function createSearchCombo(cfg){
+    var root = cfg.root, input = cfg.input, list = cfg.list;
+    var clearBtn = cfg.clear, caretBtn = cfg.caret;
+    var prefix = cfg.id || 'combo';
+    var options = [], currentValue = '', open = false, typed = false, active = 0, shown = [];
+
+    function labelOf(v){
+      for (var i = 0; i < options.length; i++) if (options[i].value === v) return options[i].short || options[i].label;
+      return '';
+    }
+    function selectAllText(){ try { input.select(); } catch(e){} }
+    function updateClear(){
+      if (!clearBtn) return;
+      clearBtn.hidden = !(open && typed && input.value.length > 0);
+    }
+    function filter(q){
+      var qn = geoNorm(q), out = [];
+      for (var i = 0; i < options.length; i++){
+        var o = options[i], s;
+        if (!qn) s = 0;
+        else {
+          s = geoScore(qn, geoNorm(o.label));
+          if (s < 0 && o.alias){
+            for (var k = 0; k < o.alias.length; k++){
+              var a = geoScore(qn, geoNorm(o.alias[k]));
+              if (a >= 0){ s = 10 + a; break; }
+            }
+          }
+        }
+        if (s >= 0) out.push({ o:o, i:i, s:s });
+      }
+      out.sort(function(a, b){ return a.s - b.s || a.i - b.i; });
+      return out;
+    }
+    function syncActive(scroll){
+      var items = list.querySelectorAll('.combo-opt');
+      for (var i = 0; i < items.length; i++) items[i].classList.toggle('is-active', i === active);
+      if (active >= 0 && items[active]){
+        input.setAttribute('aria-activedescendant', items[active].id);
+        if (scroll){
+          var top = items[active].offsetTop, bot = top + items[active].offsetHeight;
+          if (top < list.scrollTop) list.scrollTop = top;
+          else if (bot > list.scrollTop + list.clientHeight) list.scrollTop = bot - list.clientHeight + 2;
+        }
+      } else input.removeAttribute('aria-activedescendant');
+    }
+    function render(){
+      var res = filter(typed ? input.value : '');
+      shown = res.map(function(r){ return r.o; });
+      list.innerHTML = '';
+      if (!res.length){
+        var em = document.createElement('li');
+        em.className = 'combo-empty'; em.setAttribute('role', 'presentation');
+        em.textContent = 'No ' + cfg.noun + ' match “' + input.value.trim() + '”';
+        list.appendChild(em);
+        active = -1;
+      } else {
+        res.forEach(function(r, idx){
+          var o = r.o, li = document.createElement('li');
+          li.id = prefix + 'Opt' + idx;
+          li.className = 'combo-opt' + (o.custom ? ' is-custom' : '');
+          li.setAttribute('role', 'option');
+          li.setAttribute('data-value', o.value);
+          li.setAttribute('aria-selected', o.value === currentValue ? 'true' : 'false');
+          li.textContent = o.label;
+          /* pointerdown selects at once (works for mouse + touch and keeps the
+             input from blurring before the tap lands); click covers keyboard /
+             assistive-tech activation. pick() ignores the second call. */
+          li.addEventListener('pointerdown', function(e){ e.preventDefault(); pick(o.value); });
+          li.addEventListener('click', function(){ pick(o.value); });
+          list.appendChild(li);
+        });
+        if (active < 0 || active >= shown.length) active = 0;
+      }
+      syncActive(false);
+      updateClear();
+    }
+    function setOpen(v){
+      if (v === open) return;
+      open = v;
+      root.classList.toggle('open', open);
+      list.hidden = !open;
+      input.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open){
+        typed = false;
+        active = 0;
+        root.classList.remove('drop-up');
+        render();
+        for (var i = 0; i < shown.length; i++) if (shown[i].value === currentValue){ active = i; break; }
+        syncActive(true);
+        /* fit the list to the viewport: cap its height to the room below, and flip
+           upward only when the field sits near the bottom of the screen (375px phones) */
+        var ir = input.getBoundingClientRect(), vh = window.innerHeight;
+        var below = vh - ir.bottom - 12, above = ir.top - 12;
+        var cap = Math.min(320, Math.round(vh * 0.48));
+        list.style.maxHeight = '';
+        if (below < 180 && above > below){
+          root.classList.add('drop-up');
+          list.style.maxHeight = Math.max(140, Math.min(cap, above)) + 'px';
+        } else if (below < cap){
+          list.style.maxHeight = Math.max(140, below) + 'px';
+        }
+        syncActive(true);
+      } else {
+        typed = false;
+        input.value = labelOf(currentValue);
+        input.removeAttribute('aria-activedescendant');
+      }
+      updateClear();
+    }
+    function pick(v){
+      if (!open) return;
+      var changed = v !== currentValue;
+      currentValue = v;
+      setOpen(false);
+      try { input.blur(); } catch(e){}
+      if (cfg.onPick) cfg.onPick(v, changed);
+    }
+
+    input.setAttribute('aria-expanded', 'false');
+    input.addEventListener('focus', function(){
+      if (!open){ setOpen(true); selectAllText(); }
+    });
+    input.addEventListener('click', function(){
+      if (!open){ setOpen(true); selectAllText(); }
+      else if (!typed) selectAllText();
+    });
+    input.addEventListener('input', function(){
+      if (!open) setOpen(true);
+      typed = true; active = 0;
+      render();
+      syncActive(false);
+    });
+    input.addEventListener('keydown', function(e){
+      var k = e.key;
+      if (k === 'ArrowDown' || k === 'ArrowUp'){
+        e.preventDefault();
+        if (!open){ setOpen(true); return; }
+        if (!shown.length) return;
+        active = (active + (k === 'ArrowDown' ? 1 : shown.length - 1)) % shown.length;
+        syncActive(true);
+      } else if (k === 'Enter'){
+        if (open && shown.length && active >= 0 && active < shown.length){
+          e.preventDefault(); pick(shown[active].value);
+        }
+      } else if (k === 'Escape'){
+        if (open){ e.preventDefault(); setOpen(false); }
+      } else if (k === 'Tab'){
+        if (open) setOpen(false);
+      }
+    });
+    if (clearBtn) clearBtn.addEventListener('click', function(){
+      input.focus();
+      if (!open) setOpen(true);
+      input.value = ''; typed = true; active = 0;
+      render(); syncActive(false);
+      updateClear();
+    });
+    if (caretBtn) caretBtn.addEventListener('click', function(){
+      if (open) setOpen(false);
+      else { input.focus(); if (!open) setOpen(true); selectAllText(); }
+    });
+    document.addEventListener('pointerdown', function(e){
+      if (open && !root.contains(e.target)) setOpen(false);
+    }, true);
+
+    return {
+      input: input,
+      list: list,
+      setOptions: function(opts, val){
+        options = opts || [];
+        currentValue = val == null ? '' : val;
+        if (!open) input.value = labelOf(currentValue);
+        else render();
+        updateClear();
+      },
+      setValue: function(val){
+        currentValue = val;
+        if (!open) input.value = labelOf(currentValue);
+      },
+      getValue: function(){ return currentValue; },
+      close: function(){ setOpen(false); }
+    };
+  }
+
+  /* ---- searchable Country → City selector, built from the calculator's CITIES ---- */
+  var citySel = $('wCity'), countrySel = $('wCountry');
+  var GEO_COUNTRIES = geoCountryOptions(CITIES);
+
+  var countryCombo = createSearchCombo({
+    root: $('wCountryCombo'), input: $('wCountryInput'), list: $('wCountryList'),
+    clear: $('wCountryClear'), caret: $('wCountryCaret'), id: 'wCountry', noun: 'countries',
+    onPick: function(value){ applyCountry(value); }
   });
-  var custom = document.createElement('option');
-  custom.value = 'custom'; custom.textContent = 'Other — custom longitude / UTC offset';
-  citySel.appendChild(custom);
-  citySel.value = 'london';
+  var cityCombo = createSearchCombo({
+    root: $('wCityCombo'), input: $('wCityInput'), list: $('wCityList'),
+    clear: $('wCityClear'), caret: $('wCityCaret'), id: 'wCity', noun: 'cities',
+    onPick: function(value){ applyCity(value); }
+  });
+
+  GEO_COUNTRIES.forEach(function(o){
+    var op = document.createElement('option'); op.value = o.value; op.textContent = o.label;
+    countrySel.appendChild(op);
+  });
+  countryCombo.setOptions(GEO_COUNTRIES, GEO_COUNTRIES[0].value);
+
+  function hasOption(sel, v){
+    for (var i = 0; i < sel.options.length; i++) if (sel.options[i].value === v) return true;
+    return false;
+  }
+  /* the hidden #wCity keeps the full "City, Country" text — GUMROAD PREFILL reads it */
+  function fillCitySelect(countryKey){
+    citySel.innerHTML = '';
+    if (countryKey !== 'custom'){
+      CITIES.forEach(function(c){
+        if (c.co !== countryKey) return;
+        var op = document.createElement('option'); op.value = c.key; op.textContent = c.name;
+        citySel.appendChild(op);
+      });
+    }
+    var oc = document.createElement('option');
+    oc.value = 'custom'; oc.textContent = 'Other — custom longitude / UTC offset';
+    citySel.appendChild(oc);
+  }
+  function fireChange(el){
+    var ev;
+    try { ev = new Event('change', { bubbles:true }); }
+    catch(e){ ev = document.createEvent('Event'); ev.initEvent('change', true, false); }
+    el.dispatchEvent(ev);
+  }
+  /* custom longitude starts from the country's main city (UTC offset + longitude) */
+  function applyCustomDefaults(countryKey, cityKey){
+    if (cityKey !== 'custom') return;
+    var primary = null;
+    if (countryKey && countryKey !== 'custom'){
+      for (var i = 0; i < CITIES.length; i++) if (CITIES[i].co === countryKey){ primary = CITIES[i]; break; }
+    }
+    $('wLon').value = primary ? String(Math.round(primary.lon * 10000) / 10000) : '127';
+    offSel.value = String(primary ? primary.mer / 15 : 9);
+  }
+  function applyCountry(countryKey, preferredCity){
+    if (!hasOption(countrySel, countryKey)) countryKey = countrySel.options[0].value;
+    countrySel.value = countryKey;
+    fillCitySelect(countryKey);
+    var cityKey = preferredCity && hasOption(citySel, preferredCity) ? preferredCity : citySel.options[0].value;
+    citySel.value = cityKey;
+    countryCombo.setOptions(GEO_COUNTRIES, countryKey);
+    cityCombo.setOptions(geoCityOptions(CITIES, countryKey), cityKey);
+    cityCombo.input.disabled = (countryKey === 'custom');
+    applyCustomDefaults(countryKey, cityKey);
+    fireChange(citySel);
+  }
+  function applyCity(cityKey){
+    if (!hasOption(citySel, cityKey)) return;
+    citySel.value = cityKey;
+    cityCombo.setValue(cityKey);
+    applyCustomDefaults(countrySel.value, cityKey);
+    fireChange(citySel);
+  }
+  /* programmatic set (initial default): no change event, so GUMROAD PREFILL stays off */
+  function setCityByKey(key){
+    for (var i = 0; i < CITIES.length; i++){
+      if (CITIES[i].key !== key) continue;
+      var c = CITIES[i];
+      countrySel.value = c.co;
+      fillCitySelect(c.co);
+      citySel.value = key;
+      countryCombo.setOptions(GEO_COUNTRIES, c.co);
+      cityCombo.setOptions(geoCityOptions(CITIES, c.co), key);
+      cityCombo.input.disabled = false;
+      return true;
+    }
+    return false;
+  }
+  setCityByKey('london');
   var offSel = $('wOff');
   for (var h = -12; h <= 14; h += 0.5){
     var op = document.createElement('option'); op.value = String(h);
