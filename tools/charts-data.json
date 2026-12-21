@@ -1,7 +1,34 @@
 {
   "_readme": "Source data for /charts/. Build with `node tools/build-charts.js` (add --og to redraw the share images), then check with `python3 tools/verify-charts.py`. Pillars are NOT typed by hand for the page: the build computes them with the calculator's CORE engine from index.html and stops if they differ from `expect`. Birth data here is the public record of public figures only.",
-  "published": "2026-12-20",
+  "published": "2026-12-21",
   "people": [
+    {
+      "slug": "jensen-huang",
+      "name": "Jensen Huang",
+      "episode": "ep13",
+      "type": "event",
+      "birth": { "date": "1963-02-17", "time": null, "place": "Taiwan", "lon": 120.2, "mer": 120, "dst": "none",
+                 "source": "publicly reported birth date; no published birth time, so the hour pillar is shown as ?. Sources differ on the birthplace (Wikipedia and Britannica give Taipei, other sources give Tainan); the three pillars are the same for both" },
+      "expect": { "year": "癸卯", "month": "甲寅", "day": "辛卯", "hour": null },
+      "keyword": "Fire Meets His Metal",
+      "metaDescription": "Jensen Huang's Korean Saju (BaZi, Four Pillars) birth chart: a Yin Metal Day Master sitting on the Rabbit with four Wood characters — his wealth — and a 2026 Fire year whose Yang Fire is his Direct Officer and combines with his Day Master, as Nvidia cuts his salary to $1.",
+      "lede": "Jensen Huang is a <b>Yin Metal</b> Day Master, the jewel, sitting on <b>卯 Rabbit</b>, born in a <b>甲寅</b> month: Yang Wood over the Tiger. Four of his six visible characters are Wood — his wealth star.",
+      "highlight": ["day"],
+      "keyChars": ["辛"],
+      "section": {
+        "label": "Nvidia's $1 salary and the $189 million forfeit",
+        "date": "2026-12-09",
+        "eventPlace": { "lon": -121.95, "mer": -120, "dst": "us" },
+        "fact": "On <b>9 December 2026</b> Nvidia disclosed that CEO Jensen Huang had forfeited about <b>$189 million</b> in unvested stock when he resigned on 11 November over the company's code of conduct, and that on his return his base salary was cut to <b>$1</b>, with no cash incentive through fiscal 2028.",
+        "relationTitle": "丙 · the 2026 Fire year's Direct Officer combines with his Day Master",
+        "relation": "His day pillar is <b>辛卯</b>: Yin Metal over the <b>卯 Rabbit</b>. In <b>2026 ({eventYearGZ})</b> the year stem is 丙 Yang Fire: for a 辛 Metal Day Master that is the <b>Direct Officer</b> (正官) — rules and rank you accept: duty, reputation. 丙 combines with 辛 (丙辛合), the Officer bound to the Day Master. The {eventMonthGZ} month of December brought the disclosure: a code-of-conduct resignation, a twelve-hour House interview, a $1 salary and a $189 million stock forfeit."
+      },
+      "summary": [
+        "<b>Day Master Yin Metal (辛):</b> the jewel — refined, precise metal standing in a forest of Wood.",
+        "<b>Four of his six visible characters are Wood:</b> 甲 Direct Wealth on the month stem and two 卯 Indirect Wealth in the branches — money that moves: deals, risk, windfalls.",
+        "<b>2026 (丙午):</b> 丙 Yang Fire is his Direct Officer (正官) and combines with his Day Master (丙辛合); 午 is Seven Killings, the pressure star."
+      ]
+    },
     {
       "slug": "robert-downey-jr",
       "name": "Robert Downey Jr.",
