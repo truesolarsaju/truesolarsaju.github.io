@@ -1,0 +1,49 @@
+# 2026-12-22 Mobile CRO TOP 3 v2 — collapsed DST, navy `$9` anchor + unified `$1` CTA label, 1-line payoff title + watermark, orphan lines removed
+
+Follow-up to the Gemini 375×812 screenshot review (`8.6/10 → 9.5/10`) on top of `6682502`. Implementation commit: **`9c62bb6`** (`homepage: mobile CRO TOP 3 — collapse DST, unify $1 CTA label with navy $9 anchor, 1-line payoff title + watermark, trim orphan lines`), pushed to `main`; GitHub Pages build for `9c62bb6` is `built`.
+
+## 1. Changes made
+
+| Area | Change |
+|---|---|
+| **DST collapsed by default (P0)** | The full-width bordered `Daylight saving time was in effect` box (`.field.full` + `label.check`, 81px + 10px gap) is now wrapped in `<details class="dst-override" id="dstOverride">` whose one-line summary reads `DST auto-detected · Override DST?` (22px tall). Expanded, it shows the original `label.check` with `<input type="checkbox" id="dst">`, `#dstLabel`, `#dstHint` — **all ids and the auto-detect JS (`dstActive`, `dstPossible`, `syncAux` hint text, `change` listener) are untouched**. CSS overrides the global `details` / `details summary` rules for this block only. |
+| **Mobile fold diet** | At 375×812 `Check My 2027` moved from **y 752–804 → y 602–654** (−150px; bottom 654 sits inside a ~680px Instagram/TikTok in-app-browser fold with 26px to spare). Savings: DST collapse ≈ −61px, hero lede 3→2 lines −22px, plus tighter mobile (`≤639px`) rhythm: `--nav-h` 46→42, `.wrap` padding-top 14→8, `.hero` padding 2/12→0/6, eyebrow mb 8→6, h1 mb 9→7, `.lede` line-height 1.55→1.5, no-signup mt 5→4, `.card` padding 20/16→14/16/18, `.sec-head` mb 16→10 and h2 line-height 1.2, `.fields` gap 10→7, `.calc-actions` 10/10→6/7, `.calc-note` mb 11→7 + lh 1.35→1.3. Desktop (≥640px) spacing unchanged. |
+| **`$9` strikethrough contrast + CTA copy unify (P0)** | Split the shared rule into `.prod .pp s` (unchanged) and `.btn s{font-size:.72em;color:rgba(11,19,36,.55);text-decoration-thickness:1px;opacity:1;margin-right:3px}` (was `var(--muted-2)` at `.9` opacity). Both gold `$1` buttons — `#secPayoff .po-cta` and the `#secCta` primary — now read **`Unlock My 2027 Report · <s>$9</s> $1`** with a matching `aria-label="Unlock My 2027 Report, was $9, now $1 with launch code FIRST10, 8 to 10 page PDF"`. `href` (FIRST10 path, UTMs), `data-gc` (`cta_click_mini_1_payoff` / `cta_click_mini_9`), `target`, `rel` and prefill are unchanged. |
+| **Payoff card title + watermark** | `2027 Pressure-or-Payoff Card` → **`2027 Pressure-or-Payoff`** (1 line at 375px: 238px wide, 25px line-height; still 1 line at 1440). Added `<p class="po-mark" aria-hidden="true">truesolarsaju.github.io</p>` at the bottom inside `#secPayoff` (Bodoni Moda 11px, letter-spacing .12em, opacity .5, 19px above the card's bottom edge). |
+| **Hero lede orphan** | `Same year, totally different fallout. Enter your birthday and city for your solar-adjusted Korean Saju.` (3 lines, `Saju.` alone) → `Same year, totally different fallout. Enter your birthday and city for your solar-adjusted Saju.` — 2 lines, 7/7 words at both 375px and 1440px. |
+| **CTA trust line orphan** | → `Solar-adjusted to your birth city—zero generic horoscopes. 8–10-page personalized PDF, $1 for our first 10 readers (normally $9, ends Dec 31).` — 3 lines [6, 7, 8] (was 4 lines [6, 7, 9, 1], ending `31).`). The `code FIRST10` mention is still in the `.tiny` line right under the button. |
+| **Docs** | `CLAUDE.md` "Homepage conversion TOP 3 (2026-12-22)" bullet updated (lede, collapsed DST, 1-line title + `.po-mark`, trust-line copy, unified gold-button label + `.btn s` colour, mobile fold figure). |
+
+Not touched: CORE block, MATCH block, 1,870-city/244-country dataset, `/charts/`, `/wealth-test/`, Gumroad prefill JS, existing `data-gc` event names.
+
+## 2. Checks run
+
+- **Repo tests** (after final edit): `node tools/check-core.js` → **OK** (CORE sha256 `75e6cb6c…4907` byte-identical in both pages; 5,164/5,164 charts identical; 1,870 cities · 244 countries · 311 IANA timezones; 21 IANA DST spot-checks; wealthRead deterministic); `node tools/test-match.js` → **OK** (14/14 pool in sync, deterministic 500 calls, population spread); `python3 tools/verify-charts.py` → **OK** (14 charts × sxtwl + lunar_python, 0 mismatches).
+- **Inline JS syntax**: 8 JS script blocks via `new Function` → 0 failures; JSON-LD parses.
+- **Live Playwright suite** (`/workspace/work/cro-v2/verify.py` against `https://truesolarsaju.github.io/`, Chromium, 375×812 DPR 2 touch + 1440×900 + overflow spot-check at 320/360/390/414) → **71 passed, 0 failed**, 0 console/page errors, 0 horizontal overflow (initial, results, all widths):
+  - DST closed at load (`open=false`, `label.check` `checkVisibility()=false`, collapsed row 22px, summary `DST auto-detected · Override DST?`); click summary → opens the 79px checkbox panel (`#dst` visible); click again → closed.
+  - Auto-detect preserved: `1992-07-05 10:30 New York` → `#dst.checked=true`, hint `Auto-detected from New York's DST rule — untick if your birth record says otherwise.`, breakdown `DST −60′`, True solar `09:34`; manual untick inside the panel → `DST —`, True solar `10:34` (checked stays false); re-tick works.
+  - `Check My 2027` at 375×812: box `y=602 h=52` → **bottom 654** (in-app 680px fold check passes, ≤660 comfort check passes).
+  - `1992-01-05 10:30 South Korea → Seoul` → calculate → `#secPayoff` visible: title `2027 Pressure-or-Payoff`, 1 visual line (`h=25`, lh 25.2); `.po-mark` text `truesolarsaju.github.io`, visible, inside `#secPayoff`, 19px above card bottom, 12px below `.po-fine`; PAYOFF stamp `PRESSURE TEST` / Jensen Huang / blurred teaser unchanged.
+  - Both gold buttons: text `Unlock My 2027 Report · $9 $1`, markup `Unlock My 2027 Report · <s>$9</s> $1`, computed `<s>` colour `rgba(11, 19, 36, 0.55)` opacity `1` (10.08px on the 14px payoff button, 10.44px on the 14.5px CTA), `data-gc` kept, path `/l/2027-saju-mini/FIRST10`, `utm_medium` `payoff_card` / `cta`, `utm_campaign=first10`, prefilled `Birth Date …=1992-01-05`, `Birth Time …=10:30`, `Birth City & Country …=Seoul, South Korea`; identical synced aria-label.
+  - Hero lede 2 lines [7, 7]; `.cta-trust` 3 lines [6, 7, 8], last line `first 10 readers (normally $9, ends Dec 31).`, contains `8–10-page`.
+  - Desktop 1440×900: launch strip + nav links + `$1` nav CTA still visible, lede 2 lines, title 1 line, `.po-cta` label/colour same, overflow 0, 0 console errors.
+- **Live deploy**: `https://truesolarsaju.github.io/` HTTP 200; `gh api …/pages/builds/latest` → `built` for commit `9c62bb6c35b333f0099774ff7a2c1d6268ff36fb`; live HTML contains `dstOverride` / `Unlock My 2027 Report`.
+- **Screenshots (live site, `/workspace/downloads/saju-cro-v2/`)** — visually inspected with `read_file`:
+  1. `01-hero-375.png` (375×812 @2×, 750×1624) — hero 2-line lede, collapsed DST line, `Check My 2027` fully in first screen.
+  2. `01b-hero-dst-open-375.png` — DST panel opened (original checkbox box + hint).
+  3. `02-payoff-375.png` (375×812 @2×) — payoff card top: 1-line title, stamp, bars, celebrity line.
+  4. `02b-payoff-full-375.png` (678×1796 full-card element capture, sticky bars hidden for review) — whole card incl. gold button, fine print, `truesolarsaju.github.io` watermark.
+  5. `02c-payoff-cta-375.png` (375×812 @2×) — payoff card bottom: teaser, `Unlock My 2027 Report · $9 $1`, watermark.
+  6. `03-cta-375.png` (375×812 @2×) — PDF preview + 3-line trust copy + `Unlock My 2027 Report · $9 $1`.
+  7. `04-desktop-1440.png` — desktop first screen unchanged.
+
+## 3. Mismatches / Open questions / Improvements
+
+- **The brief's exact hero lede example still had an orphan**: `Enter your birthday and city for your solar-adjusted Saju.` measured 2 lines [8, 1] (`Saju.` alone on line 2) at 375px. Shipped `Same year, totally different fallout. Enter your birthday and city for your solar-adjusted Saju.` (the hook is kept, only `Korean` dropped) → [7, 7] at 375 and 1440. CLAUDE.md updated to this text.
+- **Trust line keeps `8–10-page personalized PDF`** instead of the brief's `8–10p` so the canonical `8–10-page` range rule and the rest of the page stay consistent; rest of the line is the brief's wording (`zero generic horoscopes`, `normally $9, ends Dec 31`). `code FIRST10 applied` remains in the `.tiny` line under the button.
+- **`.btn s` applies to all gold `.btn` buttons with `<s>`** — the two named buttons plus the match-card `2027 Mini Report · $9 $1` and the First-Month teaser `See My Whole 2027 · Mini Report $9 $1` — kept consistent (same contrast problem on gold); `.prod .pp s` discount tiles are unchanged.
+- **`<s>` size bumped `.62em → .72em`** (brief named only the colour). At `.62em` the navy `$9` on gold measured 8.7–9px and stayed hard to read; now ~10px while `$1` still dominates.
+- **Fold margin needed more than the DST collapse**: DST collapse alone put the button bottom at ~743, the 2-line lede at ~721; the mobile spacing tightening above was needed to reach 654 so the button is comfortably inside a ~680px in-app viewport. Opened via `Override DST?`, the checkbox panel adds ~79px and pushes the button below the fold until collapsed again — intended (the user chose to open it).
+- **DST summary is static** (`DST auto-detected · Override DST?`); the per-city state (`Auto-detected from New York's DST rule…` / `Pick your birthplace first…`) still appears only inside the opened panel, from the untouched `syncAux` hint. If wanted later, the summary could reflect on/off state, but that would mean editing the auto-detect JS the brief asked to leave 100% intact.
+- **`02b-payoff-full-375.png` is 678px wide** (full card element, page side margins excluded) and taller than a viewport by design; the three named `375×812` deliverables (`01`, `02`, `03`) are 375×812 viewport shots at 2× (750×1624), matching the previous `/workspace/downloads/saju-conversion-top3/` set.
