@@ -1,7 +1,34 @@
 {
   "_readme": "Source data for /charts/. Build with `node tools/build-charts.js` (add --og to redraw the share images), then check with `python3 tools/verify-charts.py`. Pillars are NOT typed by hand for the page: the build computes them with the calculator's CORE engine from index.html and stops if they differ from `expect`. Birth data here is the public record of public figures only.",
-  "published": "2026-12-21",
+  "published": "2026-12-22",
   "people": [
+    {
+      "slug": "donald-trump",
+      "name": "Donald Trump",
+      "episode": "ep14",
+      "type": "event",
+      "birth": { "date": "1946-06-14", "time": "10:54", "place": "Jamaica Hospital, Queens, New York City, USA", "lon": -73.8164, "mer": -75, "dst": "us",
+                 "source": "hospital birth record (time 10:54 a.m.); Astro-Databank Rodden rating AA; clock 10:54 EDT, true solar time 09:59, the same Snake hour 己巳" },
+      "expect": { "year": "丙戌", "month": "甲午", "day": "己未", "hour": "己巳" },
+      "keyword": "Fire Backs Him",
+      "metaDescription": "Donald Trump's Korean Saju (BaZi, Four Pillars) birth chart: a Yin Earth Day Master sitting on the Goat, and a 2026 Fire year whose Yang Fire is his Direct Resource — the backing that vouches for you — as he says he made the deal to bring Jensen Huang back to Nvidia.",
+      "lede": "Donald Trump is a <b>Yin Earth</b> Day Master, the garden soil, sitting on <b>未 Goat</b>, born in a <b>甲午</b> month: Yang Wood over the Horse. Born 14 June 1946 at 10:54 a.m. EDT in Jamaica Hospital, Queens, New York, his hour pillar is <b>己巳</b> (true solar time 09:59, the same Snake hour).",
+      "highlight": ["day"],
+      "keyChars": ["丙", "己"],
+      "section": {
+        "label": "Nvidia reinstates Jensen Huang — 'I made the deal'",
+        "date": "2026-11-23",
+        "eventPlace": { "lon": -73.8164, "mer": -75, "dst": "us" },
+        "fact": "On <b>23 November 2026</b> Nvidia's board reinstated Jensen Huang as CEO twelve days after he resigned; President Trump told CNBC, <i>\"I made the deal\"</i>, and Nvidia closed up <b>31%</b> that day. In December he said, <i>\"the board did it. I didn't do it,\"</i> and Nvidia's answer to the Senate did not name him.",
+        "relationTitle": "丙 · the 2026 Fire year's Direct Resource — the backing that vouches for you",
+        "relation": "His day pillar is <b>己未</b>: Yin Earth over the <b>未 Goat</b>. In <b>2026 ({eventYearGZ})</b> the year stem is 丙 Yang Fire. Fire produces Earth, and 丙 is Yang where 己 is Yin, so 丙 is his <b>Direct Resource</b> (正印): support you are given — teachers, backing, credentials. The {eventMonthGZ} month of November brought the board reversal: Huang was back twelve days after he resigned, the stock jumped 31%, and the President called himself the one who <i>\"gave them assurance.\"</i> By December, a Senate letter followed — and Nvidia's answer did not name him."
+      },
+      "summary": [
+        "<b>Day Master Yin Earth (己):</b> the garden soil — what feeds and grows things, and holds them close.",
+        "<b>Key star:</b> Direct Resource (丙 · 正印) — support you are given: teachers, backing, credentials. Three Fire characters (丙, 午, 巳) feed his Earth.",
+        "<b>2026 (丙午):</b> the year stem 丙 Yang Fire is his Direct Resource, and the year branch 午 repeats his birth-month Horse."
+      ]
+    },
     {
       "slug": "jensen-huang",
       "name": "Jensen Huang",
