@@ -1,7 +1,34 @@
 {
   "_readme": "Source data for /charts/. Build with `node tools/build-charts.js` (add --og to redraw the share images), then check with `python3 tools/verify-charts.py`. Pillars are NOT typed by hand for the page: the build computes them with the calculator's CORE engine from index.html and stops if they differ from `expect`. Birth data here is the public record of public figures only.",
-  "published": "2026-12-22",
+  "published": "2026-12-23",
   "people": [
+    {
+      "slug": "lisa",
+      "name": "Lisa",
+      "episode": "ep15",
+      "type": "event",
+      "birth": { "date": "1997-03-27", "time": null, "place": "Buriram, Thailand (Satuek district, Buriram province)", "lon": 103.1029, "mer": 105, "dst": "none",
+                 "source": "publicly reported birth date (Wikipedia 'Lisa (rapper)', biography.com, Wikidata); no published birth time, so the hour pillar is shown as ?. True Solar Time runs 7.6 min behind clock time; the three pillars do not depend on the hour." },
+      "expect": { "year": "丁丑", "month": "癸卯", "day": "戊辰", "hour": null },
+      "keyword": "Why She Lights Up",
+      "metaDescription": "Lisa (BLACKPINK)'s Korean Saju (BaZi, Four Pillars) birth chart: a Yang Earth Day Master, the Mountain, with Fire in her year pillar, and a 2026 Fire year whose Yang Fire is the knowledge you find alone — as SBS airs her Christmas Day episode.",
+      "lede": "Lisa is a <b>Yang Earth</b> Day Master, the Mountain, sitting on <b>辰 Dragon</b>, born in a <b>癸卯</b> month: Yin Water over the Rabbit. Her year pillar opens with Fire, <b>丁丑</b>. Born 27 March 1997 in Buriram, Thailand; her birth time is not public, so the chart shows three pillars and the hour as <b>?</b>.",
+      "highlight": ["day"],
+      "keyChars": ["戊", "丙"],
+      "section": {
+        "label": "SBS Christmas Day episode — playful offstage, commanding onstage",
+        "date": "2026-12-25",
+        "eventPlace": { "lon": 126.978, "mer": 135, "dst": "none" },
+        "fact": "On <b>25 December 2026</b> SBS airs the Christmas Day episode of \"My Genie Secretary\" (<i>무엇이든 해줄지니 - 비서진</i>, episode 16) with BLACKPINK's Lisa. The teaser (released 18–21 December 2026) shows her playful off camera and her instant transformation once she takes the stage in Las Vegas, where she held her <b>VIVA LA LISA</b> residency in November 2026 — the first K-pop artist with a Las Vegas residency.",
+        "relationTitle": "丙 · the 2026 Fire year's Indirect Resource — the knowledge you find alone",
+        "relation": "Her day pillar is <b>戊辰</b>: Yang Earth over the <b>辰 Dragon</b> — the Mountain. In <b>2026 ({eventYearGZ})</b> the year stem is 丙 Yang Fire. Fire produces Earth, and 丙 is Yang where 戊 is Yang, so 丙 is her <b>Indirect Resource</b> (偏印): knowledge you find alone — odd skills, private study. Her year pillar already opens with Fire (丁, Direct Resource), so a Fire year lands on a chart that already carries the spark. The {eventMonthGZ} month of December brings the SBS Christmas episode: off camera she is cracking jokes, onstage the room freezes."
+      },
+      "summary": [
+        "<b>Day Master Yang Earth (戊):</b> the Mountain — steady, heavy, slow to move and hard to miss when it lights up.",
+        "<b>Year pillar 丁丑 opens with Fire:</b> 丁 Yin Fire is her Direct Resource (正印) — support you are given: teachers, backing, credentials.",
+        "<b>2026 (丙午):</b> the year stem 丙 Yang Fire is her Indirect Resource (偏印) — knowledge you find alone: odd skills, private study."
+      ]
+    },
     {
       "slug": "donald-trump",
       "name": "Donald Trump",
