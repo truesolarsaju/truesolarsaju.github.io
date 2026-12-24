@@ -1,7 +1,34 @@
 {
   "_readme": "Source data for /charts/. Build with `node tools/build-charts.js` (add --og to redraw the share images), then check with `python3 tools/verify-charts.py`. Pillars are NOT typed by hand for the page: the build computes them with the calculator's CORE engine from index.html and stops if they differ from `expect`. Birth data here is the public record of public figures only.",
-  "published": "2026-12-23",
+  "published": "2026-12-24",
   "people": [
+    {
+      "slug": "v",
+      "name": "V",
+      "episode": "ep16",
+      "type": "event",
+      "birth": { "date": "1995-12-30", "time": null, "place": "Seo District (Bisan-dong), Daegu, South Korea", "lon": 128.6014, "mer": 135, "dst": "none",
+                 "source": "publicly reported birth date (Wikipedia 'V (singer)': born Kim Tae-hyung, December 30, 1995, in the Seo District of Daegu; Korean Wikipedia: 대구광역시 서구 비산동; Wikidata Q18388296); no published birth time, so the hour pillar is shown as ?. True Solar Time runs 25.6 min behind clock time; the three pillars do not depend on the hour (they hold for TST 00:00–22:59)." },
+      "expect": { "year": "乙亥", "month": "戊子", "day": "乙未", "hour": null },
+      "keyword": "Why V Went Full Santa",
+      "metaDescription": "V (BTS)'s Korean Saju (BaZi, Four Pillars) birth chart: a Yin Wood Day Master, the vine, sitting on the Goat, with Fire hidden under its day branch, and a 2026 Fire year whose Yang Fire is what you say out loud against the rules — as V turns 31 on December 30.",
+      "lede": "V is a <b>Yin Wood</b> Day Master, the vine, sitting on <b>未 Goat</b>, born in a <b>戊子</b> month: Yang Earth over the Rat. His year pillar is <b>乙亥</b>. Born 30 December 1995 in Daegu, South Korea; his birth time is not public, so the chart shows three pillars and the hour as <b>?</b>.",
+      "highlight": ["day"],
+      "keyChars": ["乙", "丙"],
+      "section": {
+        "label": "Santa V at the Singapore finale — sharp talent against the rules",
+        "date": "2026-12-22",
+        "eventPlace": { "lon": 103.8198, "mer": 120, "dst": "none" },
+        "fact": "On <b>22 December 2026</b>, BTS closed its four-night Singapore run of the <b>ARIRANG</b> world tour at National Stadium. At the finale V came out in a full Santa suit, <b>rode bandmates Jin and Jungkook as his reindeer</b>, then took the suit off and gave it to a fan. He turns 31 on <b>30 December 2026</b>, the day after the tour's Jakarta finale (29 December).",
+        "relationTitle": "丙 · the 2026 Fire year's Hurting Officer — what you say out loud against the rules",
+        "relation": "His day pillar is <b>乙未</b>: Yin Wood over the <b>未 Goat</b> — the vine. In <b>2026 ({eventYearGZ})</b> the year stem is 丙 Yang Fire. Wood produces Fire, and 丙 is Yang where 乙 is Yin, so 丙 is his <b>Hurting Officer</b> (傷官): what you say out loud against the rules — sharp talent, little deference. Fire was already hiding in his day branch (丁 inside 未), and in the {eventMonthGZ} month of December, at the tour's Singapore finale, he turned up as Santa and handed his suit to a fan."
+      },
+      "summary": [
+        "<b>Day Master Yin Wood (乙):</b> the vine — flexible, persistent, always climbing, with Fire already hidden under its day branch 未 (丁, Eating God).",
+        "<b>Month pillar 戊子:</b> Yang Earth over the Rat — Direct Wealth (正財) above 癸, an Indirect Resource (偏印): knowledge you find alone: odd skills, private study.",
+        "<b>2026 (丙午):</b> the year stem 丙 Yang Fire is his Hurting Officer (傷官) — what you say out loud against the rules: sharp talent, little deference."
+      ]
+    },
     {
       "slug": "lisa",
       "name": "Lisa",
