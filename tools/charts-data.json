@@ -1,7 +1,34 @@
 {
   "_readme": "Source data for /charts/. Build with `node tools/build-charts.js` (add --og to redraw the share images), then check with `python3 tools/verify-charts.py`. Pillars are NOT typed by hand for the page: the build computes them with the calculator's CORE engine from index.html and stops if they differ from `expect`. Birth data here is the public record of public figures only.",
-  "published": "2026-12-24",
+  "published": "2026-12-25",
   "people": [
+    {
+      "slug": "jimin",
+      "name": "Jimin",
+      "episode": "ep17",
+      "type": "event",
+      "birth": { "date": "1995-10-13", "time": null, "place": "Geumjeong District (Hoedong-dong), Busan, South Korea", "lon": 129.0756, "mer": 135, "dst": "none",
+                 "source": "publicly reported birth date (Wikipedia 'Jimin': born Park Ji-min, October 13, 1995, in Geumjeong District, Busan; Korean Wikipedia: 부산광역시 금정구 회동동; BIGHIT MUSIC profile: 13th October 1995, Busan); no published birth time, so the hour pillar is shown as ?. True Solar Time runs 23.7 min behind clock time; the three pillars do not depend on the hour (they hold for TST 00:00-22:59)." },
+      "expect": { "year": "乙亥", "month": "丙戌", "day": "丁丑", "hour": null },
+      "keyword": "Why Jimin Shares the Pot",
+      "metaDescription": "Jimin (BTS)'s Korean Saju (BaZi, Four Pillars) birth chart: a Yin Fire Day Master, the candle, sitting on the Ox, with Rob Wealth already on his month stem, and a 2026 Fire year whose Yang Fire is his Rob Wealth — equals who share your pot — as 'Like Crazy' passes 1.5 billion Spotify streams.",
+      "lede": "Jimin is a <b>Yin Fire</b> Day Master, the candle, sitting on <b>丑 Ox</b>, born in a <b>丙戌</b> month: Yang Fire over the Dog. His year pillar is <b>乙亥</b>. Born 13 October 1995 in Busan, South Korea; his birth time is not public, so the chart shows three pillars and the hour as <b>?</b>.",
+      "highlight": ["day"],
+      "keyChars": ["丁", "丙"],
+      "section": {
+        "label": "1.5 billion Spotify streams — Rob Wealth, the equals who share your pot",
+        "date": "2026-12-23",
+        "eventPlace": { "lon": 126.978, "mer": 135, "dst": "none" },
+        "fact": "On <b>23 December 2026</b>, Big Hit Music announced that Jimin's solo song <b>“Like Crazy”</b>, the title track of his debut solo EP <i>FACE</i> (March 2023), had passed <b>1.5 billion Spotify streams</b> — his second solo song to reach the mark, after <b>“Who”</b> (2024). It was the first song by a K-pop solo artist to debut at No. 1 on the Billboard Hot 100 (8 April 2023). BTS closed its four-night <b>ARIRANG</b> run at Singapore's National Stadium on 22 December and plays Jakarta's Gelora Bung Karno Main Stadium on 26, 27 and 29 December.",
+        "relationTitle": "丙 · the 2026 Fire year's Rob Wealth — the equals who share your pot",
+        "relation": "His day pillar is <b>丁丑</b>: Yin Fire over the <b>丑 Ox</b> — the candle. In <b>2026 ({eventYearGZ})</b> the year stem is 丙 Yang Fire. Same element as his 丁 Day Master, opposite polarity (丙 Yang, 丁 Yin), so 丙 is his <b>Rob Wealth</b> (劫財): equals who share your pot: partners who also compete. That 丙 is already standing on his month stem (month pillar 丙戌), so a Rob Wealth year lands on a chart that already carries the star. In the {eventMonthGZ} month of December, BTS shared a stadium stage with six bandmates, and “Like Crazy” crossed 1.5 billion streams on Spotify."
+      },
+      "summary": [
+        "<b>Day Master Yin Fire (丁):</b> a candle — focused heat that lasts, rather than a blaze — sitting on the 丑 Ox (己 Eating God 食神, 癸 Seven Killings 七殺, 辛 Indirect Wealth 偏財).",
+        "<b>Month pillar 丙戌:</b> Yang Fire over the Dog — Rob Wealth (劫財) above 戊, a Hurting Officer (傷官): the pillar of career already carries the peer star.",
+        "<b>2026 (丙午):</b> the year stem 丙 Yang Fire is his Rob Wealth (劫財) — equals who share your pot: partners who also compete — and the year branch 午 hides 丁 (Friend 比肩)."
+      ]
+    },
     {
       "slug": "v",
       "name": "V",
