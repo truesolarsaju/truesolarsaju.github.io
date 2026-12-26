@@ -1,7 +1,34 @@
 {
   "_readme": "Source data for /charts/. Build with `node tools/build-charts.js` (add --og to redraw the share images), then check with `python3 tools/verify-charts.py`. Pillars are NOT typed by hand for the page: the build computes them with the calculator's CORE engine from index.html and stops if they differ from `expect`. Birth data here is the public record of public figures only.",
-  "published": "2026-12-25",
+  "published": "2026-12-26",
   "people": [
+    {
+      "slug": "jake-paul",
+      "name": "Jake Paul",
+      "episode": "ep18",
+      "type": "event",
+      "birth": { "date": "1997-01-17", "time": "12:49", "place": "Cleveland, Ohio, USA", "lon": -81.69, "mer": -75, "dst": "us",
+                 "source": "Astro-Databank Rodden rating AA (birth record time 12:49 p.m.); clock 12:49 EST, true solar time 12:22, the same Horse hour 庚午" },
+      "expect": { "year": "丙子", "month": "辛丑", "day": "己未", "hour": "庚午" },
+      "keyword": "Why December Knocks Him Out",
+      "metaDescription": "Jake Paul's Korean Saju (BaZi, Four Pillars) birth chart: a Yin Earth Day Master sitting on the Goat, born in a Fire Rat year — and a 2026 Fire Horse year whose Horse clashes his Rat head-on, as Cédric Doumbé knocks him out in December.",
+      "lede": "Jake Paul is a <b>Yin Earth</b> Day Master, the garden soil, sitting on <b>未 Goat</b>, born in a <b>辛丑</b> month: Yin Metal over the Ox. Born 17 January 1997 at 12:49 p.m. EST in Cleveland, Ohio, his hour pillar is <b>庚午</b> (true solar time 12:22, the same Horse hour). His birth-year pillar is <b>丙子</b>: the Fire Rat.",
+      "highlight": ["day"],
+      "keyChars": ["己", "子", "午"],
+      "section": {
+        "label": "Knocked out in Dubai — the Fire Horse clashes his Fire Rat",
+        "date": "2026-12-24",
+        "eventPlace": { "lon": 55.2744, "mer": 60, "dst": "none" },
+        "fact": "On <b>24 December 2026</b> (early 25 December in Dubai), Cédric Doumbé knocked Jake Paul out cold with a left hook in the sixth round (2:59) at Coca-Cola Arena, Dubai. One year earlier, on <b>19 December 2025</b>, Anthony Joshua broke Paul's jaw in two places in a sixth-round knockout in Miami. Both opponents were two-time world champions.",
+        "relationTitle": "子 · 午 — the 2026 Fire Horse year's clash with his birth-year Fire Rat",
+        "relation": "His day pillar is <b>己未</b>: Yin Earth over the <b>未 Goat</b>. His birth-year pillar is <b>丙子</b> (Yang Fire over the Rat — born before 立春, so not the Ox of the 1997 calendar year). In <b>2026 ({eventYearGZ})</b> the year branch 午 clashes his birth-year branch 子 head-on (<b>子午冲</b>): the Fire Horse runs into the Fire Rat. December is the 子 month — 大雪 to 小寒 — so his birth-year sign returns every December: December 2026 is the {eventMonthGZ} month and December 2025 was a 戊子 month. On 24 December 2026 Doumbé stopped him in the sixth round, and a year earlier, on 19 December 2025, Anthony Joshua broke his jaw."
+      },
+      "summary": [
+        "<b>Day Master Yin Earth (己):</b> the garden soil — what feeds and grows things, and holds them close — sitting on the 未 Goat (乙 Seven Killings 七殺, 丁 Indirect Resource 偏印, 己 Friend 比肩).",
+        "<b>Birth-year pillar 丙子:</b> Yang Fire over the Rat, before 立春 1997 — so his Saju year is the Fire Rat, not the Ox of the 1997 calendar year; his hour pillar is 庚午 (Yang Metal over the Horse).",
+        "<b>2026 (丙午):</b> the year branch 午 clashes his birth-year branch 子 head-on (子午冲) — and December is the 子 month, the sign of his birth year, returning every year."
+      ]
+    },
     {
       "slug": "jimin",
       "name": "Jimin",
