@@ -1,7 +1,34 @@
 {
   "_readme": "Source data for /charts/. Build with `node tools/build-charts.js` (add --og to redraw the share images), then check with `python3 tools/verify-charts.py`. Pillars are NOT typed by hand for the page: the build computes them with the calculator's CORE engine from index.html and stops if they differ from `expect`. Birth data here is the public record of public figures only.",
-  "published": "2026-12-26",
+  "published": "2026-12-27",
   "people": [
+    {
+      "slug": "lebron-james",
+      "name": "LeBron James",
+      "episode": "ep19",
+      "type": "event",
+      "birth": { "date": "1984-12-30", "time": "16:04", "place": "Akron, Ohio, USA", "lon": -81.5004, "mer": -75, "dst": "us",
+                 "source": "Astro-Databank Rodden rating AA: 4:04 p.m. EST from a copy of the birth certificate; clock 16:04 EST, true solar time 15:38, the Monkey hour 庚申 (his own 2026 interview said 4:39 p.m. - true solar 16:13, same 申 hour 庚申)" },
+      "expect": { "year": "甲子", "month": "丙子", "day": "戊戌", "hour": "庚申" },
+      "keyword": "The Monkey in His Children Seat",
+      "metaDescription": "LeBron James's Korean Saju (BaZi, Four Pillars) birth chart: a Yang Earth Day Master, the mountain, sitting on the Dog, with a Monkey 申 in his hour pillar, the children seat. His first son Bronny was born in 2004, the Monkey year 甲申; on 25 December 2026 they became the first father and son to play against each other in the NBA.",
+      "lede": "LeBron James is a <b>Yang Earth</b> Day Master, the mountain, sitting on <b>戌 Dog</b>, born in a <b>丙子</b> month: Yang Fire over the Rat. Born 30 December 1984 at 4:04 p.m. EST in Akron, Ohio, his hour pillar is <b>庚申</b> (true solar time 15:38, the same Monkey hour if you take the 4:39 p.m. he once said): Yang Metal over the Monkey. His birth-year pillar is <b>甲子</b>, the Wood Rat.",
+      "highlight": ["hour"],
+      "keyChars": ["申", "庚", "戊"],
+      "section": {
+        "label": "Father vs son on Christmas — the Monkey in his children seat",
+        "date": "2026-12-25",
+        "eventPlace": { "lon": -118.2437, "mer": -120, "dst": "us" },
+        "fact": "On <b>25 December 2026</b> at Crypto.com Arena in Los Angeles, the Philadelphia 76ers beat the Los Angeles Lakers 126-104. LeBron James (24 points, 12 rebounds, 6 assists, in his first game back in Los Angeles since leaving the Lakers in July) and his son Bronny James shared the floor in the fourth quarter and became the first father and son to play against each other in an NBA game. Bronny, 22, forced his father to miss a fadeaway jumper. Two years earlier, on 22 October 2024, the same two had become the first father and son to play together in the NBA.",
+        "relationTitle": "申 · 申 — the Monkey in his hour pillar is his son's birth-year sign",
+        "relation": "His day pillar is <b>戊戌</b>: Yang Earth, the mountain, over the <b>戌 Dog</b>. His hour pillar is <b>庚申</b> — the children seat (時柱 = 子女宮): Yang Metal 庚, the Eating God (<b>食神</b>), \"what you make and enjoy making\", over the Monkey 申. In <b>2004 ({eventYearGZ})</b>, the Monkey year 甲申, his first son Bronny was born — the same Monkey branch that sits in his hour pillar (and Bronny's own day pillar is 戊午: the same Yang Earth Day Master). On 25 December 2026, in the {eventMonthGZ} month, father and son met as opponents for the first time in NBA history."
+      },
+      "summary": [
+        "<b>Day Master Yang Earth (戊):</b> the mountain — slow to move, impossible to rush, the reference point other people navigate by — sitting on the 戌 Dog (戊 Friend 比肩, 辛 Hurting Officer 傷官, 丁 Direct Resource 正印).",
+        "<b>Hour pillar 庚申 — the children seat:</b> Yang Metal 庚 is the Eating God (食神), \"what you make and enjoy making: craft, taste, steady expression\", over the Monkey 申. His first son Bronny James was born 6 October 2004, the Monkey year 甲申 — the same branch as his hour pillar, with the same Yang Earth Day Master 戊.",
+        "<b>25 December 2026 (丙午 · 庚子):</b> the Philadelphia 76ers beat the Los Angeles Lakers 126-104, and LeBron and Bronny became the first father and son to play against each other in an NBA game; the son forced his father's fadeaway to miss."
+      ]
+    },
     {
       "slug": "jake-paul",
       "name": "Jake Paul",
