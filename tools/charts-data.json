@@ -1,7 +1,34 @@
 {
   "_readme": "Source data for /charts/. Build with `node tools/build-charts.js` (add --og to redraw the share images), then check with `python3 tools/verify-charts.py`. Pillars are NOT typed by hand for the page: the build computes them with the calculator's CORE engine from index.html and stops if they differ from `expect`. Birth data here is the public record of public figures only.",
-  "published": "2026-12-27",
+  "published": "2026-12-28",
   "people": [
+    {
+      "slug": "hoshi",
+      "name": "Hoshi (SEVENTEEN)",
+      "episode": "ep20",
+      "type": "event",
+      "birth": { "date": "1996-06-15", "time": null, "place": "Namyangju, Gyeonggi-do, South Korea", "lon": 127.2165, "mer": 135, "dst": "none",
+                 "source": "publicly reported birth date (Wikipedia 'Hoshi (South Korean singer)': born Kwon Soon-young, June 15, 1996, Namyangju; Korean Wikipedia: 경기도 남양주시; Wikidata Q21825470); no published birth time, so the hour pillar is shown as ?. True Solar Time runs 31.1 min behind clock time; the three pillars do not depend on the hour (they hold for TST 00:00-22:59)." },
+      "expect": { "year": "丙子", "month": "甲午", "day": "癸未", "hour": null },
+      "keyword": "The Tiger With No Tiger",
+      "metaDescription": "Hoshi (SEVENTEEN)'s Korean Saju (BaZi, Four Pillars) birth chart: a Yin Water Day Master, the rain, born in a 甲午 month — Yang Wood over the Horse, the peak of fire. His birth-year pillar is 丙子, the Fire Rat; there is no Tiger among his three visible branches, and 2026 is a Fire Horse year whose Horse doubles his month pillar (午午自刑).",
+      "lede": "Hoshi is a <b>Yin Water</b> Day Master, the rain, sitting on <b>未 Goat</b>, born in a <b>甲午</b> month: Yang Wood over the Horse, the peak of the fire month. Born 15 June 1996 in Namyangju, South Korea; his birth time is not public, so the chart shows three pillars and the hour as <b>?</b>. His birth-year pillar is <b>丙子</b>, the Fire Rat — and among his three visible branches (子 · 午 · 未) there is no Tiger.",
+      "highlight": ["month"],
+      "keyChars": ["午", "甲", "癸"],
+      "section": {
+        "label": "A Tiger on stage, no Tiger in the chart — the 2026 Fire Horse doubles his month pillar",
+        "date": "2026-12-25",
+        "eventPlace": { "lon": 126.978, "mer": 135, "dst": "none" },
+        "fact": "Hoshi's stage name means \"tiger's gaze\", and his 2021 song <b>Tiger Power</b> answers the fans who called him a hamster. He was born on <b>15 June 1996</b> in Namyangju, South Korea, in the 甲午 month — the month of the year's peak fire. In <b>September 2026</b>, while serving in the Army and rehearsing with the Army's performance team, he tore the anterior cruciate ligament in his right knee (announced 12 September, surgery on 18 September), and on <b>30 November 2026</b> he was medically discharged, three and a half months before his original discharge date. On <b>25 December 2026</b> he released the single 'TTEOKBOKKI', recorded in August 2025 before he enlisted.",
+        "relationTitle": "午 · 午 — the 2026 Fire Horse is the same Horse as his month pillar 甲午",
+        "relation": "His month pillar is <b>甲午</b>: Yang Wood 甲 over the <b>午 Horse</b> — the month from 芒種 to 小暑, the peak of fire. Wood sits on that fire as its fuel (甲 is his <b>Hurting Officer</b> 傷官: what you perform against the rules). His visible branches are 子, 午 and 未: no 寅 Tiger. In <b>2026 ({eventYearGZ})</b> the year branch 午 lands on the very same 午 as his month pillar — <b>午午自刑</b>, the Horse's self-punishment, the same fire meeting itself. In the {eventMonthGZ} month of December 2026 he released 'TTEOKBOKKI', his first release after his medical discharge."
+      },
+      "summary": [
+        "<b>Day Master Yin Water (癸):</b> the rain — quiet water that falls gently and soaks into everything — sitting on the 未 Goat (己 Seven Killings 七殺, 丁 Indirect Wealth 偏財, 乙 Eating God 食神).",
+        "<b>Month pillar 甲午 — Wood on the Horse:</b> Yang Wood 甲 is the Hurting Officer (傷官) — what you perform against the rules — over the 午 Horse, the peak-of-fire month. Wood on fire: he is the fuel.",
+        "<b>2026 (丙午):</b> the year branch 午 matches his month branch 午 (午午自刑), and his three visible branches (子 · 午 · 未) carry no Tiger 寅 — his birth-year pillar is 丙子, the Fire Rat."
+      ]
+    },
     {
       "slug": "lebron-james",
       "name": "LeBron James",

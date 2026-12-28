@@ -113,20 +113,21 @@ printDist('random population sample (years 1900–2099, all hours, 43 cities, 25
 /* honest distribution sanity: no one absent, nobody overwhelming the pool.
    The 5,164-chart check-core grid is skewed by design (10 fixed dates × 6 fixed times), so a new
    chart that shares a Day Master and branches with an existing one can push it to 0% on the grid
-   alone (ep11: Anya Taylor-Joy and ATEEZ San are both 癸 Water with 卯 and 未). Representation is
-   therefore enforced on the 20,000-chart random population sample, and the grid check only asks
-   that nobody is absent from the pool's wins (Anya + San together hold the grid's 癸 Water share). */
+   alone (ep11: Anya Taylor-Joy and ATEEZ San are both 癸 Water with 卯 and 未; ep20: Hoshi is 癸 Water
+   too, 癸未 day). Representation is therefore enforced on the 20,000-chart random population
+   sample, and the grid check only asks that nobody is absent from the pool's wins (Hoshi + Anya +
+   San together hold the grid's 癸 Water share). */
 M.people.forEach((p, i) => {
   if (!(popDist[i] > 0)) fail('population sample: ' + p.slug + ' gets 0%');
   if (popDist[i] > 25) fail('population sample: ' + p.slug + ' gets ' + popDist[i].toFixed(1) + '% (>25%)');
 });
 const gridShare = {};
-['anya-taylor-joy', 'ateez-san'].forEach(sl => {
+['hoshi', 'anya-taylor-joy', 'ateez-san'].forEach(sl => {
   const i = M.people.findIndex(p => p.slug === sl);
   gridShare[sl] = gridDist[i];
 });
-if (!(gridShare['anya-taylor-joy'] + gridShare['ateez-san'] > 0.5))
-  fail('check-core grid: 癸 Water pair (anya-taylor-joy + ateez-san) gets ' + (gridShare['anya-taylor-joy'] + gridShare['ateez-san']).toFixed(1) + '% (<0.5%)');
+if (!(gridShare['hoshi'] + gridShare['anya-taylor-joy'] + gridShare['ateez-san'] > 0.5))
+  fail('check-core grid: 癸 Water group (hoshi + anya-taylor-joy + ateez-san) gets ' + (gridShare['hoshi'] + gridShare['anya-taylor-joy'] + gridShare['ateez-san']).toFixed(1) + '% (<0.5%)');
 M.people.forEach((p, i) => {
   if (!(gridDist[i] > 0)) {
     const twin = M.people.find((q, j) => j !== i && gridDist[j] > 0 && q.slug !== p.slug && popDist[i] > 0);
