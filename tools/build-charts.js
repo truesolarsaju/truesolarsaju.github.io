@@ -168,7 +168,7 @@ const CSS = `${FONT_CSS}
   }
   a{color:var(--gold-2)}
 
-  /* top announcement strip · Launch offer (ends Dec 31) — temporary */
+  /* top announcement strip · Launch offer (ends Jan 31) — temporary */
   .launch-strip{position:relative;z-index:2;display:block;width:100%;
     padding:calc(9px + env(safe-area-inset-top)) 16px 9px;text-align:center;text-decoration:none;
     font-size:12.5px;line-height:1.55;letter-spacing:.015em;color:var(--ink);text-wrap:balance;
@@ -350,11 +350,11 @@ ${GC}
 }
 
 const TRUST = `For entertainment and self-reflection only; not financial, medical, legal, or psychological advice. A reading does not predict guaranteed events. Charts are computed in code; the text is drafted with AI writing tools under the studio's direction and reviewed before it is published.`;
-/* Launch offer (ends Dec 31) — temporary: delete this banner and the .launch-strip CSS block to retire it */
+/* Launch offer (ends Jan 31) — temporary: delete this banner and the .launch-strip CSS block to retire it */
 const LAUNCH_URL = 'https://truesolarsaju.gumroad.com/l/2027-saju-mini/FIRST10?utm_source=charts&amp;utm_medium=banner&amp;utm_campaign=launch2026';
 function launchStrip(title) {
   return `<a class="launch-strip" data-gc="cta_click_mini_1_launch" data-gc-title="charts · ${title}"
-     href="${LAUNCH_URL}" target="_blank" rel="noopener">2027 Mini Report — <s>$9</s> → <b>$1</b> <span class="nw">launch price <span class="ls-sep" aria-hidden="true">·</span></span> <span class="nw">Ends Dec 31 <span class="ls-sep" aria-hidden="true">·</span></span> <span class="nw">code <b>FIRST10</b></span></a>`;
+     href="${LAUNCH_URL}" target="_blank" rel="noopener">2027 Mini Report — <s>$9</s> → <b>$1</b> <span class="nw">launch price <span class="ls-sep" aria-hidden="true">·</span></span> <span class="nw">Ends Jan 31 <span class="ls-sep" aria-hidden="true">·</span></span> <span class="nw">code <b>FIRST10</b></span></a>`;
 }
 const FOOT_GC = `Visits are counted with GoatCounter, which sets no cookies and keeps no personal data.`;
 
@@ -368,7 +368,7 @@ function ctaBlock(p) {
     <h2 id="ctaTitle">Do the same characters show up in your chart?</h2>
     <p>Enter your birth date, time and city. The free calculator corrects to true solar time and shows your four pillars, Day Master and ten gods in seconds.</p>
     <a class="btn" data-gc="chart_to_calc" data-gc-title="${s}" href="/?utm_source=charts&amp;utm_medium=${s}&amp;utm_campaign=celebrity_charts">Check My Chart Free — True Solar Calculator</a>
-    <p class="offer-k">Launch offer · Ends Dec 31 · codes applied automatically</p>
+    <p class="offer-k">Launch offer · Ends Jan 31 · codes applied automatically</p>
     <div class="ladder">
       <a class="prod main" data-gc="cta_click_mini_9" data-gc-title="charts · ${s}"
          href="${utm('https://truesolarsaju.gumroad.com/l/2027-saju-mini/FIRST10', s, 'first10')}"
