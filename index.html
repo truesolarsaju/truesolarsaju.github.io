@@ -1135,6 +1135,72 @@
     .calc-note{margin-bottom:7px;line-height:1.3}
     .po-tease-k{letter-spacing:.1em}
   }
+
+  /* ============================================================
+     MOBILE CONVERSION (2027-01-01) — first screen fits a ~560px
+     in-app fold, the 2027 verdict leads the results, and the $1
+     payoff button sits right under the locked months
+     ============================================================ */
+  .eyebrow .eb-dot{color:rgba(212,175,55,.55)}
+
+  /* Day Master card → 2027 verdict chip (same stamp + accent as the payoff card) */
+  .dm27{--po:#EFD48A;display:flex;align-items:center;gap:10px;margin:14px 0 2px;padding:10px 12px;border-radius:12px;
+    text-decoration:none;color:var(--ink);border:1px solid rgba(233,210,154,.4);
+    background:linear-gradient(90deg,rgba(212,175,55,.13),rgba(212,175,55,.03))}
+  .dm27[data-cat="pressure"]{--po:#F28C76} .dm27[data-cat="wealth"]{--po:#8FD9A8}
+  .dm27[data-cat="spotlight"]{--po:#8FD3F0} .dm27[data-cat="reset"]{--po:#C9B8FF}
+  .dm27:hover{border-color:rgba(233,210,154,.7)}
+  .dm27-l{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .dm27-k{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:600;line-height:1.2}
+  .dm27-v{font-family:var(--display);font-weight:400;font-size:clamp(16px,4.6vw,19px);line-height:1.15;letter-spacing:.03em;color:var(--po);white-space:nowrap}
+  .dm27-go{flex:none;font-size:11.5px;color:var(--gold-2);white-space:nowrap}
+  .dm-more{display:none}
+  .calc-safe{display:none}
+  @media (min-width:640px){ .hero .orbit{max-width:280px;margin-bottom:2px} }
+
+  /* payoff card: plain-English lead, strong $1 offer box, detail rows after the button */
+  .payoff-card .po-year{display:block;margin:0;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  .payoff-card .po-year .po-dot{color:rgba(212,175,55,.55)}
+  .payoff-card .po-rel{margin-top:13px;font-size:14.5px;line-height:1.55;color:var(--ink)}
+  .po-term{margin:6px 0 0;text-align:center;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2)}
+  .po-buy{margin:14px 0 0;padding:14px 14px 13px;border-radius:14px;border:1px solid rgba(233,210,154,.55);
+    background:rgba(8,13,24,.74);box-shadow:0 12px 30px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.04)}
+  .po-offer{margin:0 0 11px;text-align:center;font-size:11.5px;line-height:1.45;color:var(--gold-2);text-wrap:balance}
+  .po-offer b{letter-spacing:.06em;color:#F6E7BE}
+  .po-buy .po-cta{margin:0;padding:16px 14px;font-size:16px;font-weight:650;line-height:1.3;
+    box-shadow:0 10px 28px rgba(212,175,55,.32), inset 0 1px 0 rgba(255,255,255,.55)}
+  .po-what{margin:10px 0 0;text-align:center;font-size:11px;line-height:1.45;color:var(--muted);text-wrap:balance}
+  .po-glance{margin:20px 0 0;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted-2);font-weight:600}
+  .po-glance + .po-rows{margin-top:8px}
+
+  @media (max-width:639px){
+    /* first screen: the value line sits in the eyebrow, so the form header and "Free · instant" note go */
+    .eyebrow{font-size:10px;letter-spacing:.12em;margin-bottom:7px;line-height:1.5}
+    #calculator > .sec-head{display:none}
+    .calc-note{display:none}
+    .hero .lede.no-signup{display:none}
+    .calc-safe{display:block;margin:8px 0 0;text-align:center;font-size:11.5px;line-height:1.4;color:var(--muted-2)}
+    .calc-actions{margin-top:8px;padding-top:10px}
+
+    /* compact Day Master card: identity + 2027 verdict + 3-line read, the rest behind "Read my full Day Master" */
+    .dm{gap:13px}
+    .dm-seal{width:64px;height:64px}
+    .dm-seal .h{font-size:31px}
+    .insight{font-size:14.5px;line-height:1.62}
+    #secDm:not(.dm-open) .dm-facts,#secDm:not(.dm-open) .y2027{display:none}
+    #secDm:not(.dm-open) .insight{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-top:12px}
+    #secDm:not(.dm-open) .insight::first-letter{font:inherit;float:none;padding:0;color:inherit}
+    .dm-more{display:inline-flex;align-items:center;gap:5px;margin:4px 0 0;padding:8px 0;background:none;border:0;cursor:pointer;
+      font:inherit;font-size:13px;color:var(--gold-2);text-decoration:underline;text-underline-offset:3px}
+    #secDm .share-row{margin-top:10px}
+
+    /* payoff card: tighter top so the stamp, one line, locked months and $1 button read as one screen */
+    .payoff-card .po-kicker{display:none}
+    .payoff-card .po-stamp-wrap{margin-top:12px}
+    .payoff-card .po-stamp{font-size:clamp(21px,6.9vw,30px);padding:9px 14px 8px;white-space:nowrap}
+    .payoff-card .po-tease{margin-top:12px}
+  }
+  @media (max-width:359px){ .dm27-go{display:none} }
 </style>
 <script type="application/ld+json">
 {
@@ -1298,7 +1364,7 @@
       <circle cx="76" cy="86" r="1.6" fill="#E9D29A" opacity=".8"/>
       <circle cx="440" cy="34" r="1.4" fill="#E9D29A" opacity=".6"/>
     </svg>
-    <p class="eyebrow">Free 2027 Solar Check</p>
+    <p class="eyebrow"><span class="nw">Free Korean Saju</span><span class="eb-dot" aria-hidden="true"> · </span><span class="nw">2027 Fire Goat starts Feb 4</span></p>
     <h1>See what 2027 <em>actually hits</em> in your chart.</h1>
     <p class="lede">Same year, totally different fallout. Enter your birthday and city for your solar-adjusted Saju.</p>
     <p class="lede no-signup">No sign-up. Your birth data is never stored on our servers.</p>
@@ -1373,6 +1439,7 @@
     <div class="calc-actions">
       <p class="calc-note">Free · instant True Solar Time, Day Master &amp; 2027 verdict</p>
       <button class="btn calc-btn" id="calcBtn" type="button">Check My 2027</button>
+      <p class="calc-safe">No sign-up. Your birth data is never stored on our servers.</p>
       <button class="btn-ghost" id="sampleBtn" type="button">Try Sample (Elena Vance)</button>
       <p class="calc-err" id="calcErr" hidden>Please enter your birth date and time first, or tick “I don't know my birth time”.</p>
       <p class="calc-err" id="geoErr" hidden>Please select or enter your birth country and city.</p>
@@ -1475,8 +1542,13 @@
         <div class="ep" id="dmEpithet">—</div>
       </div>
     </div>
+    <a class="dm27" id="dm27" href="#secPayoff" data-gc="payoff_jump">
+      <span class="dm27-l"><span class="dm27-k">Your 2027</span><b class="dm27-v" id="dm27Stamp">—</b></span>
+      <span class="dm27-go">What it means <span aria-hidden="true">↓</span></span>
+    </a>
     <div class="dm-facts" id="dmFacts"></div>
     <p class="insight" id="dmInsight">—</p>
+    <button class="dm-more" id="dmMore" type="button" aria-expanded="false" aria-controls="dmInsight">Read my full Day Master <span aria-hidden="true">▾</span></button>
     <div class="y2027">
       <div class="k">2027 · Red Goat Year 丁未</div>
       <div class="v" id="y2027">—</div>
@@ -1491,25 +1563,31 @@
   <!-- 2027 PRESSURE-OR-PAYOFF CARD — Day Master vs the 2027 丁 year stem (client-side, from CORE + CELEB_MATCH) -->
   <section class="card res ord-payoff payoff-card" id="secPayoff" aria-labelledby="payoffTitle" hidden>
     <div class="sec-head">
-      <span class="sec-num" aria-hidden="true">丁</span>
+      <span class="sec-num" aria-hidden="true">✦</span>
       <h2 id="payoffTitle">2027 Pressure-or-Payoff</h2>
       <span class="rule"></span>
     </div>
     <div class="po-top">
-      <div class="po-year"><b>丁</b><b>未</b><span>2027 · Yin Fire · Goat</span></div>
+      <p class="po-year">2027 Fire Goat <span class="po-dot" aria-hidden="true">·</span> <span class="nw">starts Feb 4</span></p>
       <p class="po-kicker">Your year stamp</p>
     </div>
     <div class="po-stamp-wrap"><div class="po-stamp" id="poStamp">—</div></div>
     <p class="po-rel" id="poRel">—</p>
-    <ul class="po-rows" id="poRows" aria-label="2027 outlook by area"></ul>
-    <p class="po-celeb" id="poCelebWrap" hidden></p>
+    <p class="po-term" id="poTerm"></p>
     <div class="po-tease" aria-label="Locked 2027 timing">
       <div class="po-tease-row"><span class="po-tease-k">Peak opportunity month</span><span class="po-tease-v" id="poPeak" aria-hidden="true">—</span></div>
       <div class="po-tease-row"><span class="po-tease-k">2 tricky months</span><span class="po-tease-v" id="poTricky" aria-hidden="true">—</span></div>
       <p class="po-tease-note">🔒 Unlocked in your $1 2027 Mini Report</p>
     </div>
-    <a class="btn po-cta" data-gc="cta_click_mini_1_payoff" href="https://truesolarsaju.gumroad.com/l/2027-saju-mini/FIRST10?utm_source=calculator&amp;utm_medium=payoff_card&amp;utm_campaign=first10" target="_blank" rel="noopener" aria-label="Unlock My 2027 Report, was $9, now $1 with launch code FIRST10, 8 to 10 page PDF">Unlock My 2027 Report · <s>$9</s> $1</a>
-    <p class="po-fine">Entertainment and reflection only — computed from your Day Master and the 2027 丁未 year stem.</p>
+    <div class="po-buy" id="poBuy">
+      <p class="po-offer">Launch price for our first 10 readers · code <b>FIRST10</b> auto-applied · <span class="nw">ends Jan 31</span></p>
+      <a class="btn po-cta" data-gc="cta_click_mini_1_payoff" href="https://truesolarsaju.gumroad.com/l/2027-saju-mini/FIRST10?utm_source=calculator&amp;utm_medium=payoff_card&amp;utm_campaign=first10" target="_blank" rel="noopener" aria-label="Unlock My 2027 Report, was $9, now $1 with launch code FIRST10, 8 to 10 page PDF">Unlock My 2027 Report · <s>$9</s> $1</a>
+      <p class="po-what"><span class="nw">8–10-page PDF</span> · all 12 months of your 2027 · emailed <span class="nw">usually within 10 min (up to 24h)</span></p>
+    </div>
+    <p class="po-glance">Your 2027 at a glance</p>
+    <ul class="po-rows" id="poRows" aria-label="2027 outlook by area"></ul>
+    <p class="po-celeb" id="poCelebWrap" hidden></p>
+    <p class="po-fine">Entertainment and reflection only — computed from your Day Master and the 2027 Fire Goat year (丁未).</p>
     <p class="po-mark" aria-hidden="true">truesolarsaju.github.io</p>
   </section>
 
@@ -1594,7 +1672,7 @@
   <!-- OFFERS — the $9 2027 Mini leads; $19 blueprint and $24 couple sit beside it -->
   <section class="card cta-card res ord-cta" id="secCta" aria-label="Reports" hidden>
     <p class="cta-eyebrow">Your next step</p>
-    <h3>2027 Is Weeks Away. Read It for Your Chart.</h3>
+    <h3>The Fire Goat Year Starts Feb 4. Read It for Your Chart.</h3>
     <p>You have read four of your eight characters on this page. The 2027 Mini reads the year that is about to start: all twelve months of the Red Goat year, each with the move that works for your chart and the one to watch.</p>
     <figure class="cta-preview">
       <img src="/trust/sample-2027-mini-preview.webp" width="695" height="546" alt="Sample page from the 2027 Mini Report: the 2027 Red Goat Year pillar 丁未 and the 2027 one-line verdict, with the month-by-month details blurred">
@@ -1815,7 +1893,7 @@
       <article class="plan plan-hero" aria-labelledby="planMini">
         <p class="plan-flag">Start here · Most popular</p>
         <h3 class="plan-n" id="planMini">2027 Red Goat Year Mini</h3>
-        <p class="plan-d">2027 is weeks away. Read your Red Goat year month by month.</p>
+        <p class="plan-d">The Fire Goat year starts Feb 4 (立春). Read your 2027 month by month.</p>
         <p class="plan-price"><b>$1</b><s>$9</s><span class="plan-off">89% OFF</span></p>
         <p class="plan-meta">8–10 pages · English PDF</p>
         <ul class="plan-feats">
@@ -3924,27 +4002,32 @@ if (typeof module !== 'undefined' && module.exports) module.exports = CELEB_MATC
     dwealth:'wealth', iwealth:'wealth', eating:'spotlight', hurting:'spotlight', companion:'reset', rob:'reset' };
   var PO_DATA = {
     backing: { stamp:'BACKING YEAR',
-      rel:'2027’s 丁 Fire feeds your <b>{han} {elem}</b> Day Master — a <b>Resource (印)</b> year that backs you up.',
+      rel:'2027’s Fire Goat <b>feeds and backs</b> your {name} Day Master: mentors, credentials and support come easier.',
+      term:'Saju term: a Resource year',
       rows:[ ['Career',3,'Strong','Mentors, credentials and a clear title path.'],
              ['Money',2,'Steady','Support and salary grow it — not windfalls.'],
              ['Love',2,'Steady','People give first; let yourself be helped.'] ] },
     pressure: { stamp:'PRESSURE TEST',
-      rel:'2027’s 丁 Fire forges your <b>{han} {elem}</b> Day Master — an <b>Officer (官)</b> year of tests and standards.',
+      rel:'2027’s Fire Goat <b>tests and forges</b> your {name} Day Master: deadlines, standards and people in charge.',
+      term:'Saju term: an Officer year',
       rows:[ ['Career',3,'Strong','Deadlines and authority — pick the fight you want.'],
              ['Money',2,'Steady','Income follows title and performance, not luck.'],
              ['Love',1,'Watch','Formal commitments rise; keep control out of love.'] ] },
     wealth: { stamp:'WEALTH WINDOW',
-      rel:'Your <b>{han} {elem}</b> Day Master channels 2027’s 丁 Fire — a <b>Wealth (財)</b> year of deals and pricing.',
+      rel:'Your {name} Day Master can <b>turn 2027’s Fire Goat into money</b>: deals, pricing and offers move fast.',
+      term:'Saju term: a Wealth year',
       rows:[ ['Career',2,'Steady','Deals and pricing move faster than job titles.'],
              ['Money',3,'Strong','Opportunity money runs hot — price the offer properly.'],
              ['Love',1,'Watch','A working year; don’t let a deal buy your time.'] ] },
     spotlight: { stamp:'SPOTLIGHT YEAR',
-      rel:'Your <b>{han} {elem}</b> Day Master feeds 2027’s 丁 Fire — an <b>Output (食傷)</b> year of visible work.',
+      rel:'2027’s Fire Goat <b>pulls your work into view</b>: what your {name} Day Master publishes, pitches or launches gets noticed.',
+      term:'Saju term: an Output year',
       rows:[ ['Career',3,'Strong','Publish, pitch, launch — the room is watching.'],
              ['Money',2,'Steady','Income follows what you make and ship.'],
              ['Love',2,'Steady','Warm attention — words land harder than usual.'] ] },
     reset: { stamp:'RESET YEAR',
-      rel:'2027’s 丁 Fire matches your <b>{han} {elem}</b> Day Master — a <b>Companion (比劫)</b> year of peers and partners.',
+      rel:'2027’s Fire Goat <b>is your own element</b>: for your {name} Day Master, peers, partners and rivals shape the year.',
+      term:'Saju term: a Companion year',
       rows:[ ['Career',2,'Steady','Team up or compete — agree the split first.'],
              ['Money',1,'Watch','Shared money and spending run high.'],
              ['Love',3,'Strong','Partners and allies are the story of the year.'] ] }
@@ -3959,7 +4042,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = CELEB_MATC
     if (!data) return;
     card.setAttribute('data-cat', cat);
     $('poStamp').textContent = data.stamp;
-    $('poRel').innerHTML = data.rel.replace('{han}', d.han).replace('{elem}', d.elem);
+    $('poRel').innerHTML = data.rel.replace('{name}', '<b>' + d.en + ' ' + d.elem + '</b>');
+    $('poTerm').textContent = data.term;
+    /* the same verdict leads the Day Master card, so the 2027 answer lands on the first result screen */
+    var chip = $('dm27');
+    if (chip){ chip.setAttribute('data-cat', cat); $('dm27Stamp').textContent = data.stamp; }
     var rows = '';
     for (var i = 0; i < data.rows.length; i++){
       var r = data.rows[i], dots = '';
@@ -4498,7 +4585,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = CELEB_MATC
       /* Day Master is the first result card on one column and the top of the right column on two */
       var first = $('secDm') || document.querySelector('.res');
       if (!first) return;
-      var y = first.getBoundingClientRect().top + window.pageYOffset - 14;
+      var nav = $('topnav'), navH = nav ? nav.getBoundingClientRect().height : 0;
+      var y = first.getBoundingClientRect().top + window.pageYOffset - navH - 10;
       var how = prefersReducedMotion() ? 'auto' : 'smooth';
       try { window.scrollTo({ top: y, behavior: how }); } catch(e){ window.scrollTo(0, y); }
     }, 150);
@@ -4519,7 +4607,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = CELEB_MATC
   }
   if (sticky && 'IntersectionObserver' in window){
     var watchRes = ['secDm', 'secPayoff', 'secY27', 'secTst'].map($).concat([].slice.call(document.querySelectorAll('.ord-pil, .ord-el')));
-    var watchBlock = [$('secCta'), $('couple'), $('y27Cta'), $('pricing')];
+    var watchBlock = [$('poBuy'), $('secCta'), $('couple'), $('y27Cta'), $('pricing')];
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(en){
         var kind = watchBlock.indexOf(en.target) >= 0 ? 'block' : 'res';
@@ -4532,6 +4620,32 @@ if (typeof module !== 'undefined' && module.exports) module.exports = CELEB_MATC
       updateSticky();
     }, { rootMargin: '0px 0px -12% 0px' });
     watchRes.concat(watchBlock).forEach(function(el){ if (el) io.observe(el); });
+  }
+
+  /* ---- 2027 verdict chip → payoff card; Day Master read-more (phones); payoff CTA impression ---- */
+  var dm27 = $('dm27');
+  if (dm27) dm27.addEventListener('click', function(e){
+    var t = $('secPayoff'); if (!t) return;
+    e.preventDefault();
+    var nav = $('topnav'), off = (nav ? nav.getBoundingClientRect().height : 0) + 10;
+    var y = t.getBoundingClientRect().top + window.pageYOffset - off;
+    try { window.scrollTo({ top: y, behavior: prefersReducedMotion() ? 'auto' : 'smooth' }); } catch(err){ window.scrollTo(0, y); }
+  });
+  var dmMore = $('dmMore');
+  if (dmMore) dmMore.addEventListener('click', function(){
+    var card = $('secDm'), open = !card.classList.contains('dm-open');
+    card.classList.toggle('dm-open', open);
+    dmMore.setAttribute('aria-expanded', open ? 'true' : 'false');
+    dmMore.innerHTML = open ? 'Show less <span aria-hidden="true">▴</span>' : 'Read my full Day Master <span aria-hidden="true">▾</span>';
+  });
+  var poBuy = $('poBuy'), poSeen = false;
+  if (poBuy && 'IntersectionObserver' in window){
+    new IntersectionObserver(function(entries, obs){
+      entries.forEach(function(en){
+        if (!en.isIntersecting || poSeen || !resultsShown) return;
+        poSeen = true; gcEvent('payoff_cta_view'); obs.disconnect();
+      });
+    }, { threshold: 0.6 }).observe(poBuy);
   }
 
   /* initial paint — birthplace fields start blank (pick or type); the chart stays closed until Calculate */
